@@ -1,3 +1,4 @@
+import { tr, getLanguage, localeTag } from "./i18n";
 // „Моят напредък“, удостоверение и инструменти в урока (отметки, бележки, четене).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { courses, lessonCount, type Course } from "./courses";
@@ -99,24 +100,24 @@ export function MyPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
-      <a href="#" className="text-sm text-mute hover:text-ink">← Начало</a>
-      <p className="eyebrow mt-8 text-accent">Само в твоя браузър</p>
-      <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">Моят напредък</h1>
+      <a href="#" className="text-sm text-mute hover:text-ink">{tr("← Начало")}</a>
+      <p className="eyebrow mt-8 text-accent">{tr("Само в твоя браузър")}</p>
+      <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">{tr("Моят напредък")}</h1>
       <p className="mt-4 max-w-2xl text-soft">Завършени уроци, отметки и бележки. Нищо не се изпраща никъде. Изнеси файл, за да пренесеш напредъка на друго устройство.</p>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map(([n, l]) => (
           <div key={l} className="panel p-4">
             <p className="display text-3xl">{n}</p>
-            <p className="mt-1 text-sm text-mute">{l}</p>
+            <p className="mt-1 text-sm text-mute">{tr(l)}</p>
           </div>
         ))}
       </div>
 
       <a href="#/pregovor" className="card group mt-4 flex items-center justify-between gap-4 p-5">
         <span>
-          <span className="eyebrow text-mute">Преговор с карти</span>
-          <span className="mt-1.5 block font-semibold group-hover:text-accent">Повтори въпросите и уроците, които са за днес</span>
+          <span className="eyebrow text-mute">{tr("Преговор с карти")}</span>
+          <span className="mt-1.5 block font-semibold group-hover:text-accent">{tr("Повтори въпросите и уроците, които са за днес")}</span>
         </span>
         <span className="text-accent">→</span>
       </a>
@@ -124,7 +125,7 @@ export function MyPage() {
       {lastT && (
         <a href={lastT.href} className="card group mt-4 flex items-center justify-between gap-4 p-5">
           <span>
-            <span className="eyebrow text-mute">Продължи оттам, докъдето стигна</span>
+            <span className="eyebrow text-mute">{tr("Продължи оттам, докъдето стигна")}</span>
             <span className="mt-1.5 block font-semibold group-hover:text-accent">{lastT.title}</span>
             <span className="block text-sm text-mute">{lastT.c.name}</span>
           </span>
@@ -133,7 +134,7 @@ export function MyPage() {
       )}
 
       <section className="mt-12">
-        <h2 className="eyebrow text-second">Активност</h2>
+        <h2 className="eyebrow text-second">{tr("Активност")}</h2>
         <div className="panel mt-4 p-5">
           <Heatmap a={act} />
           <p className="mt-3 text-xs text-faint">Всяко квадратче е един ден. Колкото по-ярко, толкова повече уроци си завършил.</p>
@@ -142,9 +143,9 @@ export function MyPage() {
 
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="eyebrow text-second">Курсове</h2>
+          <h2 className="eyebrow text-second">{tr("Курсове")}</h2>
           {started.length === 0 ? (
-            <p className="mt-4 text-mute">Още нямаш завършени уроци. <a href="#kursove" className="text-accent underline underline-offset-4">Избери курс</a>.</p>
+            <p className="mt-4 text-mute">Още нямаш завършени уроци. <a href="#kursove" className="text-accent underline underline-offset-4">{tr("Избери курс")}</a>.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {started.map((c) => {
@@ -156,7 +157,7 @@ export function MyPage() {
                       <span className="whitespace-nowrap font-mono text-xs text-mute">{d} / {n}</span>
                     </div>
                     <div className="mt-3"><Meter v={d / n} /></div>
-                    {d === n && <a href={`#/sertifikat/${c.slug}`} className="mt-3 inline-block text-sm text-accent underline underline-offset-4">Вземи удостоверение</a>}
+                    {d === n && <a href={`#/sertifikat/${c.slug}`} className="mt-3 inline-block text-sm text-accent underline underline-offset-4">{tr("Вземи удостоверение")}</a>}
                   </li>
                 );
               })}
@@ -165,7 +166,7 @@ export function MyPage() {
         </section>
 
         <section>
-          <h2 className="eyebrow text-second">Отметки</h2>
+          <h2 className="eyebrow text-second">{tr("Отметки")}</h2>
           {markKeys.length === 0 ? (
             <p className="mt-4 text-mute">Няма отметки. В урока избери „Запази“, за да се върнеш към него по-късно.</p>
           ) : (
@@ -173,13 +174,13 @@ export function MyPage() {
               {markKeys.map((k) => { const t = titleOf(k)!; return (
                 <li key={k} className="panel flex items-center justify-between gap-3 p-3.5">
                   <a href={t.href} className="min-w-0 flex-1 hover:text-accent"><span className="block truncate text-[15px]">{t.title}</span><span className="block truncate text-xs text-mute">{t.c.name}</span></a>
-                  <button onClick={() => setMarks(marks.filter((x) => x !== k))} className="text-xs text-mute hover:text-danger" aria-label={`Премахни отметката „${t.title}“`}>Премахни</button>
+                  <button onClick={() => setMarks(marks.filter((x) => x !== k))} className="text-xs text-mute hover:text-danger" aria-label={`Премахни отметката „${t.title}“`}>{tr("Премахни")}</button>
                 </li>
               ); })}
             </ul>
           )}
 
-          <h2 className="eyebrow mt-10 text-second">Бележки</h2>
+          <h2 className="eyebrow mt-10 text-second">{tr("Бележки")}</h2>
           {noteKeys.length === 0 ? (
             <p className="mt-4 text-mute">Няма бележки. Пиши ги под всеки урок – пазят се автоматично.</p>
           ) : (
@@ -196,22 +197,22 @@ export function MyPage() {
             <button
               onClick={() => download("belezhki-svetlina-i-kod.md", noteKeys.map((k) => { const t = titleOf(k)!; return `## ${t.title}\n_${t.c.name}_\n\n${notes[k].trim()}\n`; }).join("\n"), "text/markdown")}
               className="btn-ghost mt-4 px-4 py-2 text-sm"
-            >Свали бележките (.md)</button>
+            >{tr("Свали бележките (.md)")}</button>
           )}
         </section>
       </div>
 
       <section className="mt-12">
-        <h2 className="eyebrow text-second">Данни и офлайн</h2>
+        <h2 className="eyebrow text-second">{tr("Данни и офлайн")}</h2>
         <div className="panel mt-4 flex flex-wrap gap-3 p-5">
-          <button onClick={() => download(`napredak-${today()}.json`, exportData())} className="btn px-4 py-2.5 text-sm">Изнеси напредъка</button>
-          <button onClick={() => file.current?.click()} className="btn-ghost px-4 py-2.5 text-sm">Внеси от файл</button>
+          <button onClick={() => download(`napredak-${today()}.json`, exportData())} className="btn px-4 py-2.5 text-sm">{tr("Изнеси напредъка")}</button>
+          <button onClick={() => file.current?.click()} className="btn-ghost px-4 py-2.5 text-sm">{tr("Внеси от файл")}</button>
           <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
-          <button onClick={offline} className="btn-ghost px-4 py-2.5 text-sm">Свали школата за офлайн</button>
+          <button onClick={offline} className="btn-ghost px-4 py-2.5 text-sm">{tr("Свали школата за офлайн")}</button>
           <button
             onClick={() => { if (confirm("Да изтрия ли целия напредък, отметките и бележките в този браузър? Това не може да се отмени.")) { clearData(); setDone({}); setMarks([]); setMsg("Данните са изтрити."); setTimeout(() => location.reload(), 600); } }}
             className="px-4 py-2.5 text-sm text-mute hover:text-danger"
-          >Изтрий всичко</button>
+          >{tr("Изтрий всичко")}</button>
           {msg && <p className="w-full text-sm text-soft" role="status">{msg}</p>}
         </div>
       </section>
@@ -227,16 +228,16 @@ export function Certificate({ c }: { c: Course }) {
   const d = doneIn(c, done), n = lessonCount(c);
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const dates = Object.keys(act).filter((k) => act[k]).sort();
-  const date = new Date(dates.length ? dates[dates.length - 1] : today()).toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric" });
+  const date = new Date(dates.length ? dates[dates.length - 1] : today()).toLocaleDateString(localeTag(getLanguage()), { day: "numeric", month: "long", year: "numeric" });
 
   if (d < n)
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <a href={`#/kurs/${c.slug}`} className="text-sm text-mute hover:text-ink">← {c.name}</a>
-        <h1 className="display mt-8 text-4xl">Удостоверението те чака</h1>
+        <h1 className="display mt-8 text-4xl">{tr("Удостоверението те чака")}</h1>
         <p className="mt-4 text-soft">Завърши всички уроци в курса, за да го получиш. Имаш {d} от {n}.</p>
         <div className="mt-6 max-w-sm"><Meter v={d / n} /></div>
-        <a href={`#/kurs/${c.slug}`} className="btn mt-8 px-5 py-3 text-sm">Към курса</a>
+        <a href={`#/kurs/${c.slug}`} className="btn mt-8 px-5 py-3 text-sm">{tr("Към курса")}</a>
       </div>
     );
 
@@ -244,16 +245,16 @@ export function Certificate({ c }: { c: Course }) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <div className="no-print">
         <a href={`#/kurs/${c.slug}`} className="text-sm text-mute hover:text-ink">← {c.name}</a>
-        <h1 className="display mt-6 text-3xl sm:text-4xl">Удостоверение</h1>
+        <h1 className="display mt-6 text-3xl sm:text-4xl">{tr("Удостоверение")}</h1>
         <label className="mt-6 block max-w-md text-sm text-mute">
-          Име върху удостоверението
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Твоето име" maxLength={60} className="field mt-2 block w-full rounded-xl px-4 py-2.5 text-base text-fg outline-none" />
+          {tr("Име върху удостоверението")}
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr("Твоето име")} maxLength={60} className="field mt-2 block w-full rounded-xl px-4 py-2.5 text-base text-fg outline-none" />
         </label>
-        <button onClick={() => print()} className="btn mt-4 px-5 py-3 text-sm">Отпечатай или запази като PDF</button>
+        <button onClick={() => print()} className="btn mt-4 px-5 py-3 text-sm">{tr("Отпечатай или запази като PDF")}</button>
       </div>
       <div className="cert mt-8 rounded-2xl border-2 border-primary bg-surface p-8 text-center sm:p-14">
-        <p className="eyebrow text-accent">Светлина и код · безплатна школа</p>
-        <p className="mt-8 text-sm text-mute">Удостоверява се, че</p>
+        <p className="eyebrow text-accent">{tr("Светлина и код · безплатна школа")}</p>
+        <p className="mt-8 text-sm text-mute">{tr("Удостоверява се, че")}</p>
         <p className="display mt-3 text-3xl sm:text-5xl">{name.trim() || "…"}</p>
         <p className="mt-6 text-sm text-mute">завърши самостоятелно всички {n} урока от курса</p>
         <p className="display mx-auto mt-3 max-w-2xl text-xl sm:text-2xl">{c.name}</p>
@@ -279,18 +280,18 @@ export function LessonTools({ k }: { k: string }) {
   return (
     <div className="no-print mt-6 flex flex-wrap items-center gap-2">
       <button onClick={() => setMarks(on ? marks.filter((x) => x !== k) : [...marks, k])} aria-pressed={on} className={`chip px-3 py-1.5 text-sm ${on ? "border-accent text-accent" : "text-soft hover:text-accent"}`}>
-        {on ? "★ Запазен" : "☆ Запази"}
+        {on ? tr("★ Запазен") : tr("☆ Запази")}
       </button>
-      <span className="chip gap-0 p-0 text-sm text-soft" role="group" aria-label="Размер на текста">
-        <button onClick={() => setR({ ...r, fs: Math.max(0, r.fs - 1) })} disabled={r.fs === 0} className="px-3 py-1.5 hover:text-accent disabled:opacity-40" aria-label="По-малък текст">A−</button>
+      <span className="chip gap-0 p-0 text-sm text-soft" role="group" aria-label={tr("Размер на текста")}>
+        <button onClick={() => setR({ ...r, fs: Math.max(0, r.fs - 1) })} disabled={r.fs === 0} className="px-3 py-1.5 hover:text-accent disabled:opacity-40" aria-label={tr("По-малък текст")}>A−</button>
         <span className="h-4 w-px bg-line" />
-        <button onClick={() => setR({ ...r, fs: Math.min(FONT_SIZES.length - 1, r.fs + 1) })} disabled={r.fs === FONT_SIZES.length - 1} className="px-3 py-1.5 hover:text-accent disabled:opacity-40" aria-label="По-голям текст">A+</button>
+        <button onClick={() => setR({ ...r, fs: Math.min(FONT_SIZES.length - 1, r.fs + 1) })} disabled={r.fs === FONT_SIZES.length - 1} className="px-3 py-1.5 hover:text-accent disabled:opacity-40" aria-label={tr("По-голям текст")}>A+</button>
       </span>
       <button onClick={() => setR({ ...r, wide: !r.wide })} aria-pressed={r.wide} className={`chip hidden px-3 py-1.5 text-sm lg:inline-flex ${r.wide ? "border-accent text-accent" : "text-soft hover:text-accent"}`}>
-        Широк текст
+        {tr("Широк текст")}
       </button>
       <FocusTimer />
-      <button onClick={() => print()} className="chip px-3 py-1.5 text-sm text-soft hover:text-accent">Отпечатай</button>
+      <button onClick={() => print()} className="chip px-3 py-1.5 text-sm text-soft hover:text-accent">{tr("Отпечатай")}</button>
     </div>
   );
 }
@@ -314,15 +315,15 @@ export function Notes({ k }: { k: string }) {
   return (
     <section className="no-print mt-12 border-t border-line pt-8">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="eyebrow text-second"><label htmlFor="note">Моите бележки</label></h2>
-        <span className="text-xs text-faint" role="status">{saved ? "Запазено" : "Пазят се само в този браузър"}</span>
+        <h2 className="eyebrow text-second"><label htmlFor="note">{tr("Моите бележки")}</label></h2>
+        <span className="text-xs text-faint" role="status">{saved ? tr("Запазено") : tr("Пазят се само в този браузър")}</span>
       </div>
       <textarea
         id="note"
         value={v}
         onChange={(e) => setV(e.target.value)}
         rows={4}
-        placeholder="Какво научих, какво да пробвам, въпроси…"
+        placeholder={tr("Какво научих, какво да пробвам, въпроси…")}
         className="mt-3 w-full resize-y rounded-xl border border-line bg-surface px-4 py-3 text-[15px] text-fg outline-none placeholder:text-faint focus:border-accent"
       />
     </section>
@@ -386,17 +387,17 @@ export function ReviewPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
-      <a href="#/moi" className="text-sm text-mute hover:text-ink">← Моят напредък</a>
-      <p className="eyebrow mt-8 text-accent">Преговор с карти</p>
-      <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">Преговор</h1>
+      <a href="#/moi" className="text-sm text-mute hover:text-ink">{tr("← Моят напредък")}</a>
+      <p className="eyebrow mt-8 text-accent">{tr("Преговор с карти")}</p>
+      <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">{tr("Преговор")}</h1>
       <p className="mt-4 text-soft">
         Въпросите от тестовете и картите от завършените уроци се връщат през все по-дълги интервали: на следващия ден, след 3, 7 и 16 дни.
         Грешният отговор връща картата в началото.
       </p>
-      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Обхват">
+      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={tr("Обхват")}>
         {([["started", "Започнатите курсове"], ["all", "Всички курсове"]] as const).map(([v, l]) => (
           <button key={v} onClick={() => { setScope(v); setI(0); setPick(null); setShown(false); }} aria-pressed={scope === v}
-            className={`rounded-full border px-3.5 py-1.5 text-sm ${scope === v ? "border-primary bg-primary font-semibold text-on-primary" : "border-line text-mute hover:text-fg"}`}>{l}</button>
+            className={`rounded-full border px-3.5 py-1.5 text-sm ${scope === v ? "border-primary bg-primary font-semibold text-on-primary" : "border-line text-mute hover:text-fg"}`}>{tr(l)}</button>
         ))}
         <span className="ml-auto font-mono text-xs text-mute">{learned} / {cards.length} научени</span>
       </div>
@@ -404,12 +405,12 @@ export function ReviewPage() {
       <div className="panel mt-8 p-6 sm:p-8">
         {!card ? (
           <div className="text-center">
-            <p className="display text-2xl">{score.all ? `Готово: ${score.ok} от ${score.all} верни` : cards.length ? "Няма карти за днес" : "Още няма карти"}</p>
+            <p className="display text-2xl">{score.all ? `Готово: ${score.ok} от ${score.all} верни` : cards.length ? tr("Няма карти за днес") : tr("Още няма карти")}</p>
             <p className="mt-3 text-mute">
-              {cards.length ? "Ела утре за следващите карти." : "Завърши урок или избери „Всички курсове“, за да се появят карти."}
+              {cards.length ? tr("Ела утре за следващите карти.") : tr("Завърши урок или избери „Всички курсове“, за да се появят карти.")}
             </p>
             {score.all > 0 && queue.length === 15 && (
-              <button onClick={() => { setI(0); setScore({ ok: 0, all: 0 }); location.reload(); }} className="btn-ghost mt-6 px-4 py-2 text-sm">Още карти</button>
+              <button onClick={() => { setI(0); setScore({ ok: 0, all: 0 }); location.reload(); }} className="btn-ghost mt-6 px-4 py-2 text-sm">{tr("Още карти")}</button>
             )}
           </div>
         ) : (
@@ -434,23 +435,23 @@ export function ReviewPage() {
                 </div>
                 {pick !== null && (
                   <button onClick={() => grade(pick === card.correct)} className="btn mt-5 px-5 py-2.5 text-sm" autoFocus>
-                    {pick === card.correct ? "Вярно – напред" : "Ще го видиш пак – напред"}
+                    {pick === card.correct ? tr("Вярно – напред") : tr("Ще го видиш пак – напред")}
                   </button>
                 )}
               </>
             ) : (
               <>
                 <p className="mt-5 text-lg font-semibold text-ink">Кои са основните идеи на урока „{card.lesson}“?</p>
-                <p className="mt-2 text-sm text-mute">Отговори си наум, после отвори картата.</p>
+                <p className="mt-2 text-sm text-mute">{tr("Отговори си наум, после отвори картата.")}</p>
                 {!shown ? (
-                  <button onClick={() => setShown(true)} className="btn-ghost mt-5 px-5 py-2.5 text-sm">Покажи отговора</button>
+                  <button onClick={() => setShown(true)} className="btn-ghost mt-5 px-5 py-2.5 text-sm">{tr("Покажи отговора")}</button>
                 ) : (
                   <>
                     <p className="mt-5 text-soft">{card.s}</p>
                     <ul className="mt-3 space-y-1.5 text-sm text-soft">{card.k.map((x) => <li key={x}>– {x}</li>)}</ul>
                     <div className="mt-6 flex flex-wrap gap-2">
-                      <button onClick={() => grade(true)} className="btn px-5 py-2.5 text-sm">Знаех го</button>
-                      <button onClick={() => grade(false)} className="btn-ghost px-5 py-2.5 text-sm">Не съвсем</button>
+                      <button onClick={() => grade(true)} className="btn px-5 py-2.5 text-sm">{tr("Знаех го")}</button>
+                      <button onClick={() => grade(false)} className="btn-ghost px-5 py-2.5 text-sm">{tr("Не съвсем")}</button>
                     </div>
                   </>
                 )}
@@ -488,18 +489,18 @@ export function FocusTimer() {
   }, [left, running]);
   const mm = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
   return (
-    <span className="chip gap-0 p-0 text-sm text-soft" role="group" aria-label="Таймер за фокус">
+    <span className="chip gap-0 p-0 text-sm text-soft" role="group" aria-label={tr("Таймер за фокус")}>
       <button
         onClick={() => setF(running ? { end: 0, left } : { end: Date.now() + left * 1000, left })}
         className={`px-3 py-1.5 hover:text-accent ${running ? "text-accent" : ""}`}
-        aria-label={running ? "Пауза на таймера" : "Пусни таймер за фокус"}
+        aria-label={running ? tr("Пауза на таймера") : tr("Пусни таймер за фокус")}
       >
         {running ? "❚❚" : "▶"} <span className="font-mono">{mm}</span>
       </button>
       {f && (
         <>
           <span className="h-4 w-px bg-line" />
-          <button onClick={() => setF(null)} className="px-2.5 py-1.5 hover:text-accent" aria-label="Нулирай таймера">↺</button>
+          <button onClick={() => setF(null)} className="px-2.5 py-1.5 hover:text-accent" aria-label={tr("Нулирай таймера")}>↺</button>
         </>
       )}
     </span>
