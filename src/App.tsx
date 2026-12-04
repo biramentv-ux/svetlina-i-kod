@@ -68,7 +68,7 @@ const faqs = [
   ["Наистина ли всичко е безплатно?", "Да. Всички курсове и уроци са отворени – без абонамент, без регистрация и без скрити такси."],
   ["Къде се пази напредъкът ми?", "Само в твоя браузър. Школата не събира данни и няма профили. За да продължиш на друго устройство, изнеси напредъка от „Моят напредък“ и го внеси там."],
   ["Има ли видео уроци?", "Уроците са писмени. Към някои курсове има връзки към официални видео материали, а в края на всеки урок има бележки за бъдеща видео версия."],
-  ["На какъв език са уроците?", "Изцяло на български, с термините на английски там, където това е стандартът в професията."],
+  ["На какъв език са уроците?", "Интерфейсът е на български, английски, руски и испански. Пълните уроци са на български."],
 ];
 
 /* ───────── Тема ───────── */
@@ -314,7 +314,7 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
             </button>
             <label className="flex items-center" title={tr("Език")}>
               <span className="sr-only">{tr("Език")}</span>
-              <select aria-label={tr("Език")} value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="h-9 max-w-[7rem] rounded-lg border border-line bg-surface px-2 text-xs text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <select aria-label={tr("Език")} value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="h-9 max-w-[5.5rem] rounded-lg border border-line bg-surface px-2 text-xs text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                 {LANGUAGES.map(({code,label}) => <option key={code} value={code}>{label}</option>)}
               </select>
             </label>
@@ -333,7 +333,7 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
           <div>
             <p className="flex items-center gap-2.5"><Logo size={24} /><span className="display text-lg">{tr(CONFIG.brand)}</span></p>
             <p className="mt-3 max-w-sm text-sm text-mute">{tr(CONFIG.tagline)}.</p>
-            <p className="mt-4 text-sm text-mute">{courses.length} курса · {ALL_LESSONS} урока · 0 лв.</p>
+            <p className="mt-4 text-sm text-mute">{courses.length} {tr("курса")} · {ALL_LESSONS} {tr("урока")} · {tr("0 лв.")}</p>
           </div>
           <div>
             <p className="eyebrow text-second">{tr("Пътеки")}</p>
@@ -355,9 +355,7 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
           </div>
         </div>
         <p className="mx-auto max-w-6xl border-t border-line px-4 py-6 text-xs leading-relaxed text-faint sm:px-6">
-          Поверителност: школата не събира лични данни – няма регистрация, аналитика или бисквитки за проследяване.
-          Напредъкът се пази само в твоя браузър. Външните връзки водят към сайтове със собствени правила.
-          Уроците са образователни материали и не са правен съвет.
+          {tr("Поверителност: школата не събира лични данни – няма регистрация, аналитика или бисквитки за проследяване. Напредъкът се пази само в твоя браузър. Външните връзки водят към сайтове със собствени правила. Уроците са образователни материали и не са правен съвет.")}
         </p>
       </footer>
       {search && <Search onClose={() => setSearch(false)} />}
@@ -506,15 +504,14 @@ function Landing({ theme }: { theme: Theme }) {
         <Visual theme={theme} />
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-28">
           <p className="rise chip bg-surface py-1.5 text-soft">
-            <span className="dot blink" /> Безплатна школа · {courses.length} курса · {ALL_LESSONS} урока
+            <span className="dot blink" /> {tr("Безплатна школа")} · {courses.length} {tr("курса")} · {ALL_LESSONS} {tr("урока")}
           </p>
           <h1 className="rise display mt-6 max-w-3xl text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ ["--d" as string]: "80ms" }}>
             {tr("Свири със светлина.")}<br />
             <span className="italic text-accent">{tr("Мисли с код.")}</span>
           </h1>
           <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "160ms" }}>
-            {tr(CONFIG.tagline)}. Пълни уроци, упражнения и проекти – от първия микс
-            до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.
+            {tr(CONFIG.tagline)}. {tr("Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.")}
           </p>
           <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "240ms" }}>
             <a href="#kursove" className="btn px-7 py-4 text-[15px]">Към курсовете {I.arrow}</a>
@@ -613,8 +610,7 @@ function Landing({ theme }: { theme: Theme }) {
           </div>
           <div className="relative">
             <p className="max-w-xl text-lg leading-relaxed text-soft">
-              Всичко в школата е безплатно за учене: всички курсове, уроци, упражнения, тестове и проекти.
-              Няма абонамент, пробен период или заключено съдържание.
+              {tr("Всичко в школата е безплатно за учене: всички курсове, уроци, упражнения, тестове и проекти. Няма абонамент, пробен период или заключено съдържание.")}
             </p>
             <a href="#kursove" className="btn mt-6 px-6 py-3 text-sm">Започни сега {I.arrow}</a>
           </div>
@@ -627,7 +623,7 @@ function Landing({ theme }: { theme: Theme }) {
           {faqs.map(([q, a]) => (
             <details key={q} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-accent">
-                {q}
+                {tr(q)}
                 <span className="text-2xl font-normal text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="pb-5 leading-relaxed text-mute">{tr(a)}</p>
@@ -667,7 +663,7 @@ function Catalog() {
           <h2 className="eyebrow text-second">{tr("Курсове")}</h2>
           <p className="display mt-3 text-3xl leading-tight sm:text-4xl">{tr("Каталог")}</p>
           <p className="mt-3 text-mute">
-            {courses.length} курса · {ALL_LESSONS} урока · около {fmtHours(ALL_MIN)} материал
+            {courses.length} {tr("курса")} · {ALL_LESSONS} {tr("урока")} · {tr("около")} {fmtHours(ALL_MIN)} {tr("материал")}
           </p>
         </div>
         <label className="field flex w-full items-center gap-2 px-4 text-mute sm:w-72">
@@ -720,7 +716,7 @@ function Catalog() {
               <h3 className="display mt-4 text-[1.35rem] leading-snug group-hover:text-accent">{c.name}</h3>
               <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-mute">{c.summary}</p>
               <p className="mt-5 flex items-center justify-between text-xs text-mute">
-                <span>{c.modules.length} модула · {n} урока · {fmtHours(totalMinutes(c))}</span>
+                <span>{c.modules.length} {tr("модула")} · {n} {tr("урока")} · {fmtHours(totalMinutes(c))}</span>
                 {d > 0 && <span className="font-mono text-accent">{d}/{n}</span>}
               </p>
               <Bar value={d / n} className="mt-3" />
@@ -780,7 +776,7 @@ function CoursePage({ c }: { c: Course }) {
               </div>
               <Bar value={d / n} className="h-1.5" />
             </div>
-            <p className="text-sm text-mute">{c.modules.length} модула · {n} урока · {fmtHours(totalMinutes(c))}</p>
+            <p className="text-sm text-mute">{c.modules.length} {tr("модула")} · {n} {tr("урока")} · {fmtHours(totalMinutes(c))}</p>
             {d === n && <a href={`#/sertifikat/${c.slug}`} className="btn-ghost px-4 py-2 text-sm">{tr("Вземи удостоверение")}</a>}
           </div>
         </div>
