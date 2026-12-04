@@ -909,6 +909,116 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "What language are the lessons in?",
     "ru": "На каком языке уроки?",
     "es": "¿En qué idioma están las lecciones?"
+  },
+  "Всеки урок е завършен текст с обяснения, стъпки, пример от практиката и чести грешки – не само резюме.": {
+    "en": "Every lesson includes complete explanations, steps, practical examples and common mistakes, not just a summary.",
+    "ru": "Каждый урок содержит полные объяснения, шаги, практические примеры и типичные ошибки, а не только краткое резюме.",
+    "es": "Cada lección incluye explicaciones completas, pasos, ejemplos prácticos y errores habituales, no solo un resumen."
+  },
+  "Учиш с ръцете си: задача с критерии за самопроверка към всеки урок, тестове по модули и курсови проекти.": {
+    "en": "Learn by doing: self-check tasks in every lesson, module quizzes and course projects.",
+    "ru": "Учитесь на практике: задания для самопроверки в каждом уроке, тесты по модулям и проекты.",
+    "es": "Aprende practicando: tareas de autoevaluación en cada lección, pruebas por módulo y proyectos."
+  },
+  "Отметки, бележки, дневник на активността и удостоверение за завършен курс. Всичко се пази в браузъра и се пренася с един файл.": {
+    "en": "Bookmarks, notes, activity history and completion certificates. Everything stays in your browser and can be transferred with a file.",
+    "ru": "Закладки, заметки, история активности и сертификаты. Всё хранится в браузере и переносится одним файлом.",
+    "es": "Marcadores, notas, historial de actividad y certificados. Todo se guarda en tu navegador y se puede trasladar con un archivo."
+  },
+  "Цялата школа е един HTML файл без сървър и регистрация. Можеш да я свалиш и да учиш без интернет.": {
+    "en": "The entire school is one HTML file, with no server or account required. Download it and study offline.",
+    "ru": "Вся школа работает из одного HTML-файла, без сервера и регистрации. Скачайте его и учитесь офлайн.",
+    "es": "Toda la escuela funciona en un archivo HTML, sin servidor ni registro. Descárgalo y estudia sin conexión."
+  },
+  "От първия микс до сцената: сигнал, софтуер, съдържание и работа в екип.": {
+    "en": "From your first mix to the stage: signal, software, content and teamwork.",
+    "ru": "От первого микса до сцены: сигнал, программы, контент и командная работа.",
+    "es": "De tu primera mezcla al escenario: señal, software, contenido y trabajo en equipo."
+  },
+  "От първия промпт през агентите и ИИ за визия до това как се обучават моделите.": {
+    "en": "From your first prompt to agents, visual AI and model training.",
+    "ru": "От первого промпта до агентов, визуального ИИ и обучения моделей.",
+    "es": "De tu primer prompt a los agentes, la IA visual y el entrenamiento de modelos."
+  },
+  "От асемблера и файловите формати до Ghidra, конкурентите ѝ и анализ с ИИ агенти.": {
+    "en": "From assembly and file formats to Ghidra, alternative tools and AI-assisted analysis.",
+    "ru": "От ассемблера и форматов файлов до Ghidra, альтернативных инструментов и анализа с ИИ.",
+    "es": "Del ensamblador y los formatos de archivo a Ghidra, herramientas alternativas y análisis con IA."
+  },
+  "Python, C, Linux и как кодът става машина – основата под ИИ и reverse engineering.": {
+    "en": "Python, C, Linux and how code becomes machine instructions: foundations for AI and reverse engineering.",
+    "ru": "Python, C, Linux и путь от кода до машинных инструкций: основы ИИ и реверс-инжиниринга.",
+    "es": "Python, C, Linux y cómo el código se convierte en instrucciones: bases para IA e ingeniería inversa."
+  },
+  "C в дълбочина, модерен C++, Rust и асемблер за x86-64 и ARM64 – кодът най-близо до машината.": {
+    "en": "Deep C, modern C++, Rust and assembly for x86-64 and ARM64: code closest to hardware.",
+    "ru": "Углублённый C, современный C++, Rust и ассемблер для x86-64 и ARM64: код на уровне железа.",
+    "es": "C avanzado, C++ moderno, Rust y ensamblador x86-64 y ARM64: programación próxima al hardware."
+  },
+  "HTML, CSS, JavaScript, Node.js и игри на Canvas – с кратки видеа със субтитри към част от уроците.": {
+    "en": "HTML, CSS, JavaScript, Node.js and Canvas games, with short subtitled videos for some lessons.",
+    "ru": "HTML, CSS, JavaScript, Node.js и игры на Canvas с короткими видео и субтитрами к некоторым урокам.",
+    "es": "HTML, CSS, JavaScript, Node.js y juegos con Canvas, con vídeos breves subtitulados en algunas lecciones."
+  },
+  "Не. Всяка пътека започва от нулата, а към всеки курс пише какво трябва да знаеш предварително.": {
+    "en": "No. Each path begins from scratch, and every course lists its prerequisites.",
+    "ru": "Нет. Каждое направление начинается с нуля, а в курсах указаны требования.",
+    "es": "No. Cada itinerario comienza desde cero y cada curso indica los requisitos."
+  },
+  "Започваш с безплатни и пробни версии. В уроците сочим алтернативи за всеки бюджет, включително с отворен код.": {
+    "en": "You can begin with free and trial software. Lessons suggest alternatives for every budget, including open-source options.",
+    "ru": "Начать можно с бесплатных и пробных версий. В уроках есть альтернативы на любой бюджет, включая открытый код.",
+    "es": "Puedes empezar con programas gratuitos o de prueba. Las lecciones sugieren alternativas para todos los presupuestos, incluido código abierto."
+  },
+  "Да. Всички курсове и уроци са отворени – без абонамент, без регистрация и без скрити такси.": {
+    "en": "Yes. All courses and lessons are open, with no subscriptions, accounts or hidden fees.",
+    "ru": "Да. Все курсы и уроки открыты: без подписки, регистрации и скрытых платежей.",
+    "es": "Sí. Todos los cursos y lecciones son abiertos, sin suscripciones, registros ni cargos ocultos."
+  },
+  "Само в твоя браузър. Школата не събира данни и няма профили. За да продължиш на друго устройство, изнеси напредъка от „Моят напредък“ и го внеси там.": {
+    "en": "Only in your browser. The school collects no personal data and has no accounts. Export progress from “My progress” and import it on another device.",
+    "ru": "Только в браузере. Школа не собирает данные и не создаёт профили. Экспортируйте прогресс из «Мой прогресс» и импортируйте на другом устройстве.",
+    "es": "Solo en tu navegador. La escuela no recopila datos ni tiene cuentas. Exporta el progreso desde «Mi progreso» e impórtalo en otro dispositivo."
+  },
+  "Уроците са писмени. Към някои курсове има връзки към официални видео материали, а в края на всеки урок има бележки за бъдеща видео версия.": {
+    "en": "Lessons are written. Some courses link to official videos and include notes about future video versions.",
+    "ru": "Уроки текстовые. Некоторые курсы содержат ссылки на официальные видео и заметки о будущих видеоверсиях.",
+    "es": "Las lecciones son escritas. Algunos cursos enlazan a vídeos oficiales e incluyen notas sobre futuras versiones en vídeo."
+  },
+  "Интерфейсът е на български, английски, руски и испански. Пълните уроци са на български.": {
+    "en": "The interface is available in Bulgarian, English, Russian and Spanish. Full lessons remain in Bulgarian.",
+    "ru": "Интерфейс доступен на болгарском, английском, русском и испанском. Полные уроки пока на болгарском.",
+    "es": "La interfaz está disponible en búlgaro, inglés, ruso y español. Las lecciones completas siguen en búlgaro."
+  },
+  "Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.": {
+    "en": "Full lessons, exercises and projects, from your first mix to the stage, from your first line of code to your own agent, and from assembly to Ghidra.",
+    "ru": "Полные уроки, упражнения и проекты: от первого микса до сцены, от первой строки кода до своего агента и от ассемблера до Ghidra.",
+    "es": "Lecciones completas, ejercicios y proyectos, de tu primera mezcla al escenario, de tu primera línea de código a tu propio agente y del ensamblador a Ghidra."
+  },
+  "Всичко в школата е безплатно за учене: всички курсове, уроци, упражнения, тестове и проекти. Няма абонамент, пробен период или заключено съдържание.": {
+    "en": "Everything in this school is free to learn: all courses, lessons, exercises, quizzes and projects. No subscription, trial period or locked content.",
+    "ru": "Всё обучение бесплатно: курсы, уроки, упражнения, тесты и проекты. Без подписки, пробного периода и закрытого контента.",
+    "es": "Todo el contenido es gratuito: cursos, lecciones, ejercicios, pruebas y proyectos. Sin suscripciones, periodos de prueba ni contenido bloqueado."
+  },
+  "Поверителност: школата не събира лични данни – няма регистрация, аналитика или бисквитки за проследяване. Напредъкът се пази само в твоя браузър. Външните връзки водят към сайтове със собствени правила. Уроците са образователни материали и не са правен съвет.": {
+    "en": "Privacy: the school collects no personal data. No registration, analytics or tracking cookies. Progress stays in your browser. External sites have their own policies. Lessons are educational material, not legal advice.",
+    "ru": "Конфиденциальность: школа не собирает персональные данные. Нет регистрации, аналитики и отслеживающих cookie. Прогресс хранится в браузере. У сторонних сайтов свои правила. Уроки носят учебный характер и не являются юридической консультацией.",
+    "es": "Privacidad: la escuela no recopila datos personales. Sin registro, analítica ni cookies de seguimiento. El progreso permanece en tu navegador. Los sitios externos tienen sus propias políticas. Las lecciones son educativas, no asesoramiento jurídico."
+  },
+  "Завършени уроци, отметки и бележки. Нищо не се изпраща никъде. Изнеси файл, за да пренесеш напредъка на друго устройство.": {
+    "en": "Completed lessons, bookmarks and notes. Nothing is sent anywhere. Export a file to move your progress to another device.",
+    "ru": "Завершённые уроки, закладки и заметки. Данные никуда не отправляются. Экспортируйте файл для переноса прогресса.",
+    "es": "Lecciones completadas, marcadores y notas. No se envía nada. Exporta un archivo para llevar tu progreso a otro dispositivo."
+  },
+  "Всяко квадратче е един ден. Колкото по-ярко, толкова повече уроци си завършил.": {
+    "en": "Each square is a day. Brighter squares mean more completed lessons.",
+    "ru": "Каждый квадрат — один день. Чем ярче, тем больше уроков завершено.",
+    "es": "Cada cuadro representa un día. Cuanto más brillante, más lecciones completadas."
+  },
+  "Удостоверението се създава в браузъра на ученика по отбелязания от него напредък. То не е официален документ за образование и не е проверено от трета страна.": {
+    "en": "The certificate is created in the student's browser based on self-reported progress. It is not an official qualification and has not been independently verified.",
+    "ru": "Сертификат создаётся в браузере учащегося на основе отмеченного прогресса. Это не официальный документ об образовании, и независимая проверка не проводилась.",
+    "es": "El certificado se genera en el navegador según el progreso declarado. No es un título oficial ni ha sido verificado por terceros."
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}
