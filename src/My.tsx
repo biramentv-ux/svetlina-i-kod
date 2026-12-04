@@ -84,7 +84,7 @@ export function MyPage() {
     try {
       const r = await fetch(location.pathname, { cache: "no-store" });
       if (!r.ok) throw new Error();
-      download("svetlina-i-kod.html", await r.text(), "text/html");
+      download("dyraxium.html", await r.text(), "text/html");
       setMsg("Файлът е свален. Отвори го с браузъра и учиш и без интернет.");
     } catch {
       setMsg("Свалянето не стана оттук. Отвори школата онлайн и опитай отново.");
@@ -195,7 +195,7 @@ export function MyPage() {
           )}
           {noteKeys.length > 0 && (
             <button
-              onClick={() => download("belezhki-svetlina-i-kod.md", noteKeys.map((k) => { const t = titleOf(k)!; return `## ${t.title}\n_${t.c.name}_\n\n${notes[k].trim()}\n`; }).join("\n"), "text/markdown")}
+              onClick={() => download("dyraxium-notes.md", noteKeys.map((k) => { const t = titleOf(k)!; return `## ${t.title}\n_${t.c.name}_\n\n${notes[k].trim()}\n`; }).join("\n"), "text/markdown")}
               className="btn-ghost mt-4 px-4 py-2 text-sm"
             >{tr("Свали бележките (.md)")}</button>
           )}
@@ -253,7 +253,7 @@ export function Certificate({ c }: { c: Course }) {
         <button onClick={() => print()} className="btn mt-4 px-5 py-3 text-sm">{tr("Отпечатай или запази като PDF")}</button>
       </div>
       <div className="cert mt-8 rounded-2xl border-2 border-primary bg-surface p-8 text-center sm:p-14">
-        <p className="eyebrow text-accent">{tr("Светлина и код · безплатна школа")}</p>
+        <p className="eyebrow text-accent">{tr("DYRAXIUM · безплатна школа")}</p>
         <p className="mt-8 text-sm text-mute">{tr("Удостоверява се, че")}</p>
         <p className="display mt-3 text-3xl sm:text-5xl">{name.trim() || "…"}</p>
         <p className="mt-6 text-sm text-mute">{tr("завърши самостоятелно всички")} {n} {tr("урока от курса")}</p>
@@ -507,6 +507,6 @@ export function FocusTimer() {
 }
 function alertDone() {
   const t = document.title;
-  document.title = "Време за почивка – Светлина и код";
+  document.title = "Време за почивка – DYRAXIUM";
   setTimeout(() => (document.title = t), 8000);
 }

@@ -1,5 +1,5 @@
 {
-  "name": "svetlina-i-kod",
+  "name": "dyraxium-academy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -73,5 +73,5 @@
     "vite": "^8.3.6"
   },
   "packageManager": "pnpm@10.28.0",
-  "description": "Светлина и код – безплатна школа на български в един HTML файл"
+  "description": "DYRAXIUM | Open Tech Academy – безплатна школа за AI, програмиране, reverse engineering и VJ"
 }
