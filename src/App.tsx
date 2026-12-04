@@ -514,7 +514,7 @@ function Landing({ theme }: { theme: Theme }) {
             {tr(CONFIG.tagline)}. {tr("Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.")}
           </p>
           <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "240ms" }}>
-            <a href="#kursove" className="btn px-7 py-4 text-[15px]">Към курсовете {I.arrow}</a>
+            <a href="#kursove" className="btn px-7 py-4 text-[15px]">{tr("Към курсовете")} {I.arrow}</a>
             <a href="#pateki" className="btn-ghost px-6 py-4 text-[15px]">{tr("Избери пътека")}</a>
           </div>
           <p className="rise mt-5 text-sm text-mute" style={{ ["--d" as string]: "300ms" }}>{tr("Без абонамент · без регистрация · без такси")}</p>
@@ -539,7 +539,7 @@ function Landing({ theme }: { theme: Theme }) {
               <span className="mt-1 block truncate text-lg font-semibold group-hover:text-accent">{lastCourse.modules[last.mi].l[last.li][0]}</span>
               <span className="block truncate text-sm text-mute">{lastCourse.name} · завършени общо {doneCount} от {ALL_LESSONS} урока</span>
             </span>
-            <span className="btn px-5 py-3 text-xs">Продължи {I.arrow}</span>
+            <span className="btn px-5 py-3 text-xs">{tr("Продължи")} {I.arrow}</span>
           </a>
         </section>
       )}
@@ -570,7 +570,7 @@ function Landing({ theme }: { theme: Theme }) {
                 <article key={t.n} className="panel reveal flex min-w-0 flex-col bg-bg p-6" style={{ ["--d" as string]: `${ti * 90}ms` }}>
                   <div className="flex items-baseline justify-between">
                     <span className="display text-4xl italic text-accent">{t.n}</span>
-                    <span className="text-xs text-mute">{cs.length} курса · {n} урока</span>
+                    <span className="text-xs text-mute">{cs.length} {tr("курса")} · {n} {tr("урока")}</span>
                   </div>
                   <h3 className="display mt-3 text-2xl leading-tight">{tr(t.title)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mute">{tr(t.text)}</p>
@@ -590,7 +590,7 @@ function Landing({ theme }: { theme: Theme }) {
                     })}
                   </ol>
                   {cs[0] && (
-                    <a href={`#/kurs/${cs[0].slug}`} className="btn-ghost mt-5 justify-center px-4 py-3 text-xs">Започни от първия {I.arrow}</a>
+                    <a href={`#/kurs/${cs[0].slug}`} className="btn-ghost mt-5 justify-center px-4 py-3 text-xs">{tr("Започни от първия")} {I.arrow}</a>
                   )}
                 </article>
               );
@@ -612,7 +612,7 @@ function Landing({ theme }: { theme: Theme }) {
             <p className="max-w-xl text-lg leading-relaxed text-soft">
               {tr("Всичко в школата е безплатно за учене: всички курсове, уроци, упражнения, тестове и проекти. Няма абонамент, пробен период или заключено съдържание.")}
             </p>
-            <a href="#kursove" className="btn mt-6 px-6 py-3 text-sm">Започни сега {I.arrow}</a>
+            <a href="#kursove" className="btn mt-6 px-6 py-3 text-sm">{tr("Започни сега")} {I.arrow}</a>
           </div>
         </div>
       </section>
@@ -800,7 +800,7 @@ function CoursePage({ c }: { c: Course }) {
                 >
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
                     <span>
-                      <span className="eyebrow text-accent">Модул {String(mi + 1).padStart(2, "0")}</span>
+                      <span className="eyebrow text-accent">{tr("Модул")} {String(mi + 1).padStart(2, "0")}</span>
                       <span className="mt-1.5 block text-lg font-semibold group-hover:text-accent">{m.t}</span>
                       <span className="mt-0.5 block text-sm text-mute">{m.goal}</span>
                     </span>
@@ -997,7 +997,7 @@ function QuizView({ z, onPass }: { z: Quiz; onPass: () => void }) {
             Резултат: {score} от {z.length}{score === z.length ? " – отлично!" : " – прегледай уроците и опитай пак."}
           </p>
           {score === z.length ? (
-            <button onClick={onPass} className="btn px-5 py-3 text-xs">Продължи {I.arrow}</button>
+            <button onClick={onPass} className="btn px-5 py-3 text-xs">{tr("Продължи")} {I.arrow}</button>
           ) : (
             <button onClick={() => { setAns(z.map(() => null)); setChecked(false); }} className="btn-ghost px-5 py-3 text-xs">{tr("Опитай отново")}</button>
           )}
