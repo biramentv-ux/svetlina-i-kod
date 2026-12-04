@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">DYRAXIUM | Open Tech Academy</title>
+  <desc id="desc">Графичен банер на безплатната технологична академия DYRAXIUM. Изследвай. Създавай. Надграждай.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0f16"/>
+      <stop offset="52%" stop-color="#121827"/>
+      <stop offset="100%" stop-color="#0b2528"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffa640" stop-opacity=".85"/>
+      <stop offset="60%" stop-color="#5fd6c8" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#5fd6c8" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffa640"/>
+      <stop offset="100%" stop-color="#5fd6c8"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0%" stop-color="#5fd6c8" stop-opacity=".28"/>
+      <stop offset="58%" stop-color="#5fd6c8" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#5fd6c8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#799097" stroke-opacity=".115" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" rx="22" fill="url(#background)"/>
+  <rect width="1280" height="420" rx="22" fill="url(#grid)"/>
+  <rect x="1.5" y="1.5" width="1277" height="417" rx="21" stroke="#9bb6bf" stroke-opacity=".18" stroke-width="3" fill="none"/>
+  <path d="M45 42H1230" stroke="url(#edge)" stroke-width="2.5"/>
+
+  <!-- Distinctive orbit-and-X motif; original vector artwork. -->
+  <circle cx="1003" cy="208" r="248" fill="url(#halo)"/>
+  <circle cx="1003" cy="208" r="160" fill="none" stroke="#5fd6c8" stroke-opacity=".25" stroke-width="1.5"/>
+  <circle cx="1003" cy="208" r="124" fill="none" stroke="#ffa640" stroke-opacity=".21" stroke-width="1.5"/>
+  <ellipse cx="1003" cy="208" rx="204" ry="78" transform="rotate(-29 1003 208)" fill="none" stroke="url(#orbit)" stroke-width="2.5" stroke-opacity=".63"/>
+  <ellipse cx="1003" cy="208" rx="190" ry="97" transform="rotate(46 1003 208)" fill="none" stroke="#5fd6c8" stroke-width="1" stroke-opacity=".37"/>
+  <path d="M931 112L1075 304M1075 112L931 304" stroke="#5fd6c8" stroke-opacity=".18" stroke-width="39" filter="url(#glow)"/>
+  <path d="M931 112L1075 304M1075 112L931 304" stroke="#f8fafc" stroke-width="16" stroke-linecap="round"/>
+  <path d="M931 112L1075 304" stroke="#ffa640" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1152" cy="120" r="6" fill="#ffa640"/>
+  <circle cx="866" cy="306" r="5" fill="#5fd6c8"/>
+  <path d="M822 338H1185M860 78H1153" stroke="#5fd6c8" stroke-opacity=".23" stroke-width="1"/>
+
+  <rect x="62" y="78" width="213" height="35" rx="17.5" fill="#ffa640" fill-opacity=".09" stroke="#ffa640" stroke-opacity=".55"/>
+  <circle cx="82" cy="95.5" r="4" fill="#ffa640"/>
+  <text x="97" y="101" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#ffd7a5">LEARN · BUILD · EXPLORE</text>
+
+  <text x="61" y="208" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="900" letter-spacing="3.2" fill="#f7f4ec">DYRA<tspan fill="#ffa640">X</tspan>IUM</text>
+  <text x="65" y="252" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="8" fill="#5fd6c8">OPEN TECH ACADEMY</text>
+  <text x="65" y="308" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="500" fill="#ecede8">Изследвай. Създавай. Надграждай.</text>
+  <text x="65" y="363" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#a9b5b7">28 КУРСА  ·  6 НАПРАВЛЕНИЯ  ·  БЕЗПЛАТНО  ·  ОФЛАЙН</text>
+
+  <path d="M62 387H1215" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1"/>
+</svg>
