@@ -1016,9 +1016,104 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "es": "Cada cuadro representa un día. Cuanto más brillante, más lecciones completadas."
   },
   "Удостоверението се създава в браузъра на ученика по отбелязания от него напредък. То не е официален документ за образование и не е проверено от трета страна.": {
-    "en": "The certificate is created in the student's browser based on self-reported progress. It is not an official qualification and has not been independently verified.",
+    "en": "The certificate is generated in the student's browser using self-reported progress. It is not an official qualification and has not been independently verified.",
     "ru": "Сертификат создаётся в браузере учащегося на основе отмеченного прогресса. Это не официальный документ об образовании, и независимая проверка не проводилась.",
     "es": "El certificado se genera en el navegador según el progreso declarado. No es un título oficial ni ha sido verificado por terceros."
+  },
+  "Безплатна школа": {
+    "en": "Free school",
+    "ru": "Бесплатная школа",
+    "es": "Escuela gratuita"
+  },
+  "около": {
+    "en": "about",
+    "ru": "около",
+    "es": "aproximadamente"
+  },
+  "ч": {
+    "en": "h",
+    "ru": "ч",
+    "es": "h"
+  },
+  "завършени урока": {
+    "en": "lessons completed",
+    "ru": "завершённых уроков",
+    "es": "lecciones completadas"
+  },
+  "започнати курса": {
+    "en": "courses started",
+    "ru": "начатых курсов",
+    "es": "cursos empezados"
+  },
+  "завършени курса": {
+    "en": "courses completed",
+    "ru": "завершённых курсов",
+    "es": "cursos completados"
+  },
+  "поредни дни": {
+    "en": "day streak",
+    "ru": "дней подряд",
+    "es": "días seguidos"
+  },
+  "★ Запазен": {
+    "en": "★ Saved",
+    "ru": "★ Сохранено",
+    "es": "★ Guardado"
+  },
+  "☆ Запази": {
+    "en": "☆ Save",
+    "ru": "☆ Сохранить",
+    "es": "☆ Guardar"
+  },
+  "Няма отметки. В урока избери „Запази“, за да се върнеш към него по-късно.": {
+    "en": "No bookmarks yet. Select “Save” in a lesson to return later.",
+    "ru": "Закладок пока нет. Нажмите «Сохранить» в уроке, чтобы вернуться к нему.",
+    "es": "Aún no hay marcadores. Selecciona «Guardar» en una lección para volver después."
+  },
+  "Няма бележки. Пиши ги под всеки урок – пазят се автоматично.": {
+    "en": "No notes yet. Add them below any lesson: they save automatically.",
+    "ru": "Заметок пока нет. Пишите их под уроками: они сохраняются автоматически.",
+    "es": "Aún no hay notas. Escríbelas bajo cualquier lección: se guardan automáticamente."
+  },
+  "Още нямаш завършени уроци.": {
+    "en": "You haven't completed any lessons yet.",
+    "ru": "Вы пока не завершили ни одного урока.",
+    "es": "Aún no has completado ninguna lección."
+  },
+  "Отговори наум, после отвори картата.": {
+    "en": "Think of an answer, then reveal the card.",
+    "ru": "Ответьте мысленно, затем откройте карточку.",
+    "es": "Piensa en una respuesta y luego revela la tarjeta."
+  },
+  "Въпросите от тестовете и картите от завършените уроци се връщат през все по-дълги интервали: на следващия ден, след 3, 7 и 16 дни. Грешният отговор връща картата в началото.": {
+    "en": "Quiz questions and cards from completed lessons reappear at increasing intervals: the next day, after 3, 7 and 16 days. A wrong answer resets the card.",
+    "ru": "Вопросы и карточки из завершённых уроков повторяются через возрастающие интервалы: на следующий день, через 3, 7 и 16 дней. Неверный ответ возвращает карточку в начало.",
+    "es": "Las preguntas y tarjetas de lecciones completadas reaparecen a intervalos crecientes: al día siguiente, después de 3, 7 y 16 días. Una respuesta incorrecta reinicia la tarjeta."
+  },
+  "Пълният текст на курса остава на български.": {
+    "en": "The full course text remains in Bulgarian.",
+    "ru": "Полный текст курса остаётся на болгарском.",
+    "es": "El texto completo del curso sigue en búlgaro."
+  },
+  "Готово:": {
+    "en": "Done:",
+    "ru": "Готово:",
+    "es": "Listo:"
+  },
+  "Да изтрия ли целия напредък, отметките и бележките в този браузър? Това не може да се отмени.": {
+    "en": "Delete all progress, bookmarks and notes in this browser? This cannot be undone.",
+    "ru": "Удалить весь прогресс, закладки и заметки в этом браузере? Это действие нельзя отменить.",
+    "es": "¿Borrar todo el progreso, los marcadores y las notas de este navegador? No se puede deshacer."
+  },
+  "Данните са изтрити.": {
+    "en": "Data deleted.",
+    "ru": "Данные удалены.",
+    "es": "Datos borrados."
+  },
+  "Кои са основните идеи на урока": {
+    "en": "What are the key ideas of the lesson",
+    "ru": "Каковы основные идеи урока",
+    "es": "Cuáles son las ideas clave de la lección"
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}
