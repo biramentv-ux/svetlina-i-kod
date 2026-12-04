@@ -74,7 +74,7 @@ export function importData(text: string): number {
   let n = 0;
   for (const [k, v] of Object.entries(j.data as Record<string, unknown>)) {
     if (!OWN(k)) continue;
-    localStorage.setItem(k, typeof v === "string" && (k === "sk-theme" || k === "sk-voice" || k === "sk-rate") ? v : JSON.stringify(v));
+    localStorage.setItem(k, typeof v === "string" && (k === "sk-theme" || k === "sk-voice" || k === "sk-rate" || k === "sk-language") ? v : JSON.stringify(v));
     n++;
   }
   return n;
