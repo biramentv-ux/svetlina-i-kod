@@ -12,8 +12,8 @@ import { logActivity, FONT_SIZES } from "./store";
 
 /* ====== РЕДАКТИРАЙ ТУК ====== */
 const CONFIG = {
-  brand: "Светлина и код",
-  tagline: "Безплатна школа на български за VJ, програмиране, изкуствен интелект и reverse engineering",
+  brand: "DYRAXIUM",
+  tagline: "Изследвай. Създавай. Надграждай.",
 };
 
 const features = [
@@ -297,9 +297,9 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
       </a>
       <header className="hdr no-print sticky top-0 z-40 border-b border-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5 whitespace-nowrap" aria-label={tr("Светлина и код – начало")}>
+          <a href="#" className="flex items-center gap-2.5 whitespace-nowrap" aria-label={tr("DYRAXIUM – начало")}>
             <Logo />
-            <span className="display text-[17px] sm:text-lg">Светлина <span className="text-accent">и</span> код</span>
+            <span className="display text-[17px] sm:text-lg">DYRA<span className="text-accent">X</span>IUM</span>
           </a>
           <nav className="flex items-center gap-2 text-sm text-mute sm:gap-3" aria-label={tr("Основна навигация")}>
             <a href="#kursove" className="hidden px-2 py-2 hover:text-ink sm:block">{tr("Курсове")}</a>
@@ -332,7 +332,7 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="flex items-center gap-2.5"><Logo size={24} /><span className="display text-lg">{tr(CONFIG.brand)}</span></p>
-            <p className="mt-3 max-w-sm text-sm text-mute">{tr(CONFIG.tagline)}.</p>
+            <p className="mt-3 max-w-sm text-sm text-mute">{tr(CONFIG.tagline)}</p>
             <p className="mt-4 text-sm text-mute">{courses.length} {tr("курса")} · {ALL_LESSONS} {tr("урока")} · {tr("0 лв.")}</p>
           </div>
           <div>
@@ -511,7 +511,7 @@ function Landing({ theme }: { theme: Theme }) {
             <span className="italic text-accent">{tr("Мисли с код.")}</span>
           </h1>
           <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "160ms" }}>
-            {tr(CONFIG.tagline)}. {tr("Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.")}
+            {tr(CONFIG.tagline)} {tr("Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.")}
           </p>
           <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "240ms" }}>
             <a href="#kursove" className="btn px-7 py-4 text-[15px]">{tr("Към курсовете")} {I.arrow}</a>

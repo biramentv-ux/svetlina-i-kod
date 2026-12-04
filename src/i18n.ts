@@ -10,15 +10,15 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "ru": "Язык",
     "es": "Idioma"
   },
-  "Светлина и код": {
-    "en": "Light and Code",
-    "ru": "Свет и код",
-    "es": "Luz y Código"
+  "DYRAXIUM": {
+    "en": "DYRAXIUM",
+    "ru": "DYRAXIUM",
+    "es": "DYRAXIUM"
   },
-  "Светлина и код – безплатна школа": {
-    "en": "Light and Code – free school",
-    "ru": "Свет и код – бесплатная школа",
-    "es": "Luz y Código – escuela gratuita"
+  "DYRAXIUM – безплатна школа": {
+    "en": "DYRAXIUM – free school",
+    "ru": "DYRAXIUM – бесплатная школа",
+    "es": "DYRAXIUM – escuela gratuita"
   },
   "Безплатна школа на български за VJ, програмиране, изкуствен интелект и reverse engineering": {
     "en": "Free school for VJ, programming, artificial intelligence and reverse engineering",
@@ -190,10 +190,10 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "ru": "Перейти к содержимому",
     "es": "Ir al contenido"
   },
-  "Светлина и код – начало": {
-    "en": "Light and Code – home",
-    "ru": "Свет и код – главная",
-    "es": "Luz y Código – inicio"
+  "DYRAXIUM – начало": {
+    "en": "DYRAXIUM – home",
+    "ru": "DYRAXIUM – главная",
+    "es": "DYRAXIUM – inicio"
   },
   "Основна навигация": {
     "en": "Main navigation",
@@ -685,10 +685,10 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "ru": "Печать или сохранить в PDF",
     "es": "Imprimir o guardar como PDF"
   },
-  "Светлина и код · безплатна школа": {
-    "en": "Light and Code · free school",
-    "ru": "Свет и код · бесплатная школа",
-    "es": "Luz y Código · escuela gratuita"
+  "DYRAXIUM · безплатна школа": {
+    "en": "DYRAXIUM · free school",
+    "ru": "DYRAXIUM · бесплатная школа",
+    "es": "DYRAXIUM · escuela gratuita"
   },
   "Удостоверява се, че": {
     "en": "This certifies that",
@@ -1114,6 +1114,11 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "What are the key ideas of the lesson",
     "ru": "Каковы основные идеи урока",
     "es": "Cuáles son las ideas clave de la lección"
+  },
+  "Изследвай. Създавай. Надграждай.": {
+    "en": "Explore. Create. Evolve.",
+    "ru": "Исследуй. Создавай. Развивай.",
+    "es": "Explora. Crea. Evoluciona."
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}
@@ -1125,7 +1130,7 @@ export function getLanguage(): Language {return current;}
 export function changeLanguage(lang:Language): void {
  current=valid(lang)?lang:"bg";
  try { localStorage.setItem(LANGUAGE_KEY,current); } catch { /* private browsing */ }
- if(typeof document!=="undefined") {document.documentElement.lang=current;document.title=tr("Светлина и код – безплатна школа");}
+ if(typeof document!=="undefined") {document.documentElement.lang=current;document.title="DYRAXIUM | Open Tech Academy";}
 }
 export function tr(value:string): string {
  const key=value.replace(/\s+/g," ").trim();
