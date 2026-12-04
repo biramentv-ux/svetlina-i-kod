@@ -1,3 +1,4 @@
+import { tr, LANGUAGES, changeLanguage, readLanguage, type Language } from "./i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { content, type Content } from "./content";
 import { full } from "./content/full";
@@ -196,7 +197,7 @@ function Logo({ size = 28 }: { size?: number }) {
 /* ───────── Търсене в курсове и уроци ───────── */
 type Hit = { kind: "Курс" | "Урок"; title: string; sub: string; href: string; hay: string };
 const INDEX: Hit[] = courses.flatMap((c) => [
-  { kind: "Курс" as const, title: c.name, sub: `${c.cat} · ${c.level}`, href: `#/kurs/${c.slug}`, hay: `${c.name} ${c.summary} ${c.tools.join(" ")}`.toLowerCase() },
+  { kind: "Курс" as const, title: c.name, sub: `${tr(c.cat)} · ${tr(c.level)}`, href: `#/kurs/${c.slug}`, hay: `${c.name} ${c.summary} ${c.tools.join(" ")}`.toLowerCase() },
   ...c.modules.flatMap((m, mi) =>
     m.l.map(([t], li) => ({ kind: "Урок" as const, title: t, sub: `${c.name} · ${m.t}`, href: lessonHref(c.slug, mi, li), hay: `${t} ${m.t}`.toLowerCase() }))
   ),
@@ -222,7 +223,7 @@ function Search({ onClose }: { onClose: () => void }) {
   };
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-scrim px-4 pt-[10vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label="Търсене" className="pop w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-bg shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label={tr("Търсене")} className="pop w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-bg shadow-2xl">
         <div className="flex items-center gap-3 border-b border-line px-4 text-mute">
           {I.search}
           <input
@@ -235,11 +236,11 @@ function Search({ onClose }: { onClose: () => void }) {
               else if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
               else if (e.key === "Enter") go(hits[sel]);
             }}
-            placeholder="Търси курс или урок…"
-            aria-label="Търси курс или урок"
+            placeholder={tr("Търси курс или урок…")}
+            aria-label={tr("Търси курс или урок")}
             className="h-14 w-full bg-transparent text-base text-fg placeholder:text-faint focus:outline-none"
           />
-          <button onClick={onClose} className="kbd shrink-0" aria-label="Затвори търсенето">Esc</button>
+          <button onClick={onClose} className="kbd shrink-0" aria-label={tr("Затвори търсенето")}>Esc</button>
         </div>
         <ul ref={list} className="max-h-[55vh] overflow-y-auto py-2">
           {hits.map((h, i) => (
@@ -249,7 +250,7 @@ function Search({ onClose }: { onClose: () => void }) {
                 onMouseEnter={() => setSel(i)}
                 className={`mx-2 flex w-[calc(100%-1rem)] items-start gap-3 rounded-lg px-3 py-2.5 text-left ${i === sel ? "bg-hover" : ""}`}
               >
-                <span className={`eyebrow mt-1 w-10 shrink-0 ${h.kind === "Курс" ? "text-second" : "text-accent"}`}>{h.kind}</span>
+                <span className={`eyebrow mt-1 w-10 shrink-0 ${h.kind === "Курс" ? "text-second" : "text-accent"}`}>{tr(h.kind)}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm text-fg">{h.title}</span>
                   <span className="block truncate text-xs text-faint">{h.sub}</span>
@@ -257,7 +258,7 @@ function Search({ onClose }: { onClose: () => void }) {
               </button>
             </li>
           ))}
-          {hits.length === 0 && <li className="px-4 py-6 text-sm text-mute">Нищо не намерих. Опитай с друга дума.</li>}
+          {hits.length === 0 && <li className="px-4 py-6 text-sm text-mute">{tr("Нищо не намерих. Опитай с друга дума.")}</li>}
         </ul>
         <p className="border-t border-line px-4 py-2 text-xs text-faint">
           {q.trim() ? `${hits.length}${hits.length === 40 ? "+" : ""} резултата` : `${courses.length} курса · ${ALL_LESSONS} урока`} · стрелки и Enter за избор
@@ -268,7 +269,7 @@ function Search({ onClose }: { onClose: () => void }) {
 }
 
 /* ───────── Обща рамка ───────── */
-function Shell({ children, theme, toggleTheme }: { children: ReactNode; theme: Theme; toggleTheme: () => void }) {
+function Shell({ children, theme, toggleTheme, language, setLanguage }: { children: ReactNode; theme: Theme; toggleTheme: () => void; language: Language; setLanguage: (lang: Language) => void }) {
   const [search, setSearch] = useState(false);
   const [help, setHelp] = useState(false);
   useEffect(() => {
@@ -292,55 +293,64 @@ function Shell({ children, theme, toggleTheme }: { children: ReactNode; theme: T
   return (
     <div className="min-h-screen bg-bg text-fg">
       <a href="#sadarzhanie" onClick={(e) => { e.preventDefault(); document.getElementById("sadarzhanie")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary">
-        Към съдържанието
+        {tr("Към съдържанието")}
       </a>
       <header className="hdr no-print sticky top-0 z-40 border-b border-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="#" className="flex items-center gap-2.5 whitespace-nowrap" aria-label="Светлина и код – начало">
+          <a href="#" className="flex items-center gap-2.5 whitespace-nowrap" aria-label={tr("Светлина и код – начало")}>
             <Logo />
             <span className="display text-[17px] sm:text-lg">Светлина <span className="text-accent">и</span> код</span>
           </a>
-          <nav className="flex items-center gap-2 text-sm text-mute sm:gap-3" aria-label="Основна навигация">
-            <a href="#kursove" className="hidden px-2 py-2 hover:text-ink sm:block">Курсове</a>
-            <a href="#pateki" className="hidden px-2 py-2 hover:text-ink md:block">Пътеки</a>
-            <a href="#vaprosi" className="hidden px-2 py-2 hover:text-ink md:block">Въпроси</a>
-            <a href="#/moi" className="px-2 py-2 hover:text-ink" title="Моят напредък"><span className="hidden sm:inline">Моят напредък</span><span className="sm:hidden" aria-label="Моят напредък">★</span></a>
-            <a href="https://github.com/biramentv-ux/svetlina-i-kod" target="_blank" rel="noopener noreferrer" className="hidden px-2 py-2 hover:text-ink xl:block">Код</a>
-            <button onClick={() => setSearch(true)} className="icon-btn px-3 text-sm" aria-label="Търсене в курсове и уроци">
+          <nav className="flex items-center gap-2 text-sm text-mute sm:gap-3" aria-label={tr("Основна навигация")}>
+            <a href="#kursove" className="hidden px-2 py-2 hover:text-ink sm:block">{tr("Курсове")}</a>
+            <a href="#pateki" className="hidden px-2 py-2 hover:text-ink md:block">{tr("Пътеки")}</a>
+            <a href="#vaprosi" className="hidden px-2 py-2 hover:text-ink md:block">{tr("Въпроси")}</a>
+            <a href="#/moi" className="px-2 py-2 hover:text-ink" title={tr("Моят напредък")}><span className="hidden sm:inline">{tr("Моят напредък")}</span><span className="sm:hidden" aria-label={tr("Моят напредък")}>★</span></a>
+            <a href="https://github.com/biramentv-ux/svetlina-i-kod" target="_blank" rel="noopener noreferrer" className="hidden px-2 py-2 hover:text-ink xl:block">{tr("Код")}</a>
+            <button onClick={() => setSearch(true)} className="icon-btn px-3 text-sm" aria-label={tr("Търсене в курсове и уроци")}>
               {I.search}
-              <span className="hidden sm:inline">Търсене</span>
+              <span className="hidden sm:inline">{tr("Търсене")}</span>
               <span className="kbd hidden lg:inline">/</span>
             </button>
-            <button onClick={toggleTheme} className="icon-btn" aria-label={theme === "dark" ? "Включи светла тема" : "Включи тъмна тема"}>
+            <label className="flex items-center" title={tr("Език")}>
+              <span className="sr-only">{tr("Език")}</span>
+              <select aria-label={tr("Език")} value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="h-9 max-w-[7rem] rounded-lg border border-line bg-surface px-2 text-xs text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                {LANGUAGES.map(({code,label}) => <option key={code} value={code}>{label}</option>)}
+              </select>
+            </label>
+            <button onClick={toggleTheme} className="icon-btn" aria-label={theme === "dark" ? tr("Включи светла тема") : tr("Включи тъмна тема")}>
               {theme === "dark" ? I.sun : I.moon}
             </button>
           </nav>
         </div>
       </header>
-      <main id="sadarzhanie" tabIndex={-1} className="outline-none">{children}</main>
+      <main id="sadarzhanie" tabIndex={-1} className="outline-none">
+        {language !== "bg" && <p role="note" className="mx-auto max-w-6xl px-4 py-2 text-xs text-mute sm:px-6">{tr("Интерфейсът е преведен. Пълните уроци и учебните материали засега са на български.")}</p>}
+        {children}
+      </main>
       <footer className="no-print border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="flex items-center gap-2.5"><Logo size={24} /><span className="display text-lg">{CONFIG.brand}</span></p>
-            <p className="mt-3 max-w-sm text-sm text-mute">{CONFIG.tagline}.</p>
+            <p className="flex items-center gap-2.5"><Logo size={24} /><span className="display text-lg">{tr(CONFIG.brand)}</span></p>
+            <p className="mt-3 max-w-sm text-sm text-mute">{tr(CONFIG.tagline)}.</p>
             <p className="mt-4 text-sm text-mute">{courses.length} курса · {ALL_LESSONS} урока · 0 лв.</p>
           </div>
           <div>
-            <p className="eyebrow text-second">Пътеки</p>
+            <p className="eyebrow text-second">{tr("Пътеки")}</p>
             <ul className="mt-3 space-y-2 text-sm text-soft">
-              {tracks.map((t) => <li key={t.n}><a href="#pateki" className="hover:text-accent">{t.title}</a></li>)}
+              {tracks.map((t) => <li key={t.n}><a href="#pateki" className="hover:text-accent">{tr(t.title)}</a></li>)}
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-second">Школата</p>
+            <p className="eyebrow text-second">{tr("Школата")}</p>
             <ul className="mt-3 space-y-2 text-sm text-soft">
-              <li><a href="#kursove" className="hover:text-accent">Всички курсове</a></li>
-              <li><a href="#/moi" className="hover:text-accent">Моят напредък</a></li>
-              <li><a href="#/pregovor" className="hover:text-accent">Преговор с карти</a></li>
-              <li><button onClick={() => setHelp(true)} className="hover:text-accent">Клавишни комбинации</button></li>
-              <li><a href="#vaprosi" className="hover:text-accent">Въпроси</a></li>
-              <li><button onClick={() => setSearch(true)} className="hover:text-accent">Търсене</button></li>
-              <li><a href="https://github.com/biramentv-ux/svetlina-i-kod" target="_blank" rel="noopener noreferrer" className="hover:text-accent">Изходен код (GitHub)</a></li>
+              <li><a href="#kursove" className="hover:text-accent">{tr("Всички курсове")}</a></li>
+              <li><a href="#/moi" className="hover:text-accent">{tr("Моят напредък")}</a></li>
+              <li><a href="#/pregovor" className="hover:text-accent">{tr("Преговор с карти")}</a></li>
+              <li><button onClick={() => setHelp(true)} className="hover:text-accent">{tr("Клавишни комбинации")}</button></li>
+              <li><a href="#vaprosi" className="hover:text-accent">{tr("Въпроси")}</a></li>
+              <li><button onClick={() => setSearch(true)} className="hover:text-accent">{tr("Търсене")}</button></li>
+              <li><a href="https://github.com/biramentv-ux/svetlina-i-kod" target="_blank" rel="noopener noreferrer" className="hover:text-accent">{tr("Изходен код (GitHub)")}</a></li>
             </ul>
           </div>
         </div>
@@ -499,25 +509,25 @@ function Landing({ theme }: { theme: Theme }) {
             <span className="dot blink" /> Безплатна школа · {courses.length} курса · {ALL_LESSONS} урока
           </p>
           <h1 className="rise display mt-6 max-w-3xl text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ ["--d" as string]: "80ms" }}>
-            Свири със светлина.<br />
-            <span className="italic text-accent">Мисли с код.</span>
+            {tr("Свири със светлина.")}<br />
+            <span className="italic text-accent">{tr("Мисли с код.")}</span>
           </h1>
           <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "160ms" }}>
-            {CONFIG.tagline}. Пълни уроци, упражнения и проекти – от първия микс
+            {tr(CONFIG.tagline)}. Пълни уроци, упражнения и проекти – от първия микс
             до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.
           </p>
           <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "240ms" }}>
             <a href="#kursove" className="btn px-7 py-4 text-[15px]">Към курсовете {I.arrow}</a>
-            <a href="#pateki" className="btn-ghost px-6 py-4 text-[15px]">Избери пътека</a>
+            <a href="#pateki" className="btn-ghost px-6 py-4 text-[15px]">{tr("Избери пътека")}</a>
           </div>
-          <p className="rise mt-5 text-sm text-mute" style={{ ["--d" as string]: "300ms" }}>Без абонамент · без регистрация · без такси</p>
+          <p className="rise mt-5 text-sm text-mute" style={{ ["--d" as string]: "300ms" }}>{tr("Без абонамент · без регистрация · без такси")}</p>
 
           <dl className="rise mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4" style={{ ["--d" as string]: "380ms" }}>
             {stats.map(([v, l]) => (
               <div key={l} className="bg-surface px-4 py-4">
                 <dt className="sr-only">{l}</dt>
                 <dd className="display text-2xl sm:text-3xl">{v}</dd>
-                <dd className="mt-1 text-sm text-mute">{l}</dd>
+                <dd className="mt-1 text-sm text-mute">{tr(l)}</dd>
               </div>
             ))}
           </dl>
@@ -528,7 +538,7 @@ function Landing({ theme }: { theme: Theme }) {
         <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
           <a href={lessonHref(last.slug, last.mi, last.li)} className="card group flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6">
             <span className="min-w-0">
-              <span className="eyebrow text-second">Продължи оттам, докъдето стигна</span>
+              <span className="eyebrow text-second">{tr("Продължи оттам, докъдето стигна")}</span>
               <span className="mt-1 block truncate text-lg font-semibold group-hover:text-accent">{lastCourse.modules[last.mi].l[last.li][0]}</span>
               <span className="block truncate text-sm text-mute">{lastCourse.name} · завършени общо {doneCount} от {ALL_LESSONS} урока</span>
             </span>
@@ -538,14 +548,14 @@ function Landing({ theme }: { theme: Theme }) {
       )}
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="eyebrow reveal text-second">Какво получаваш</h2>
-        <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">Учиш като в истинско студио – с текст, ръце и проверка.</p>
+        <h2 className="eyebrow reveal text-second">{tr("Какво получаваш")}</h2>
+        <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Учиш като в истинско студио – с текст, ръце и проверка.")}</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f, i) => (
             <article key={f.n} className="panel reveal p-7" style={{ ["--d" as string]: `${i * 70}ms` }}>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-glow font-mono text-xs text-accent">{f.n}</span>
-              <h3 className="mt-5 text-lg font-semibold leading-snug">{f.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-mute">{f.text}</p>
+              <h3 className="mt-5 text-lg font-semibold leading-snug">{tr(f.title)}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-mute">{tr(f.text)}</p>
             </article>
           ))}
         </div>
@@ -553,8 +563,8 @@ function Landing({ theme }: { theme: Theme }) {
 
       <section id="pateki" className="scroll-mt-16 border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="eyebrow reveal text-second">Пътеки</h2>
-          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">Четири посоки. Избери откъде да тръгнеш.</p>
+          <h2 className="eyebrow reveal text-second">{tr("Пътеки")}</h2>
+          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Четири посоки. Избери откъде да тръгнеш.")}</p>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {tracks.map((t, ti) => {
               const cs = t.slugs.map((s) => courses.find((c) => c.slug === s)).filter((c): c is Course => !!c);
@@ -565,8 +575,8 @@ function Landing({ theme }: { theme: Theme }) {
                     <span className="display text-4xl italic text-accent">{t.n}</span>
                     <span className="text-xs text-mute">{cs.length} курса · {n} урока</span>
                   </div>
-                  <h3 className="display mt-3 text-2xl leading-tight">{t.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-mute">{t.text}</p>
+                  <h3 className="display mt-3 text-2xl leading-tight">{tr(t.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mute">{tr(t.text)}</p>
                   <ol className="mt-5 flex-1 space-y-px">
                     {cs.map((c, i) => {
                       const ks = keysOf(c);
@@ -598,8 +608,8 @@ function Landing({ theme }: { theme: Theme }) {
         <div className="panel reveal relative grid gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
           <div className="halo pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative">
-            <p className="eyebrow text-accent">Цена</p>
-            <p className="display mt-3 text-6xl sm:text-8xl">0 лв.</p>
+            <p className="eyebrow text-accent">{tr("Цена")}</p>
+            <p className="display mt-3 text-6xl sm:text-8xl">{tr("0 лв.")}</p>
           </div>
           <div className="relative">
             <p className="max-w-xl text-lg leading-relaxed text-soft">
@@ -612,7 +622,7 @@ function Landing({ theme }: { theme: Theme }) {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-        <h2 id="vaprosi" className="eyebrow reveal scroll-mt-24 text-second">Често задавани въпроси</h2>
+        <h2 id="vaprosi" className="eyebrow reveal scroll-mt-24 text-second">{tr("Често задавани въпроси")}</h2>
         <div className="mt-6 border-t border-line">
           {faqs.map(([q, a]) => (
             <details key={q} className="group border-b border-line">
@@ -620,7 +630,7 @@ function Landing({ theme }: { theme: Theme }) {
                 {q}
                 <span className="text-2xl font-normal text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="pb-5 leading-relaxed text-mute">{a}</p>
+              <p className="pb-5 leading-relaxed text-mute">{tr(a)}</p>
             </details>
           ))}
         </div>
@@ -654,8 +664,8 @@ function Catalog() {
     <section id="kursove" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="eyebrow text-second">Курсове</h2>
-          <p className="display mt-3 text-3xl leading-tight sm:text-4xl">Каталог</p>
+          <h2 className="eyebrow text-second">{tr("Курсове")}</h2>
+          <p className="display mt-3 text-3xl leading-tight sm:text-4xl">{tr("Каталог")}</p>
           <p className="mt-3 text-mute">
             {courses.length} курса · {ALL_LESSONS} урока · около {fmtHours(ALL_MIN)} материал
           </p>
@@ -665,13 +675,13 @@ function Catalog() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Филтрирай курсовете…"
-            aria-label="Филтрирай курсовете"
+            placeholder={tr("Филтрирай курсовете…")}
+            aria-label={tr("Филтрирай курсовете")}
             className="h-11 w-full bg-transparent text-sm text-fg placeholder:text-faint focus:outline-none"
           />
         </label>
       </div>
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Категория">
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={tr("Категория")}>
         {CATS.map((c) => {
           const n = c === "Всички" ? courses.length : courses.filter((x) => x.cat === c).length;
           return (
@@ -689,11 +699,11 @@ function Catalog() {
         })}
       </div>
       {Object.values(done).some(Boolean) && (
-        <div className="-mt-2 mb-6 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="Напредък">
-          <span className="eyebrow mr-1 text-faint">Напредък</span>
+        <div className="-mt-2 mb-6 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label={tr("Напредък")}>
+          <span className="eyebrow mr-1 text-faint">{tr("Напредък")}</span>
           {STATUS.map((x) => (
             <button key={x} onClick={() => setSt(x)} aria-pressed={st === x}
-              className={`rounded-full border px-3 py-1 ${st === x ? "border-accent text-accent" : "border-line text-mute hover:text-fg"}`}>{x}</button>
+              className={`rounded-full border px-3 py-1 ${st === x ? "border-accent text-accent" : "border-line text-mute hover:text-fg"}`}>{tr(x)}</button>
           ))}
         </div>
       )}
@@ -704,8 +714,8 @@ function Catalog() {
           return (
             <a key={c.slug} href={`#/kurs/${c.slug}`} className="card reveal group flex flex-col p-6" style={{ ["--d" as string]: `${(i % 3) * 60}ms` }}>
               <span className="flex items-center justify-between gap-3">
-                <span className="eyebrow text-accent">{c.cat}</span>
-                <span className="text-xs text-faint">{c.level}</span>
+                <span className="eyebrow text-accent">{tr(c.cat)}</span>
+                <span className="text-xs text-faint">{tr(c.level)}</span>
               </span>
               <h3 className="display mt-4 text-[1.35rem] leading-snug group-hover:text-accent">{c.name}</h3>
               <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-mute">{c.summary}</p>
@@ -717,7 +727,7 @@ function Catalog() {
             </a>
           );
         })}
-        {list.length === 0 && <p className="text-mute">Няма курсове по тези критерии. Опитай търсенето горе – то намира и отделни уроци.</p>}
+        {list.length === 0 && <p className="text-mute">{tr("Няма курсове по тези критерии. Опитай търсенето горе – то намира и отделни уроци.")}</p>}
       </div>
     </section>
   );
@@ -755,30 +765,30 @@ function CoursePage({ c }: { c: Course }) {
       <section className="relative overflow-hidden border-b border-line">
         <div className="halo absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <a href="#kursove" className="text-sm text-mute hover:text-ink">← Всички курсове</a>
-          <p className="eyebrow rise mt-8 text-accent">{c.cat} · {c.level}</p>
+          <a href="#kursove" className="text-sm text-mute hover:text-ink">{tr("← Всички курсове")}</a>
+          <p className="eyebrow rise mt-8 text-accent">{tr(c.cat)} · {tr(c.level)}</p>
           <h1 className="rise display mt-4 max-w-4xl text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl" style={{ ["--d" as string]: "60ms" }}>{c.name}</h1>
           <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "120ms" }}>{c.summary}</p>
           <div className="rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ ["--d" as string]: "180ms" }}>
             <a href={lessonHref(c.slug, resume[0], resume[1])} className="btn px-6 py-3.5 text-sm">
-              {d === 0 ? "Започни курса" : d === n ? "Прегледай отново" : "Продължи"} {I.arrow}
+              {d === 0 ? tr("Започни курса") : d === n ? tr("Прегледай отново") : tr("Продължи")} {I.arrow}
             </a>
             <div className="w-full max-w-xs">
               <div className="mb-1.5 flex justify-between text-xs text-mute">
-                <span>Твоят напредък</span>
+                <span>{tr("Твоят напредък")}</span>
                 <span className="font-mono">{d} / {n}</span>
               </div>
               <Bar value={d / n} className="h-1.5" />
             </div>
             <p className="text-sm text-mute">{c.modules.length} модула · {n} урока · {fmtHours(totalMinutes(c))}</p>
-            {d === n && <a href={`#/sertifikat/${c.slug}`} className="btn-ghost px-4 py-2 text-sm">Вземи удостоверение</a>}
+            {d === n && <a href={`#/sertifikat/${c.slug}`} className="btn-ghost px-4 py-2 text-sm">{tr("Вземи удостоверение")}</a>}
           </div>
         </div>
       </section>
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <h2 className="eyebrow mb-5 text-second">Програма</h2>
+          <h2 className="eyebrow mb-5 text-second">{tr("Програма")}</h2>
           <div className="border-t border-line">
             {c.modules.map((m, mi) => {
               const md = m.l.filter((_, li) => done[key(mi, li)]).length;
@@ -823,9 +833,9 @@ function CoursePage({ c }: { c: Course }) {
                             >
                               {title}
                             </button>
-                            {lessonVideos[k] && <span className="hidden rounded-full border border-line px-2 py-0.5 text-[11px] text-accent sm:inline">▶ видео</span>}
+                            {lessonVideos[k] && <span className="hidden rounded-full border border-line px-2 py-0.5 text-[11px] text-accent sm:inline">{tr("▶ видео")}</span>}
                             {type !== "v" && (
-                              <span className={`hidden rounded-full border px-2 py-0.5 text-[11px] sm:inline ${TYPE[type].cls}`}>{TYPE[type].label}</span>
+                              <span className={`hidden rounded-full border px-2 py-0.5 text-[11px] sm:inline ${TYPE[type].cls}`}>{tr(TYPE[type].label)}</span>
                             )}
                             <span className="w-14 text-right font-mono text-xs text-mute">{min} мин</span>
                           </div>
@@ -848,7 +858,7 @@ function CoursePage({ c }: { c: Course }) {
 
         <aside className="panel space-y-9 p-6 lg:sticky lg:top-24 lg:self-start">
           <div>
-            <h2 className="eyebrow mb-4 text-second">Какво ще можеш</h2>
+            <h2 className="eyebrow mb-4 text-second">{tr("Какво ще можеш")}</h2>
             <ul className="space-y-3">
               {c.outcomes.map((o) => (
                 <li key={o} className="flex gap-3 text-[15px] leading-relaxed text-soft">
@@ -859,13 +869,13 @@ function CoursePage({ c }: { c: Course }) {
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-4 text-second">Какво трябва да имаш</h2>
+            <h2 className="eyebrow mb-4 text-second">{tr("Какво трябва да имаш")}</h2>
             <ul className="space-y-2 text-[15px] text-mute">
               {c.prereq.map((o) => <li key={o} className="flex gap-3"><span className="text-faint">–</span>{o}</li>)}
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-4 text-second">Инструменти</h2>
+            <h2 className="eyebrow mb-4 text-second">{tr("Инструменти")}</h2>
             <div className="flex flex-wrap gap-2">
               {c.tools.map((o) => <span key={o} className="chip text-soft">{o}</span>)}
             </div>
@@ -876,7 +886,7 @@ function CoursePage({ c }: { c: Course }) {
       {next && (
         <div className="border-t border-line">
           <a href={`#/kurs/${next.slug}`} className="group mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-8 sm:px-6">
-            <span className="eyebrow text-mute">Следващ курс</span>
+            <span className="eyebrow text-mute">{tr("Следващ курс")}</span>
             <span className="flex items-center gap-3 text-right text-lg font-semibold group-hover:text-accent">{next.name} {I.arrow}</span>
           </a>
         </div>
@@ -888,13 +898,15 @@ function CoursePage({ c }: { c: Course }) {
 export default function App() {
   const hash = useHash();
   const [theme, toggleTheme] = useTheme();
+  const [language, setLanguage] = useState<Language>(readLanguage);
+  useEffect(() => { changeLanguage(language); }, [language]);
   const cert = hash.match(/^#\/sertifikat\/([^/]+)$/);
   const certCourse = cert ? courses.find((c) => c.slug === cert[1]) : undefined;
   const m = hash.match(/^#\/kurs\/([^/]+)(?:\/(\d+)-(\d+)(?:\/(\d+))?)?$/);
   const course = m ? courses.find((c) => c.slug === m[1]) : undefined;
   const lesson = m && m[2] !== undefined ? { mi: Number(m[2]), li: Number(m[3]) } : null;
   return (
-    <Shell theme={theme} toggleTheme={toggleTheme}>
+    <Shell theme={theme} toggleTheme={toggleTheme} language={language} setLanguage={setLanguage}>
       {hash === "#/moi" ? (
         <MyPage />
       ) : hash === "#/pregovor" ? (
@@ -920,7 +932,7 @@ function LessonBody({ c, done, onDone }: { c: Content; done: boolean; onDone: ()
         <QuizView z={c.z} onPass={onDone} />
       ) : (
         <>
-          <h4 className="eyebrow mt-5 text-second">Ключови точки</h4>
+          <h4 className="eyebrow mt-5 text-second">{tr("Ключови точки")}</h4>
           <ol className="mt-3 space-y-2">
             {c.k.map((x, i) => (
               <li key={i} className="flex gap-3 text-soft">
@@ -931,13 +943,13 @@ function LessonBody({ c, done, onDone }: { c: Content; done: boolean; onDone: ()
           </ol>
           {c.t && (
             <div className="mt-5 rounded-xl border border-accent-dim p-4">
-              <p className="eyebrow text-accent">Задача</p>
+              <p className="eyebrow text-accent">{tr("Задача")}</p>
               <p className="mt-2 text-fg">{c.t}</p>
             </div>
           )}
-          <p className="mt-4 text-xs text-faint">Пълният текст на този урок се подготвя.</p>
+          <p className="mt-4 text-xs text-faint">{tr("Пълният текст на този урок се подготвя.")}</p>
           <button onClick={onDone} className="btn mt-4 px-4 py-2.5 text-xs">
-            {done ? "Към следващия урок" : "Завърших урока"} {I.arrow}
+            {done ? tr("Към следващия урок") : tr("Завърших урока")} {I.arrow}
           </button>
         </>
       )}
@@ -980,7 +992,7 @@ function QuizView({ z, onPass }: { z: Quiz; onPass: () => void }) {
       ))}
       {!checked ? (
         <button disabled={!all} onClick={() => setChecked(true)} className="btn px-5 py-3 text-xs disabled:cursor-not-allowed disabled:opacity-40">
-          Провери отговорите
+          {tr("Провери отговорите")}
         </button>
       ) : (
         <div className="flex flex-wrap items-center gap-4" role="status">
@@ -990,7 +1002,7 @@ function QuizView({ z, onPass }: { z: Quiz; onPass: () => void }) {
           {score === z.length ? (
             <button onClick={onPass} className="btn px-5 py-3 text-xs">Продължи {I.arrow}</button>
           ) : (
-            <button onClick={() => { setAns(z.map(() => null)); setChecked(false); }} className="btn-ghost px-5 py-3 text-xs">Опитай отново</button>
+            <button onClick={() => { setAns(z.map(() => null)); setChecked(false); }} className="btn-ghost px-5 py-3 text-xs">{tr("Опитай отново")}</button>
           )}
         </div>
       )}
@@ -1132,19 +1144,19 @@ function Listen({ root, dep }: { root: React.RefObject<HTMLDivElement | null>; d
       <div className="flex flex-wrap items-center gap-2 p-2.5">
         <button onClick={toggle} className="btn px-4 py-2.5 text-xs">
           {state === "playing" ? I.pause : I.play}
-          {state === "idle" ? "Слушай урока" : state === "playing" ? "Пауза" : "Продължи"}
+          {state === "idle" ? tr("Слушай урока") : state === "playing" ? tr("Пауза") : tr("Продължи")}
         </button>
         {active && (
           <>
-            <button onClick={() => skip(-1)} className="icon-btn" aria-label="Предишен абзац">{I.prev}</button>
-            <button onClick={() => skip(1)} className="icon-btn" aria-label="Следващ абзац">{I.next}</button>
-            <button onClick={stop} className="icon-btn" aria-label="Спри слушането">{I.stop}</button>
+            <button onClick={() => skip(-1)} className="icon-btn" aria-label={tr("Предишен абзац")}>{I.prev}</button>
+            <button onClick={() => skip(1)} className="icon-btn" aria-label={tr("Следващ абзац")}>{I.next}</button>
+            <button onClick={stop} className="icon-btn" aria-label={tr("Спри слушането")}>{I.stop}</button>
             <span className="px-1 font-mono text-xs text-mute" aria-live="off">{pos + 1} / {total}</span>
           </>
         )}
         <span className="ml-auto flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-1.5 text-xs text-mute">
-            <span className="sr-only sm:not-sr-only">Скорост</span>
+            <span className="sr-only sm:not-sr-only">{tr("Скорост")}</span>
             <select
               value={rate}
               onChange={(e) => {
@@ -1155,7 +1167,7 @@ function Listen({ root, dep }: { root: React.RefObject<HTMLDivElement | null>; d
                 if (state === "playing") start(pos);
               }}
               className="h-10 rounded-full border border-line bg-bg px-3 text-sm text-fg"
-              aria-label="Скорост на четене"
+              aria-label={tr("Скорост на четене")}
             >
               {RATES.map((r) => <option key={r} value={r}>{r}×</option>)}
             </select>
@@ -1170,7 +1182,7 @@ function Listen({ root, dep }: { root: React.RefObject<HTMLDivElement | null>; d
                 if (state === "playing") start(pos);
               }}
               className="h-10 max-w-[11rem] rounded-full border border-line bg-bg px-3 text-sm text-fg"
-              aria-label="Глас"
+              aria-label={tr("Глас")}
             >
               {bg.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name.replace(/Microsoft |Google | Online \(Natural\)| - Bulgarian \(Bulgaria\)/g, "")}</option>)}
             </select>
@@ -1183,7 +1195,7 @@ function Listen({ root, dep }: { root: React.RefObject<HTMLDivElement | null>; d
         </p>
       )}
       {!active && !err && (
-        <p className="border-t border-line px-3 py-2 text-xs text-faint">Чете се с гласа на твоето устройство. Блоковете с код и таблиците се пропускат.</p>
+        <p className="border-t border-line px-3 py-2 text-xs text-faint">{tr("Чете се с гласа на твоето устройство. Блоковете с код и таблиците се пропускат.")}</p>
       )}
     </div>
   );
@@ -1326,10 +1338,10 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
           <nav className="no-print text-sm text-mute" aria-label="Път">
             <a href={`#/kurs/${c.slug}`} className="hover:text-ink">← {c.name}</a>
             <span className="mx-2 text-faint">/</span>
-            <span>Модул {mi + 1}: {c.modules[mi].t}</span>
+            <span>{tr("Модул")} {mi + 1}: {c.modules[mi].t}</span>
           </nav>
           <p className="eyebrow mt-8 text-accent">
-            Урок {pos + 1} от {flat.length} · {TYPE[type].label} · {min} мин
+            Урок {pos + 1} от {flat.length} · {tr(TYPE[type].label)} · {min} мин
           </p>
           <h1 className="display mt-4 text-[1.9rem] leading-[1.12] sm:text-5xl">{title}</h1>
           <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-mute">
@@ -1346,7 +1358,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
           {toc.length > 2 && (
             <details className="no-print group mt-8 overflow-hidden rounded-xl border border-line lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold">
-                Съдържание на урока
+                {tr("Съдържание на урока")}
                 <span className="text-xl font-normal text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
               <ol className="border-t border-line px-4 py-3 text-sm text-mute">
@@ -1369,8 +1381,8 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
 
           {(extVideos[c.slug]?.length ?? 0) > 0 && (
             <section className="no-print mt-14 border-t border-line pt-8">
-              <h2 className="eyebrow text-second">Допълнителни материали</h2>
-              <p className="mt-2 text-sm text-mute">Официални материали от създателите на софтуера (на английски).</p>
+              <h2 className="eyebrow text-second">{tr("Допълнителни материали")}</h2>
+              <p className="mt-2 text-sm text-mute">{tr("Официални материали от създателите на софтуера (на английски).")}</p>
               <ul className="mt-4 space-y-2">
                 {extVideos[c.slug].map((v) => (
                   <li key={v.url}>
@@ -1389,7 +1401,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
 
           {html && short?.z && (
             <section className="mt-12 border-t border-line pt-8">
-              <h2 className="eyebrow text-second">Тест</h2>
+              <h2 className="eyebrow text-second">{tr("Тест")}</h2>
               <QuizView z={short.z} onPass={finish} />
             </section>
           )}
@@ -1399,15 +1411,15 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
           <div className="no-print mt-14 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
             {prev ? (
               <a href={href(prev)} className="card group p-4">
-                <span className="eyebrow text-mute">← Предишен урок</span>
+                <span className="eyebrow text-mute">{tr("← Предишен урок")}</span>
                 <span className="mt-2 block text-[15px] font-semibold group-hover:text-accent">{c.modules[prev[0]].l[prev[1]][0]}</span>
               </a>
             ) : <span />}
             {html && !short?.z && (
               <button onClick={finish} className="btn justify-between rounded-xl p-4 text-left">
                 <span>
-                  <span className="block text-xs opacity-75">{next ? "Завърших – следващ урок" : "Последен урок"}</span>
-                  <span className="mt-2 block text-[15px] normal-case tracking-normal">{next ? c.modules[next[0]].l[next[1]][0] : "Завърших курса"}</span>
+                  <span className="block text-xs opacity-75">{next ? tr("Завърших – следващ урок") : tr("Последен урок")}</span>
+                  <span className="mt-2 block text-[15px] normal-case tracking-normal">{next ? c.modules[next[0]].l[next[1]][0] : tr("Завърших курса")}</span>
                 </span>
                 {next ? I.arrow : I.check}
               </button>
@@ -1418,7 +1430,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
         {toc.length > 2 && (
           <aside className="no-print hidden lg:block">
             <div className="sticky top-24">
-              <p className="eyebrow text-second">В този урок</p>
+              <p className="eyebrow text-second">{tr("В този урок")}</p>
               <ol className="mt-4 border-l border-line text-sm">
                 {toc.map((t, i) => (
                   <li key={i}>
@@ -1472,8 +1484,8 @@ function ScreenVideo({ v, href }: { v: LessonVideo; href: string }) {
       <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-line bg-black">
         {failed ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-mute">
-            <p>Видеото не се зарежда в този изглед. То се възпроизвежда на живия сайт.</p>
-            <a className="btn" href={SITE + href} target="_blank" rel="noreferrer">Отвори на живия сайт</a>
+            <p>{tr("Видеото не се зарежда в този изглед. То се възпроизвежда на живия сайт.")}</p>
+            <a className="btn" href={SITE + href} target="_blank" rel="noreferrer">{tr("Отвори на живия сайт")}</a>
           </div>
         ) : (
           <video ref={ref} key={src} src={src} controls playsInline preload="metadata" onError={onError} className="h-full w-full" aria-label="Кратко видео със субтитри във кадъра" />
@@ -1481,7 +1493,7 @@ function ScreenVideo({ v, href }: { v: LessonVideo; href: string }) {
       </div>
       <p className="mt-2 text-xs text-faint">Видео без звук, със субтитри във кадъра · {mmss(v.dur)} · {Math.round(v.size / 1024)} КБ</p>
       <details className="mt-2 rounded-xl border border-line">
-        <summary className="cursor-pointer px-4 py-2.5 text-sm font-semibold">Текстов вариант на видеото</summary>
+        <summary className="cursor-pointer px-4 py-2.5 text-sm font-semibold">{tr("Текстов вариант на видеото")}</summary>
         <ol className="space-y-1 border-t border-line px-4 py-3 text-sm text-mute">
           {v.cues.map(([t, s], i) => (
             <li key={i}><button className="mr-2 font-mono text-xs text-accent hover:underline" onClick={() => { const e = ref.current; if (e) { e.currentTime = t; void e.play().catch(() => {}); } }}>{mmss(t)}</button>{s}</li>
@@ -1523,16 +1535,16 @@ function Shortcuts({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="sc-t" className="pop panel w-full max-w-sm p-6" onClick={(e) => e.stopPropagation()}>
-        <h2 id="sc-t" className="display text-2xl">Клавишни комбинации</h2>
+        <h2 id="sc-t" className="display text-2xl">{tr("Клавишни комбинации")}</h2>
         <dl className="mt-5 space-y-2.5">
           {rows.map(([a, b]) => (
             <div key={a} className="flex items-center justify-between gap-4 text-sm">
               <dt className="kbd py-0.5 text-[0.75rem] text-soft">{a}</dt>
-              <dd className="text-soft">{b}</dd>
+              <dd className="text-soft">{tr(b)}</dd>
             </div>
           ))}
         </dl>
-        <button onClick={onClose} className="btn-ghost mt-6 px-4 py-2 text-sm" autoFocus>Затвори</button>
+        <button onClick={onClose} className="btn-ghost mt-6 px-4 py-2 text-sm" autoFocus>{tr("Затвори")}</button>
       </div>
     </div>
   );
