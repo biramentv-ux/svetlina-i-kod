@@ -898,7 +898,8 @@ function CoursePage({ c }: { c: Course }) {
 export default function App() {
   const hash = useHash();
   const [theme, toggleTheme] = useTheme();
-  const [language, setLanguage] = useState<Language>(readLanguage);
+  const [language, setLanguageState] = useState<Language>(readLanguage);
+  const setLanguage = (lang: Language) => { changeLanguage(lang); setLanguageState(lang); };
   useEffect(() => { changeLanguage(language); }, [language]);
   const cert = hash.match(/^#\/sertifikat\/([^/]+)$/);
   const certCourse = cert ? courses.find((c) => c.slug === cert[1]) : undefined;
