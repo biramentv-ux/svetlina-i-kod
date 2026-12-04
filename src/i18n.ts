@@ -4,7 +4,7 @@ export const LANGUAGE_KEY = "sk-language";
 export const LANGUAGES: ReadonlyArray<{code:Language;label:string}> = [
  {code:"bg",label:"Български"}, {code:"en",label:"English"}, {code:"ru",label:"Русский"}, {code:"es",label:"Español"}
 ];
-const dictionary: Record<string, Partial<Record<Exclude<Language,"bg">,string>>> = {
+const dictionary: Record<string, Partial<Record<Language,string>>> = {
   "Език": {
     "en": "Language",
     "ru": "Язык",
@@ -923,7 +923,7 @@ export function changeLanguage(lang:Language): void {
  if(typeof document!=="undefined") {document.documentElement.lang=current;document.title=tr("Светлина и код – безплатна школа");}
 }
 export function tr(value:string): string {
- const key=value.replace(/\\s+/g," ").trim();
+ const key=value.replace(/\s+/g," ").trim();
  return current==="bg"?value:(dictionary[key]?.[current]??value);
 }
 export function localeTag(lang:Language): string {return {bg:"bg-BG",en:"en-US",ru:"ru-RU",es:"es-ES"}[lang];}
