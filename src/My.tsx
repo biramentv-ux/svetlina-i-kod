@@ -99,7 +99,7 @@ export function MyPage() {
   ] as const;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
+    <div className="dyx-progress-view mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
       <a href="#" className="text-sm text-mute hover:text-ink">{tr("← Начало")}</a>
       <p className="eyebrow mt-8 text-accent">{tr("Само в твоя браузър")}</p>
       <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">{tr("Моят напредък")}</h1>
@@ -252,7 +252,7 @@ export function Certificate({ c }: { c: Course }) {
         </label>
         <button onClick={() => print()} className="btn mt-4 px-5 py-3 text-sm">{tr("Отпечатай или запази като PDF")}</button>
       </div>
-      <div className="cert mt-8 rounded-2xl border-2 border-primary bg-surface p-8 text-center sm:p-14">
+      <div className="dyx-cert-view cert mt-8 rounded-2xl border-2 border-primary bg-surface p-8 text-center sm:p-14">
         <p className="eyebrow text-accent">{tr("DYRAXIUM · безплатна школа")}</p>
         <p className="mt-8 text-sm text-mute">{tr("Удостоверява се, че")}</p>
         <p className="display mt-3 text-3xl sm:text-5xl">{name.trim() || "…"}</p>
@@ -386,7 +386,7 @@ export function ReviewPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
+    <div className="dyx-review-view mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
       <a href="#/moi" className="text-sm text-mute hover:text-ink">{tr("← Моят напредък")}</a>
       <p className="eyebrow mt-8 text-accent">{tr("Преговор с карти")}</p>
       <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">{tr("Преговор")}</h1>

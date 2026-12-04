@@ -272,6 +272,59 @@ function Search({ onClose }: { onClose: () => void }) {
 function Shell({ children, theme, toggleTheme, language, setLanguage }: { children: ReactNode; theme: Theme; toggleTheme: () => void; language: Language; setLanguage: (lang: Language) => void }) {
   const [search, setSearch] = useState(false);
   const [help, setHelp] = useState(false);
+  const [motionOn, setMotionOn] = useState(() => {
+    try { return localStorage.getItem("dyx-motion") !== "off"; }
+    catch { return true; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.motion = motionOn ? "on" : "off";
+    try { localStorage.setItem("dyx-motion", motionOn ? "on" : "off"); }
+    catch { /* local storage might be unavailable */ }
+    window.dispatchEvent(new Event("dyraxium-motion-change"));
+  }, [motionOn]);
+  useEffect(() => {
+    let scrollFrame = 0;
+    let pointerFrame = 0;
+    const root = document.documentElement;
+    const updateScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const max = root.scrollHeight - window.innerHeight;
+        root.style.setProperty("--dyx-scroll", String(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0));
+      });
+    };
+    const supportsPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const updatePointer = (ev: PointerEvent) => {
+      if (pointerFrame) return;
+      const x = ev.clientX, y = ev.clientY;
+      const target = ev.target instanceof Element ? ev.target.closest(".dyx-shell .panel, .dyx-shell .card") as HTMLElement | null : null;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        root.style.setProperty("--cursor-x", x + "px");
+        root.style.setProperty("--cursor-y", y + "px");
+        if (target) {
+          const box = target.getBoundingClientRect();
+          target.style.setProperty("--dyx-mx", (x - box.left) + "px");
+          target.style.setProperty("--dyx-my", (y - box.top) + "px");
+        }
+      });
+    };
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    window.addEventListener("hashchange", updateScroll);
+    if (motionOn && supportsPointer && !reduce) window.addEventListener("pointermove", updatePointer, { passive: true });
+    return () => {
+      cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(pointerFrame);
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+      window.removeEventListener("hashchange", updateScroll);
+      window.removeEventListener("pointermove", updatePointer);
+    };
+  }, [motionOn]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
@@ -291,15 +344,18 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
     return () => removeEventListener("keydown", f);
   }, []);
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="dyx-shell min-h-screen text-fg">
+      <div className="dyx-ambient no-print" aria-hidden="true" />
+      <div className="dyx-pointer-light no-print" aria-hidden="true" />
+      <div className="dyx-scroll-track no-print" aria-hidden="true" />
       <a href="#sadarzhanie" onClick={(e) => { e.preventDefault(); document.getElementById("sadarzhanie")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary">
         {tr("Към съдържанието")}
       </a>
-      <header className="hdr no-print sticky top-0 z-40 border-b border-line">
+      <header className="dyx-header hdr no-print sticky top-0 z-40 border-b border-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <a href="#" className="flex items-center gap-2.5 whitespace-nowrap" aria-label={tr("DYRAXIUM – начало")}>
             <Logo />
-            <span className="display text-[17px] sm:text-lg">DYRA<span className="text-accent">X</span>IUM</span>
+            <span className="dyx-brand">DYRA<span>X</span>IUM</span>
           </a>
           <nav className="flex items-center gap-2 text-sm text-mute sm:gap-3" aria-label={tr("Основна навигация")}>
             <a href="#kursove" className="hidden px-2 py-2 hover:text-ink sm:block">{tr("Курсове")}</a>
@@ -312,23 +368,27 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
               <span className="hidden sm:inline">{tr("Търсене")}</span>
               <span className="kbd hidden lg:inline">/</span>
             </button>
-            <label className="flex items-center" title={tr("Език")}>
+            <label className="dyx-language-picker relative flex items-center" title={tr("Език")}>
               <span className="sr-only">{tr("Език")}</span>
+              <span className="dyx-lang-short pointer-events-none" aria-hidden="true">{language.toUpperCase()}</span>
               <select aria-label={tr("Език")} value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="h-9 max-w-[5.5rem] rounded-lg border border-line bg-surface px-2 text-xs text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                 {LANGUAGES.map(({code,label}) => <option key={code} value={code}>{label}</option>)}
               </select>
             </label>
+            <button onClick={() => setMotionOn((v) => !v)} className="dyx-motion-toggle icon-btn hidden px-2 sm:inline-flex" aria-label={motionOn ? tr("Спри анимациите") : tr("Пусни анимациите")} title={motionOn ? tr("Спри анимациите") : tr("Пусни анимациите")} aria-pressed={motionOn}>
+              <span className="dyx-motion-led" aria-hidden="true" /> FX
+            </button>
             <button onClick={toggleTheme} className="icon-btn" aria-label={theme === "dark" ? tr("Включи светла тема") : tr("Включи тъмна тема")}>
               {theme === "dark" ? I.sun : I.moon}
             </button>
           </nav>
         </div>
       </header>
-      <main id="sadarzhanie" tabIndex={-1} className="outline-none">
+      <main id="sadarzhanie" tabIndex={-1} className="dyx-main outline-none">
         {language !== "bg" && <p role="note" className="mx-auto max-w-6xl px-4 py-2 text-xs text-mute sm:px-6">{tr("Интерфейсът е преведен. Пълните уроци и учебните материали засега са на български.")}</p>}
         {children}
       </main>
-      <footer className="no-print border-t border-line">
+      <footer className="dyx-footer no-print border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="flex items-center gap-2.5"><Logo size={24} /><span className="display text-lg">{tr(CONFIG.brand)}</span></p>
@@ -353,6 +413,12 @@ function Shell({ children, theme, toggleTheme, language, setLanguage }: { childr
               <li><a href="https://github.com/biramentv-ux/svetlina-i-kod" target="_blank" rel="noopener noreferrer" className="hover:text-accent">{tr("Изходен код (GitHub)")}</a></li>
             </ul>
           </div>
+        </div>
+        <div className="mx-auto flex max-w-6xl justify-start px-4 pb-4 sm:px-6">
+          <button onClick={() => setMotionOn((v) => !v)} className="btn-ghost px-4 py-2 text-xs" aria-pressed={motionOn}>
+            <span className="dyx-motion-led" aria-hidden="true" />
+            {motionOn ? tr("Спри анимациите") : tr("Пусни анимациите")}
+          </button>
         </div>
         <p className="mx-auto max-w-6xl border-t border-line px-4 py-6 text-xs leading-relaxed text-faint sm:px-6">
           {tr("Поверителност: школата не събира лични данни – няма регистрация, аналитика или бисквитки за проследяване. Напредъкът се пази само в твоя браузър. Външните връзки водят към сайтове със собствени правила. Уроците са образователни материали и не са правен съвет.")}
@@ -393,21 +459,30 @@ function Visual({ theme }: { theme: Theme }) {
     const c = ref.current!;
     const ctx = c.getContext("2d")!;
     let raf = 0;
+    let visible = true;
+    let lastPaint = -1000;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const dark = theme === "dark";
     const dim = dark ? "rgba(236,234,228,0.13)" : "rgba(29,32,41,0.12)";
     const lit = dark ? "#ffe2bd" : "#5a2a00";
     const glow = dark ? "255,166,64" : "242,138,30";
     const resize = () => {
       const r = c.getBoundingClientRect();
-      c.width = r.width * devicePixelRatio;
-      c.height = r.height * devicePixelRatio;
+      c.width = Math.max(1, Math.round(r.width * dpr));
+      c.height = Math.max(1, Math.round(r.height * dpr));
     };
     resize();
     addEventListener("resize", resize);
     const draw = (t: number) => {
+      raf = 0;
+      if (document.hidden || !visible) return;
+      if (!reduce && document.documentElement.dataset.motion !== "off" && t - lastPaint < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastPaint = t;
       const { width: w, height: h } = c;
-      const dpr = devicePixelRatio;
       ctx.clearRect(0, 0, w, h);
       const fs = Math.max(11, Math.min(15, w / dpr / 70)) * dpr;
       const lh = fs * 1.75;
@@ -459,12 +534,30 @@ function Visual({ theme }: { theme: Theme }) {
       }
       ctx.restore();
       ctx.globalAlpha = 1;
-      if (!reduce) raf = requestAnimationFrame(draw);
+      if (!reduce && document.documentElement.dataset.motion !== "off") raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+    const redraw = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (!document.hidden && visible) raf = requestAnimationFrame(draw);
+    };
+    const onResize = () => { resize(); redraw(); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      redraw();
+    }, { threshold: 0 });
+    observer.observe(c);
+    document.addEventListener("visibilitychange", redraw);
+    window.addEventListener("dyraxium-motion-change", redraw);
+    removeEventListener("resize", resize);
+    addEventListener("resize", onResize);
+    redraw();
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener("resize", resize);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", redraw);
+      window.removeEventListener("dyraxium-motion-change", redraw);
+      removeEventListener("resize", onResize);
     };
   }, [theme]);
   return <canvas ref={ref} className="hero-canvas absolute inset-0 h-full w-full" aria-hidden />;
@@ -498,19 +591,27 @@ function Landing({ theme }: { theme: Theme }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="dyx-hero relative overflow-hidden border-b border-line">
         <div className="halo absolute inset-0" aria-hidden />
         <div className="grain absolute inset-0" aria-hidden />
         <Visual theme={theme} />
-        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-28">
-          <p className="rise chip bg-surface py-1.5 text-soft">
+        <div className="dyx-reactor" aria-hidden="true">
+          <div className="dyx-orbit" /><div className="dyx-orbit" /><div className="dyx-orbit" />
+          <div className="dyx-reactor-core">X</div>
+        </div>
+        <div className="dyx-hero-signal" aria-hidden="true">
+          <div className="dyx-meter"><i /><i /><i /><i /><i /></div> SYSTEM ONLINE
+        </div>
+        <div className="dyx-hero-content relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-28">
+          <p className="dyx-hero-brandline rise mb-6" aria-hidden="true">DYRA<span>X</span>IUM <span>//</span> OPEN TECH ACADEMY</p>
+          <p className="dyx-hero-badge rise chip bg-surface py-1.5 text-soft">
             <span className="dot blink" /> {tr("Безплатна школа")} · {courses.length} {tr("курса")} · {ALL_LESSONS} {tr("урока")}
           </p>
-          <h1 className="rise display mt-6 max-w-3xl text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ ["--d" as string]: "80ms" }}>
-            {tr("Свири със светлина.")}<br />
-            <span className="italic text-accent">{tr("Мисли с код.")}</span>
+          <h1 className="dyx-hero-heading rise display mt-6 max-w-3xl text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ ["--d" as string]: "80ms" }}>
+            {tr("Не гледай бъдещето.")}<br />
+            <span className="dyx-gradient-text">{tr("Създавай го.")}</span>
           </h1>
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "160ms" }}>
+          <p className="dyx-hero-sub rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ ["--d" as string]: "160ms" }}>
             {tr(CONFIG.tagline)} {tr("Пълни уроци, упражнения и проекти – от първия микс до сцената, от първия ред код до собствен агент и от асемблера до Ghidra.")}
           </p>
           <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "240ms" }}>
@@ -519,7 +620,7 @@ function Landing({ theme }: { theme: Theme }) {
           </div>
           <p className="rise mt-5 text-sm text-mute" style={{ ["--d" as string]: "300ms" }}>{tr("Без абонамент · без регистрация · без такси")}</p>
 
-          <dl className="rise mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4" style={{ ["--d" as string]: "380ms" }}>
+          <dl className="dyx-hero-stats rise mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4" style={{ ["--d" as string]: "380ms" }}>
             {stats.map(([v, l]) => (
               <div key={l} className="bg-surface px-4 py-4">
                 <dt className="sr-only">{l}</dt>
@@ -530,6 +631,14 @@ function Landing({ theme }: { theme: Theme }) {
           </dl>
         </div>
       </section>
+
+      <div className="dyx-hero-ticker no-print" aria-hidden="true">
+        <div className="dyx-marquee-track">
+          {[0, 1, 2, 3].flatMap((copy) => tracks.map((track) => (
+            <span key={copy + track.n} className="dyx-ticker-item">{tr(track.title)}</span>
+          )))}
+        </div>
+      </div>
 
       {last && lastCourse && (
         <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
@@ -544,12 +653,12 @@ function Landing({ theme }: { theme: Theme }) {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <section className="dyx-section mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <h2 className="eyebrow reveal text-second">{tr("Какво получаваш")}</h2>
         <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Учиш като в истинско студио – с текст, ръце и проверка.")}</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dyx-feature-grid mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f, i) => (
-            <article key={f.n} className="panel reveal p-7" style={{ ["--d" as string]: `${i * 70}ms` }}>
+            <article key={f.n} className="dyx-feature-card panel reveal p-7" style={{ ["--d" as string]: `${i * 70}ms` }}>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-glow font-mono text-xs text-accent">{f.n}</span>
               <h3 className="mt-5 text-lg font-semibold leading-snug">{tr(f.title)}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-mute">{tr(f.text)}</p>
@@ -558,16 +667,16 @@ function Landing({ theme }: { theme: Theme }) {
         </div>
       </section>
 
-      <section id="pateki" className="scroll-mt-16 border-y border-line bg-surface">
+      <section id="pateki" className="dyx-section dyx-pathways scroll-mt-16 border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="eyebrow reveal text-second">{tr("Пътеки")}</h2>
-          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Четири посоки. Избери откъде да тръгнеш.")}</p>
+          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Шест посоки. Избери откъде да тръгнеш.")}</p>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {tracks.map((t, ti) => {
               const cs = t.slugs.map((s) => courses.find((c) => c.slug === s)).filter((c): c is Course => !!c);
               const n = cs.reduce((a, c) => a + lessonCount(c), 0);
               return (
-                <article key={t.n} className="panel reveal flex min-w-0 flex-col bg-bg p-6" style={{ ["--d" as string]: `${ti * 90}ms` }}>
+                <article key={t.n} data-orbit={t.n} className="panel reveal flex min-w-0 flex-col bg-bg p-6" style={{ ["--d" as string]: `${ti * 90}ms` }}>
                   <div className="flex items-baseline justify-between">
                     <span className="display text-4xl italic text-accent">{t.n}</span>
                     <span className="text-xs text-mute">{cs.length} {tr("курса")} · {n} {tr("урока")}</span>
@@ -602,7 +711,7 @@ function Landing({ theme }: { theme: Theme }) {
       <Catalog />
 
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="panel reveal relative grid gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
+        <div className="dyx-price-band panel reveal relative grid gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
           <div className="halo pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative">
             <p className="eyebrow text-accent">{tr("Цена")}</p>
@@ -617,7 +726,7 @@ function Landing({ theme }: { theme: Theme }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
+      <section className="dyx-accordions mx-auto max-w-3xl px-4 pb-24 sm:px-6">
         <h2 id="vaprosi" className="eyebrow reveal scroll-mt-24 text-second">{tr("Често задавани въпроси")}</h2>
         <div className="mt-6 border-t border-line">
           {faqs.map(([q, a]) => (
@@ -657,7 +766,7 @@ function Catalog() {
   );
   useReveal(`${cat}|${q}|${st}`);
   return (
-    <section id="kursove" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
+    <section id="kursove" className="dyx-section dyx-catalog mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="eyebrow text-second">{tr("Курсове")}</h2>
@@ -708,7 +817,7 @@ function Catalog() {
           const n = lessonCount(c);
           const d = keysOf(c).filter((k) => done[k]).length;
           return (
-            <a key={c.slug} href={`#/kurs/${c.slug}`} className="card reveal group flex flex-col p-6" style={{ ["--d" as string]: `${(i % 3) * 60}ms` }}>
+            <a key={c.slug} href={`#/kurs/${c.slug}`} className="dyx-course-card card reveal group flex flex-col p-6" style={{ ["--d" as string]: `${(i % 3) * 60}ms` }}>
               <span className="flex items-center justify-between gap-3">
                 <span className="eyebrow text-accent">{tr(c.cat)}</span>
                 <span className="text-xs text-faint">{tr(c.level)}</span>
@@ -758,7 +867,7 @@ function CoursePage({ c }: { c: Course }) {
   useEffect(() => { window.scrollTo(0, 0); setOpenRaw(null); setMods({ 0: true }); }, [c.slug]);
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="dyx-course-hero relative overflow-hidden border-b border-line">
         <div className="halo absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <a href="#kursove" className="text-sm text-mute hover:text-ink">{tr("← Всички курсове")}</a>
@@ -785,7 +894,7 @@ function CoursePage({ c }: { c: Course }) {
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
         <div>
           <h2 className="eyebrow mb-5 text-second">{tr("Програма")}</h2>
-          <div className="border-t border-line">
+          <div className="dyx-module-list border-t border-line">
             {c.modules.map((m, mi) => {
               const md = m.l.filter((_, li) => done[key(mi, li)]).length;
               return (
@@ -1330,7 +1439,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
       <div className="no-print fixed left-0 top-16 z-30 h-0.5 w-full" aria-hidden>
         <div className="h-full bg-primary" style={{ width: `${read * 100}%` }} />
       </div>
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem]">
+      <div className="dyx-lesson-page mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <article className={`min-w-0 ${reader.wide ? "max-w-none" : "max-w-3xl"}`}>
           <nav className="no-print text-sm text-mute" aria-label="Път">
             <a href={`#/kurs/${c.slug}`} className="hover:text-ink">← {c.name}</a>

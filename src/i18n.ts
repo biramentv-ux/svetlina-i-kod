@@ -1119,6 +1119,31 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "Explore. Create. Evolve.",
     "ru": "Исследуй. Создавай. Развивай.",
     "es": "Explora. Crea. Evoluciona."
+  },
+  "Не гледай бъдещето.": {
+    "en": "Don't just watch the future.",
+    "ru": "Не просто наблюдай за будущим.",
+    "es": "No te limites a mirar el futuro."
+  },
+  "Създавай го.": {
+    "en": "Build it.",
+    "ru": "Создавай его.",
+    "es": "Constrúyelo."
+  },
+  "Шест посоки. Избери откъде да тръгнеш.": {
+    "en": "Six paths. Choose where to begin.",
+    "ru": "Шесть направлений. Выбери, с чего начать.",
+    "es": "Seis caminos. Elige por dónde empezar."
+  },
+  "Спри анимациите": {
+    "en": "Pause animations",
+    "ru": "Отключить анимацию",
+    "es": "Pausar animaciones"
+  },
+  "Пусни анимациите": {
+    "en": "Enable animations",
+    "ru": "Включить анимацию",
+    "es": "Activar animaciones"
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}
