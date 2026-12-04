@@ -1,7 +1,8 @@
 // Събира lessons/<slug>/m<mi>-l<li>.md в src/content/full.ts
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
-const root = new URL("..", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("..", import.meta.url));
 const dir = join(root, "lessons");
 const out = {};
 if (existsSync(dir)) {

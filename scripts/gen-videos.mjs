@@ -1,7 +1,8 @@
 // Събира videos/<курс>/m<модул>-l<урок>.meta.json в src/content/lessonVideos.ts
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-const root = new URL("..", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("..", import.meta.url));
 const dir = join(root, "videos");
 const out = {};
 if (existsSync(dir)) {

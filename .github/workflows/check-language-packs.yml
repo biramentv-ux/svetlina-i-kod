@@ -18,5 +18,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Validate translations
         run: node scripts/check-i18n.mjs
+      - name: Validate cinematic motion and accessibility
+        run: node scripts/check-motion.mjs
       - name: Build standalone offline school
         run: pnpm build
