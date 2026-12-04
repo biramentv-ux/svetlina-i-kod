@@ -1,0 +1,22 @@
+name: Check language packs
+on:
+  pull_request:
+  push:
+    branches: [main, feature/language-packs-en-ru-es]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate translations
+        run: node scripts/check-i18n.mjs
+      - name: Build standalone offline school
+        run: pnpm build
