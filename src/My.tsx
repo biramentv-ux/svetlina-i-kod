@@ -210,7 +210,7 @@ export function MyPage() {
           <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
           <button onClick={offline} className="btn-ghost px-4 py-2.5 text-sm">{tr("Свали школата за офлайн")}</button>
           <button
-            onClick={() => { if (confirm("Да изтрия ли целия напредък, отметките и бележките в този браузър? Това не може да се отмени.")) { clearData(); setDone({}); setMarks([]); setMsg("Данните са изтрити."); setTimeout(() => location.reload(), 600); } }}
+            onClick={() => { if (confirm(tr("Да изтрия ли целия напредък, отметките и бележките в този браузър? Това не може да се отмени."))) { clearData(); setDone({}); setMarks([]); setMsg(tr("Данните са изтрити.")); setTimeout(() => location.reload(), 600); } }}
             className="px-4 py-2.5 text-sm text-mute hover:text-danger"
           >{tr("Изтрий всичко")}</button>
           {msg && <p className="w-full text-sm text-soft" role="status">{msg}</p>}
@@ -256,7 +256,7 @@ export function Certificate({ c }: { c: Course }) {
         <p className="eyebrow text-accent">{tr("Светлина и код · безплатна школа")}</p>
         <p className="mt-8 text-sm text-mute">{tr("Удостоверява се, че")}</p>
         <p className="display mt-3 text-3xl sm:text-5xl">{name.trim() || "…"}</p>
-        <p className="mt-6 text-sm text-mute">завърши самостоятелно всички {n} урока от курса</p>
+        <p className="mt-6 text-sm text-mute">{tr("завърши самостоятелно всички")} {n} {tr("урока от курса")}</p>
         <p className="display mx-auto mt-3 max-w-2xl text-xl sm:text-2xl">{c.name}</p>
         <p className="mt-8 font-mono text-xs text-mute">{date} · {c.modules.length} модула</p>
         <p className="mx-auto mt-8 max-w-lg text-[11px] leading-relaxed text-faint">
@@ -391,8 +391,7 @@ export function ReviewPage() {
       <p className="eyebrow mt-8 text-accent">{tr("Преговор с карти")}</p>
       <h1 className="display mt-3 text-[2rem] leading-tight sm:text-5xl">{tr("Преговор")}</h1>
       <p className="mt-4 text-soft">
-        Въпросите от тестовете и картите от завършените уроци се връщат през все по-дълги интервали: на следващия ден, след 3, 7 и 16 дни.
-        Грешният отговор връща картата в началото.
+        {tr("Въпросите от тестовете и картите от завършените уроци се връщат през все по-дълги интервали: на следващия ден, след 3, 7 и 16 дни. Грешният отговор връща картата в началото.")}
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={tr("Обхват")}>
         {([["started", "Започнатите курсове"], ["all", "Всички курсове"]] as const).map(([v, l]) => (
@@ -441,7 +440,7 @@ export function ReviewPage() {
               </>
             ) : (
               <>
-                <p className="mt-5 text-lg font-semibold text-ink">Кои са основните идеи на урока „{card.lesson}“?</p>
+                <p className="mt-5 text-lg font-semibold text-ink">{tr("Кои са основните идеи на урока")} „{card.lesson}“?</p>
                 <p className="mt-2 text-sm text-mute">{tr("Отговори си наум, после отвори картата.")}</p>
                 {!shown ? (
                   <button onClick={() => setShown(true)} className="btn-ghost mt-5 px-5 py-2.5 text-sm">{tr("Покажи отговора")}</button>
