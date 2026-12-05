@@ -24,5 +24,11 @@ jobs:
         run: node scripts/check-algorithms.mjs
       - name: Execute Python examples
         run: python3 scripts/check-algorithm-examples.py
+      - name: Validate P0 curriculum
+        run: node scripts/check-p0-curriculum.mjs
+      - name: Execute P0 reference labs
+        run: |
+          python3 -m unittest discover -s labs/p0 -p 'test_*.py' -v
+          node --test labs/p0/progress.test.mjs
       - name: Build standalone offline school
         run: pnpm build

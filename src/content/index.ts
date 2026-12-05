@@ -1,4 +1,9 @@
 import { algorithmsContent } from "./algorithms";
+import { gitWorkflowContent } from "./gitWorkflow";
+import { computerNetworksContent } from "./computerNetworks";
+import { reactProductionContent } from "./reactProduction";
+import { sqlDatabasesContent } from "./sqlDatabases";
+import { webSecurityContent } from "./webSecurity";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -59,5 +64,10 @@ export const content: Record<string, Content[][]> = {
   "igri-js-canvas": c27,
   "ii-modeli-destilaciya-kvantizaciya": c28,
   "algoritmi-strukturi-danni": algorithmsContent,
+  "git-testing-workflow": gitWorkflowContent,
+  "kompyutarni-mrezhi": computerNetworksContent,
+  "react-typescript-production": reactProductionContent,
+  "sql-dizayn-bazi-danni": sqlDatabasesContent,
+  "web-application-security": webSecurityContent,
 };
 export type { Content } from "./types";

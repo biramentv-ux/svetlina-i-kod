@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "git-testing-workflow",
+    "modules": 6,
+    "lessons": 22,
+    "minutes": 1550,
+    "quizzes": 3,
+    "projects": 1
+  },
+  {
+    "slug": "kompyutarni-mrezhi",
+    "modules": 6,
+    "lessons": 28,
+    "minutes": 2220,
+    "quizzes": 3,
+    "projects": 1
+  },
+  {
+    "slug": "react-typescript-production",
+    "modules": 6,
+    "lessons": 28,
+    "minutes": 2480,
+    "quizzes": 3,
+    "projects": 1
+  },
+  {
+    "slug": "sql-dizayn-bazi-danni",
+    "modules": 6,
+    "lessons": 28,
+    "minutes": 2060,
+    "quizzes": 3,
+    "projects": 1
+  },
+  {
+    "slug": "web-application-security",
+    "modules": 6,
+    "lessons": 28,
+    "minutes": 2220,
+    "quizzes": 3,
+    "projects": 1
+  }
+]
