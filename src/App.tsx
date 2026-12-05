@@ -1,4 +1,5 @@
 import { tr, LANGUAGES, changeLanguage, readLanguage, type Language } from "./i18n";
+import { plannedAcademicCourses, plannedSpecializations } from "./academic-roadmap";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { content, type Content } from "./content";
 import { full } from "./content/full";
@@ -46,7 +47,7 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "D",
     title: "Код от нулата",
     text: "Python, C, Linux и как кодът става машина – основата под ИИ и reverse engineering.",
-    slugs: ["programirane-ot-nulata", "linux-komanden-red", "algoritmi-strukturi-danni"],
+    slugs: ["programirane-ot-nulata", "linux-komanden-red", "algoritmi-strukturi-danni", "git-testing-workflow", "kompyutarni-mrezhi"],
   },
   {
     n: "E",
@@ -58,7 +59,7 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "F",
     title: "Уеб и игри",
     text: "HTML, CSS, JavaScript, Node.js и игри на Canvas – с кратки видеа със субтитри към част от уроците.",
-    slugs: ["html-css-uebsait", "javascript-za-ueb", "node-api-bazi", "igri-js-canvas"],
+    slugs: ["html-css-uebsait", "javascript-za-ueb", "node-api-bazi", "igri-js-canvas", "sql-dizayn-bazi-danni", "web-application-security", "react-typescript-production"],
   },
 ];
 
@@ -709,6 +710,28 @@ function Landing({ theme }: { theme: Theme }) {
       </section>
 
       <Catalog />
+
+      <section id="academy-roadmap" className="dyx-section mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6" aria-labelledby="academy-roadmap-title">
+        <p className="eyebrow text-second">P1 / P2 · ROADMAP</p>
+        <h2 id="academy-roadmap-title" className="display mt-3 max-w-3xl text-3xl sm:text-4xl">{tr("Следващи академични курсове")}</h2>
+        <p className="mt-4 max-w-3xl text-mute">{tr("Тези курсове са планирани. Не са достъпни за обучение, докато не бъдат подготвени и проверени.")}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {plannedAcademicCourses.map((course) => (
+            <article key={course.title} className="card reveal flex flex-col gap-3 p-5">
+              <p className="eyebrow text-accent">P1 · {tr("Планиран")}</p>
+              <h3 className="font-semibold text-lg leading-tight">{course.title}</h3>
+              <p className="mt-auto text-xs text-mute">{course.hours}</p>
+            </article>
+          ))}
+        </div>
+        <details className="mt-6 rounded-xl border border-line p-5">
+          <summary className="cursor-pointer font-semibold text-fg">{tr("P2 професионални специализации")} ({plannedSpecializations.length})</summary>
+          <ul className="mt-4 grid gap-2 text-sm text-mute sm:grid-cols-2 lg:grid-cols-3">
+            {plannedSpecializations.map((item) => <li key={item.title}>• {item.title}</li>)}
+          </ul>
+        </details>
+        <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline" href="https://github.com/biramentv-ux/svetlina-i-kod/blob/main/docs/curriculum-next-stages.md" target="_blank" rel="noopener noreferrer">{tr("Разгледай академичната пътна карта")} {I.arrow}</a>
+      </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="dyx-price-band panel reveal relative grid gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">

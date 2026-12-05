@@ -1,4 +1,9 @@
 import { algorithms } from "./courses/algorithms";
+import { gitWorkflow } from "./courses/gitWorkflow";
+import { computerNetworks } from "./courses/computerNetworks";
+import { reactProduction } from "./courses/reactProduction";
+import { sqlDatabases } from "./courses/sqlDatabases";
+import { webSecurity } from "./courses/webSecurity";
 // Тип на урока: v = видео, l = практическо упражнение, p = проект, q = тест
 export type LessonType = "v" | "l" | "p" | "q";
 export type Lesson = [title: string, minutes: number, type?: LessonType];
@@ -1768,6 +1773,11 @@ export const courses: Course[] = [
     ],
   },
   algorithms,
+  gitWorkflow,
+  computerNetworks,
+  reactProduction,
+  sqlDatabases,
+  webSecurity,
 ];
 
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.l.length, 0);

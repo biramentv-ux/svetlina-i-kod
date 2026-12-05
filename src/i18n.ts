@@ -1144,6 +1144,31 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "Enable animations",
     "ru": "Включить анимацию",
     "es": "Activar animaciones"
+  },
+  "Следващи академични курсове": {
+    "en": "Upcoming academic courses",
+    "ru": "Будущие академические курсы",
+    "es": "Próximos cursos académicos"
+  },
+  "Тези курсове са планирани. Не са достъпни за обучение, докато не бъдат подготвени и проверени.": {
+    "en": "These courses are planned and unavailable until they are written and reviewed.",
+    "ru": "Эти курсы запланированы и недоступны до подготовки и проверки.",
+    "es": "Estos cursos están planificados y no estarán disponibles hasta su preparación y revisión."
+  },
+  "Планиран": {
+    "en": "Planned",
+    "ru": "Запланирован",
+    "es": "Planificado"
+  },
+  "P2 професионални специализации": {
+    "en": "P2 professional specializations",
+    "ru": "P2 профессиональные специализации",
+    "es": "P2 especializaciones profesionales"
+  },
+  "Разгледай академичната пътна карта": {
+    "en": "Explore the academic roadmap",
+    "ru": "Посмотреть академический план",
+    "es": "Ver la hoja de ruta académica"
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}
