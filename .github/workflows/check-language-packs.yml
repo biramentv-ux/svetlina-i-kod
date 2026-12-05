@@ -20,5 +20,9 @@ jobs:
         run: node scripts/check-i18n.mjs
       - name: Validate cinematic motion and accessibility
         run: node scripts/check-motion.mjs
+      - name: Validate algorithms curriculum
+        run: node scripts/check-algorithms.mjs
+      - name: Execute Python examples
+        run: python3 scripts/check-algorithm-examples.py
       - name: Build standalone offline school
         run: pnpm build

@@ -46,7 +46,7 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "D",
     title: "Код от нулата",
     text: "Python, C, Linux и как кодът става машина – основата под ИИ и reverse engineering.",
-    slugs: ["programirane-ot-nulata", "linux-komanden-red"],
+    slugs: ["programirane-ot-nulata", "linux-komanden-red", "algoritmi-strukturi-danni"],
   },
   {
     n: "E",
