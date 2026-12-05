@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
-import ts from "typescript";
-const load=async p=>import("data:text/javascript;base64,"+Buffer.from(ts.transpileModule(readFileSync(p,"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString("base64"));
-const {algorithms:c}=await load("src/courses/algorithms.ts");
-const {algorithmsContent:b}=await load("src/content/algorithms.ts");
+// Both modules deliberately export JSON-compatible data, not executable expressions.
+const load=p=>JSON.parse(readFileSync(p,"utf8").split(" = ")[1].trim().replace(/;$/,""));
+const c=load("src/courses/algorithms.ts");
+const b=load("src/content/algorithms.ts");
 assert.equal(c.modules.length,b.length);
 let minutes=0,count=0,quizzes=0,projects=0;
 for(const [mi,m] of c.modules.entries()){
