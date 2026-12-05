@@ -10,6 +10,7 @@ import type { Quiz } from "./content/types";
 import { courses, lessonCount, totalMinutes, fmtHours, type Course, type LessonType } from "./courses";
 import { MyPage, Certificate, LessonTools, Notes, useReader, ReviewPage } from "./My";
 import { logActivity, FONT_SIZES } from "./store";
+import { AgentLessonLab } from "./AgentLessonLab";
 
 /* ====== РЕДАКТИРАЙ ТУК ====== */
 const CONFIG = {
@@ -1478,6 +1479,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
             {words > 0 && <span>около {Math.max(1, Math.round(words / 180))} мин четене</span>}
           </p>
           <LessonTools k={k} />
+          {k === "ii-agenti-i-avtomatizaciya:0:3" && <AgentLessonLab key={k} />}
 
           {videos[k] && <VideoBlock url={videos[k]} />}
           {lessonVideos[k] && <ScreenVideo key={k} v={lessonVideos[k]} href={lessonHref(c.slug, mi, li)} />}
