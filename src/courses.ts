@@ -1,3 +1,4 @@
+import { algorithms } from "./courses/algorithms";
 // Тип на урока: v = видео, l = практическо упражнение, p = проект, q = тест
 export type LessonType = "v" | "l" | "p" | "q";
 export type Lesson = [title: string, minutes: number, type?: LessonType];
@@ -1766,6 +1767,7 @@ export const courses: Course[] = [
       },
     ],
   },
+  algorithms,
 ];
 
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.l.length, 0);

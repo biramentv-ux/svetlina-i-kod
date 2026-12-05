@@ -1,3 +1,4 @@
+import { algorithmsContent } from "./algorithms";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -57,5 +58,6 @@ export const content: Record<string, Content[][]> = {
   "node-api-bazi": c26,
   "igri-js-canvas": c27,
   "ii-modeli-destilaciya-kvantizaciya": c28,
+  "algoritmi-strukturi-danni": algorithmsContent,
 };
 export type { Content } from "./types";
