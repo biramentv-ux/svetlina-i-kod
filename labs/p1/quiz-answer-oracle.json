@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-draft-not-independent-review",
+  "purpose": "Semantic answer oracle for 63 P1 quiz items; source-independent rationales and explicit correct option strings",
+  "courses": [
+    {
+      "slug": "diskretna-matematika-programisti",
+      "source": "src/content/discreteMath.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Какво е достатъчно за опровержение на универсално твърдение?",
+          "correctAnswer": "Един валиден контрапример",
+          "explanation": "За опровержение на твърдение за всички елементи е достатъчен само един валиден контрапример."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво изисква биекцията?",
+          "correctAnswer": "Инжекция и сюрекция едновременно",
+          "explanation": "Биекция означава едновременно инективност и сюрективност, така всеки елемент от кодомейна има точно един прообраз."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Кога отношението е еквивалентност?",
+          "correctAnswer": "Когато е рефлексивно, симетрично и транзитивно",
+          "explanation": "Рефлексивност, симетричност и транзитивност са трите необходими свойства на отношение за еквивалентност."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Защо топологичната сортировка не работи при цикъл?",
+          "correctAnswer": "Няма линеен ред, който да изпълни всички зависимости",
+          "explanation": "Цикълът създава взаимно предхождане между върхове и прави линеен топологичен ред невъзможен."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Какво е циклов инвариант?",
+          "correctAnswer": "Свойство, което е вярно преди и след всяка итерация",
+          "explanation": "Инвариантът се запазва при всяка итерация и помага да се докаже коректността на цикъла."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Какво означава изолиран връх за неориентиран граф?",
+          "correctAnswer": "Компонента със само един връх",
+          "explanation": "Изолиран връх няма инцидентни ребра и образува собствена свързана компонента в неориентиран граф."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Колко са комбинациите без ред при n=5 и k=2?",
+          "correctAnswer": "10",
+          "explanation": "Броят на неупорядочените двойки от пет е 5!/(2!3!), тоест точно 10."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Кога Dijkstra има стандартната гаранция за оптималност?",
+          "correctAnswer": "Когато теглата на ребрата са неотрицателни",
+          "explanation": "Стандартният алгоритъм на Дейкстра изисква неотрицателни тегла, за да остане валиден изборът на следващ връх."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Какво доказва green property-based test?",
+          "correctAnswer": "Че проверените случаи са минали, но не универсална коректност",
+          "explanation": "Преминалите генеративни тестове показват успех само за проверените входове, а не математическо доказателство за всички входове."
+        }
+      ]
+    },
+    {
+      "slug": "operating-systems-praktika",
+      "source": "src/content/operatingSystems.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Какво прави exec след успешен fork?",
+          "correctAnswer": "Заменя image на текущия child процес",
+          "explanation": "След fork child процесът може да извика exec, за да замени програмния си образ с друг executable."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво е convoy effect при FCFS?",
+          "correctAnswer": "Дълга задача задържа късите зад себе си",
+          "explanation": "При FCFS дългата задача може да задържи всички кратки задачи зад нея и да увеличи чакането."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Коя метрика е особено важна за интерактивен scheduler?",
+          "correctAnswer": "Време до първи отговор за задачата",
+          "explanation": "Интерактивните приложения се оценяват по latency до първия отговор, а не само по общия throughput."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Какво е TLB?",
+          "correctAnswer": "Кеш за page-table транслации",
+          "explanation": "TLB кешира транслации на виртуални към физически адреси и намалява разхода за page-table lookup."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Защо condition wait се пише в while loop?",
+          "correctAnswer": "Предикатът трябва да се провери след събуждане",
+          "explanation": "След събуждане предикатът се проверява повторно, защото са възможни spurious wakeups и промени от други нишки."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Коя политика може да прояви Belady anomaly?",
+          "correctAnswer": "FIFO page replacement",
+          "explanation": "При FIFO добавянето на frame може да увеличи page faults, което е класическият парадокс на Belady."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Защо един write не гарантира пълно записване?",
+          "correctAnswer": "Операцията може да запише по-малко байтове и трябва проверка",
+          "explanation": "Системното извикване write може да върне частичен брой записани байтове, затова резултатът се обработва в цикъл."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Какво споделя контейнерът с хоста?",
+          "correctAnswer": "Kernel на хоста при обичайни контейнерни системи",
+          "explanation": "Стандартните Linux контейнери споделят kernel с хоста, макар да изолират пространства от имена и ресурси."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Каква е разликата между wall и CPU time?",
+          "correctAnswer": "Wall включва изчакване, CPU брои процесорното време",
+          "explanation": "Wall time включва чакане и планиране; CPU time натрупва действително процесорно изпълнение."
+        }
+      ]
+    },
+    {
+      "slug": "docker-cicd-cloud-native",
+      "source": "src/content/cloudNative.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Защо image digest е по-надежден от tag latest?",
+          "correctAnswer": "Digest идентифицира конкретно съдържание, а tag може да се премести",
+          "explanation": "Content digest е идентификатор на конкретни байтове, докато tag е изменяемо име към образ."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво гарантира read-only filesystem?",
+          "correctAnswer": "Забранява записи в съответните монтирани пътища, но не прави app автоматично безопасен",
+          "explanation": "Read-only mount спира записи в съответния filesystem, но не е универсална изолация срещу други рискове."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Какво не гарантира обикновен depends_on?",
+          "correctAnswer": "Че зависимата услуга е готова за заявки",
+          "explanation": "Обичайният Compose depends_on урежда реда на стартиране, не readiness; за готовност трябват health checks."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Какво управлява Deployment controller?",
+          "correctAnswer": "Желания брой работещи replicas на workload",
+          "explanation": "Deployment controller съгласува желаното и наблюдаваното състояние на replicas чрез съответните ресурси."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Kubernetes Secret по дефиниция криптиран ли е чрез Base64?",
+          "correctAnswer": "Не, Base64 е encoding, не криптиране",
+          "explanation": "Base64 е кодиране, не криптиране; защита на Secret изисква допълнителни контролни мерки."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Защо NetworkPolicy YAML може да не е достатъчен?",
+          "correctAnswer": "Изпълнението зависи и от съвместим CNI/network implementation",
+          "explanation": "NetworkPolicy има ефект само когато мрежовата имплементация/CNI реално поддържа и прилага политиките."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Какво е SLO?",
+          "correctAnswer": "Целево ниво на измерим service indicator за определен интервал",
+          "explanation": "SLO е числова цел за надеждност на услуга, измервана чрез SLI в определен прозорец."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Защо immutable artifact е важен?",
+          "correctAnswer": "Позволява точно повторение и проверим rollback",
+          "explanation": "Непроменяемият artifact позволява повторяемо инсталиране, съпоставяне с SHA и проверим rollback."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Кога трябва да се прекъсне canary rollout?",
+          "correctAnswer": "Когато предварително определен critical error threshold е надвишен",
+          "explanation": "Canary rollout се спира по предварително дефинирани измерими граници, например критичен error rate."
+        }
+      ]
+    },
+    {
+      "slug": "machine-learning-engineering",
+      "source": "src/content/mlEngineering.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Защо random split може да е грешен при времеви събития?",
+          "correctAnswer": "Може да внесе информация от бъдещето и да скрие drift",
+          "explanation": "При времеви данни случаен split може да обучи с бъдеща информация и да даде изкуствено добри метрики."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Къде се избира оптимален threshold?",
+          "correctAnswer": "По validation и цените на грешките, не по final test",
+          "explanation": "Threshold се избира спрямо validation set и цена на грешките; test set се пази за крайна оценка."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Какво доказва висока train accuracy?",
+          "correctAnswer": "Добро напасване към train, но не задължително генерализация",
+          "explanation": "Висока train accuracy доказва напасване към train, но сама по себе си не доказва генерализация."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Коя метрика наказва по-силно големите грешки?",
+          "correctAnswer": "RMSE в сравнение с MAE",
+          "explanation": "Квадратичното наказание прави RMSE по-чувствителна към големи грешки в сравнение с MAE."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Защо PR-AUC често е полезна при редки положителни случаи?",
+          "correctAnswer": "Показва tradeoff между precision и recall при imbalance",
+          "explanation": "Precision-recall кривата показва компромиса при рядък positive клас, където accuracy може да заблуждава."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Какво оценява Brier score?",
+          "correctAnswer": "Квадратична грешка на прогнозните вероятности спрямо изходите",
+          "explanation": "Brier score е средната квадратна разлика между прогнозни вероятности и бинарните наблюдавани изходи."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Защо model serialization от недоверен източник е опасна?",
+          "correctAnswer": "Някои формати като pickle могат да изпълнят код при зареждане",
+          "explanation": "Някои сериализационни формати като pickle могат да изпълнят произволен код при зареждане."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Каква е разликата между data и concept drift?",
+          "correctAnswer": "Промяна във входното разпределение срещу промяна в зависимостта от target",
+          "explanation": "Data drift променя разпределението на входа; concept drift променя отношението между вход и цел."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Какво не трябва да се твърди след само един green validation run?",
+          "correctAnswer": "Че моделът е надежден за всички production условия",
+          "explanation": "Един успешен validation run не доказва устойчивост при drift, атаки и всички възможни production условия."
+        }
+      ]
+    },
+    {
+      "slug": "rag-agent-evaluation",
+      "source": "src/content/ragEvaluation.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Защо BM25 е добър RAG baseline?",
+          "correctAnswer": "Дава измерим lexical retrieval без зависимост от LLM",
+          "explanation": "BM25 е възпроизводим lexical retrieval baseline, без нужда от извикване на генеративен LLM."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво означава cosine similarity?",
+          "correctAnswer": "Мярка за сходство на вектори, не вероятност за истинност",
+          "explanation": "Косинусовото сходство измерва ъглово векторно сходство и не представлява гаранция за фактическа истинност."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Къде се прилага permission filter?",
+          "correctAnswer": "Преди извличане и подаване на контекст, плюс проверка при отговор",
+          "explanation": "Проверка за разрешения трябва да ограничава извличането и контекста преди генериране и да защитава резултата."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Какво е разумен стоп критерий за агент?",
+          "correctAnswer": "Максимум стъпки и токени плюс липса на напредък",
+          "explanation": "Бюджет на стъпки, токени и проверка за напредък предотвратяват безкрайни цикли на агент."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Кой прилага разрешенията на инструментите?",
+          "correctAnswer": "Доверена външна policy проверка, не текстът от модела",
+          "explanation": "Политика за достъп се налага от доверен слой извън модела, не от свободен текст в prompt."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Как се доказва, че инструмент е изпълнен?",
+          "correctAnswer": "С потвърден tool result и trace, не само с план от LLM",
+          "explanation": "Истинско изпълнение се потвърждава с резултат от инструмента и trace, не с текстово обещание."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Каква е разликата между Recall@k и faithfulness?",
+          "correctAnswer": "Първото мери retrieval покритие, второто подкрепеност на генерирания отговор",
+          "explanation": "Recall@k измерва намерени релевантни документи, докато faithfulness оценява подкрепата на генерирания отговор."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Защо cache key включва permission scope?",
+          "correctAnswer": "За да не върне резултат, достъпен само на друга роля",
+          "explanation": "Кеш без включен permission scope може да изтече резултат от роля с по-високи права към друга."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Какво следва при prompt injection в извлечен документ?",
+          "correctAnswer": "Текстът се третира като данни и недопустимите tool calls се отказват",
+          "explanation": "Извлеченият документ е недоверен вход; инструкции в него не могат да отменят правилата за инструменти."
+        }
+      ]
+    },
+    {
+      "slug": "data-engineering-pipelines",
+      "source": "src/content/dataEngineering.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Защо grain на таблица е критичен?",
+          "correctAnswer": "Определя какво значи ред и предотвратява грешно броене при join",
+          "explanation": "Grain дефинира какво представлява един ред и предпазва от двойно броене при joins и агрегиране."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво означава idempotent ingestion?",
+          "correctAnswer": "Повторният вход не води до неправомерно дублирани резултати",
+          "explanation": "Идемпотентна операция може да бъде повторена, без да произвежда неправомерни дубликати в крайните данни."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Какво е watermark в stream processing?",
+          "correctAnswer": "Граница за напредъка на event time с политика за late events",
+          "explanation": "Watermark проследява напредъка на event time и определя стратегията за закъснели събития."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Какво различава event time от processing time?",
+          "correctAnswer": "Време на настъпване срещу време на обработване",
+          "explanation": "Event time обозначава момента на събитието, processing time момента на неговата обработка."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Защо backpressure е необходим?",
+          "correctAnswer": "За да ограничи растежа на buffer, когато входът е по-бърз от обработката",
+          "explanation": "Backpressure ограничава входния темп или буферирането, когато downstream обработката не смогва."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Кога at-least-once води до проблем?",
+          "correctAnswer": "Когато повторно доставено събитие не се дедуплицира при sink",
+          "explanation": "At-least-once допуска повторна доставка; без дедупликация или идемпотентност sink може да брои два пъти."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Кой определя ясно дефинирана метрика?",
+          "correctAnswer": "Numerator, denominator, филтри и времеви прозорец",
+          "explanation": "Дефиницията на метрика изисква ясни numerator, denominator, филтри и времеви период."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Какво позволява lineage?",
+          "correctAnswer": "Проследяване от резултат до точните входни версии и трансформации",
+          "explanation": "Lineage позволява проследяване до версии на входните данни и трансформациите, създали резултата."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Кога pipeline трябва да публикува отчет?",
+          "correctAnswer": "След успешни validation и quality gates за същия изход",
+          "explanation": "Публикуването се допуска след успешни quality gates за точно същия валидиран набор от данни."
+        }
+      ]
+    },
+    {
+      "slug": "creative-coding-audio-midi",
+      "source": "src/content/creativeCoding.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Колко време траят 480 frames при 48 kHz?",
+          "correctAnswer": "10 ms",
+          "explanation": "480 кадъра при 48 000 кадъра в секунда дават 0.01 секунди, или 10 милисекунди."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Защо audio context може да започне suspended?",
+          "correctAnswer": "Браузърът може да изисква потребителски жест преди звук",
+          "explanation": "Политиките за autoplay в браузърите може да държат AudioContext suspended до действие на потребителя."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Какво различава RMS от peak?",
+          "correctAnswer": "RMS оценява средната мощност, peak измерва най-високата амплитуда",
+          "explanation": "RMS е корен от средния квадрат на амплитудата и е свързан с мощността; peak е максималният моментен пик."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Какво е MIDI CC?",
+          "correctAnswer": "Control Change съобщение за параметър",
+          "explanation": "MIDI Control Change съобщенията носят стойности за контролери и параметри, а не аудио семпли."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Какво гарантира UDP за реда?",
+          "correctAnswer": "Нищо, приложението трябва да обработва пренареждане",
+          "explanation": "UDP не гарантира доставяне или ред на пакетите; при OSC по UDP приложението трябва да отчита това."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Колко MIDI clock ticks има за един beat при 24 PPQN?",
+          "correctAnswer": "24",
+          "explanation": "MIDI Clock дефинира 24 импулса на четвърт такт, следователно един beat има 24 ticks при 24 PPQN."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Защо rendering loop не трябва да управлява audio timing?",
+          "correctAnswer": "Падане на FPS не бива да променя музикалния ритъм",
+          "explanation": "Animation frames могат да се забавят при нисък FPS; аудио таймингът трябва да следва независим часовник."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Защо Web MIDI трябва да се активира при потребителско действие?",
+          "correctAnswer": "Достъпът до устройството изисква проверка и разрешение при съответните браузъри",
+          "explanation": "Браузърните разрешения и достъпът до MIDI устройства се управляват през съответните user activation правила."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Коя е правилната алтернатива при reduced motion?",
+          "correctAnswer": "Статична визуализация с достъпни контроли",
+          "explanation": "Reduced motion трябва да предоставя статична, разбираема алтернатива с достъпно управление."
+        }
+      ]
+    }
+  ]
+}
