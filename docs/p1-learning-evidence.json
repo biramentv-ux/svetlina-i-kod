@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "creative-coding-audio-midi",
+    "variable": "creativeCoding",
+    "title": "Creative Coding: WebAudio, MIDI, OSC и realtime graphics",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 1920,
+    "category": "Творчество",
+    "prereq": [
+      "JavaScript за уеб",
+      "Шейдъри GLSL",
+      "Компютърни мрежи"
+    ]
+  },
+  {
+    "slug": "data-engineering-pipelines",
+    "variable": "dataEngineering",
+    "title": "Data Engineering: надеждни офлайн тръбопроводи",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2530,
+    "category": "Софтуер",
+    "prereq": [
+      "SQL и дизайн на бази данни",
+      "Git, testing и професионален workflow",
+      "Python основи"
+    ]
+  },
+  {
+    "slug": "diskretna-matematika-programisti",
+    "variable": "discreteMath",
+    "title": "Дискретна математика за програмисти",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 1860,
+    "category": "Програмиране",
+    "prereq": [
+      "Алгоритми и структури от данни",
+      "Програмиране от нулата"
+    ]
+  },
+  {
+    "slug": "docker-cicd-cloud-native",
+    "variable": "cloudNative",
+    "title": "Docker, CI/CD и cloud-native основи",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2250,
+    "category": "Софтуер",
+    "prereq": [
+      "Git, testing и професионален workflow",
+      "Компютърни мрежи",
+      "Linux терминал"
+    ]
+  },
+  {
+    "slug": "machine-learning-engineering",
+    "variable": "mlEngineering",
+    "title": "Machine Learning Engineering: от данни до надежден модел",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 3110,
+    "category": "ИИ и анализ",
+    "prereq": [
+      "Математика за ИИ",
+      "SQL и дизайн на бази данни",
+      "Алгоритми и структури от данни"
+    ]
+  },
+  {
+    "slug": "operating-systems-praktika",
+    "variable": "operatingSystems",
+    "title": "Operating Systems: процеси, памет и системни интерфейси",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2740,
+    "category": "Програмиране",
+    "prereq": [
+      "C или Rust от нулата",
+      "Компютърни мрежи",
+      "Алгоритми и структури от данни"
+    ]
+  },
+  {
+    "slug": "rag-agent-evaluation",
+    "variable": "ragEvaluation",
+    "title": "RAG, AI агенти и Evaluation Engineering",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2290,
+    "category": "ИИ и анализ",
+    "prereq": [
+      "ИИ агенти и автоматизация",
+      "SQL и дизайн на бази данни",
+      "Git, testing и професионален workflow"
+    ]
+  }
+]

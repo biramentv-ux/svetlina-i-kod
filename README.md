@@ -13,7 +13,7 @@
 <br />
 
 [![Отвори академията](https://img.shields.io/badge/⚡_ОТВОРИ_АКАДЕМИЯТА-ffa640?style=for-the-badge&labelColor=151923&color=ffa640)](https://shkola.dyrakarmy.eu/)
-[![Разгледай курсовете](https://img.shields.io/badge/🎓_34_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
+[![Разгледай курсовете](https://img.shields.io/badge/🎓_41_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
 [![GitHub Wiki](https://img.shields.io/badge/📖_ДОКУМЕНТАЦИЯ-343e50?style=for-the-badge&labelColor=151923&color=52667b)](https://github.com/biramentv-ux/svetlina-i-kod/wiki)
 
 <br />
@@ -41,7 +41,7 @@
 
 <div align="center">
 
-| **34** | **06** | **04** | **00** |
+| **41** | **06** | **04** | **00** |
 |:---:|:---:|:---:|:---:|
 | Курса | Учебни направления | Езика на интерфейса | Задължителни регистрации |
 
@@ -63,7 +63,7 @@
 
 **[→ Разгледай целия каталог](https://shkola.dyrakarmy.eu/#kursove)**
 
-**Нов учебен фундамент:** пет P0 курса по Git/testing, SQL, мрежи, уеб сигурност и React + TypeScript. [Виж планираните P1/P2 специализации](https://shkola.dyrakarmy.eu/#academy-roadmap) · [Подробен академичен план](docs/curriculum-next-stages.md).
+**Нов учебен фундамент:** пет P0 курса по Git/testing, SQL, мрежи, уеб сигурност и React + TypeScript. **Седем P1 курса** добавят дискретна математика, OS, cloud-native, ML, RAG, Data Engineering и аудио-визуално програмиране. [Виж планираните P1/P2 специализации](https://shkola.dyrakarmy.eu/#academy-roadmap) · [Подробен академичен план](docs/curriculum-next-stages.md).
 
 ## ✨ Повече от библиотека с уроци
 
@@ -82,9 +82,11 @@
 
 ## 🧪 Практически лаборатории и проверено съдържание
 
-Новите пет P0 курса разширяват академията до **34 реални курса** и общо **614 пълни Markdown урока** в офлайн сборката. За Git, SQL, мрежи, security и frontend добавих локални учебни лаборатории с изпълними тестове. [Стартирай reference labs](labs/p0/README.md) · [P0 учебен план](docs/curriculum-roadmap.md).
+Новите пет P0 курса разширяват академията до **41 реални курса** и общо **769 пълни Markdown урока** в офлайн сборката. За Git, SQL, мрежи, security и frontend добавих локални учебни лаборатории с изпълними тестове. [Стартирай reference labs](labs/p0/README.md) · [P0 учебен план](docs/curriculum-roadmap.md).
 
 **Качествен праг:** всеки нов урок е свързан с каталог, практика и критерий за усвояване; тестовете проверяват структури, примери и отделни изпълними референтни реализации. Първите редакции не са независимо рецензирани и не представляват акредитирано обучение.
+
+**Важно:** P1 са първи учебни редакции. Проверената компилация и тестовете не заместват независима педагогическа рецензия. [P1 лаборатории](labs/p1/README.md).
 
 ## 🌍 Академия без езикови бариери пред интерфейса
 

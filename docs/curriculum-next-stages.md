@@ -1,8 +1,8 @@
-# DYRAXIUM: P1 и P2 — следващо академично разширяване
+# DYRAXIUM: P1 курсове и P2 специализации
 
-**Статус: ПЛАН.** Тези курсове **не са публикувани като готови учебни програми**. Първо се приемат P0 фундаментите с независимо редакторско оценяване, проверими лаборатории, локален build и accessibility QA.
+**P1 е достъпен като първа учебна редакция на български с интерактивни тестове, задания и финални проекти.** Независимата педагогическа и експертна рецензия и пълните преводи предстоят. **P2 остава само план.**
 
-## P1: Седем академични курса
+## P1: седем достъпни първи редакции
 
 | Курс | Часове | Пререквизити | Ключови теми | Финален проект |
 |---|---:|---|---|---|
@@ -13,6 +13,19 @@
 | RAG, агенти и Evaluation Engineering | 30–40 ч. | ИИ агенти; Git/testing; SQL | Retrieval, chunking, tools, structured outputs, eval, permissions | Локален RAG с evaluation dataset и attack tests |
 | Data Engineering | 30–45 ч. | SQL и дизайн на бази; Git/testing | Schemas, CSV/JSON/Parquet, ETL, data quality, lineage, orchestration | Offline analytics pipeline с публични данни |
 | Creative Coding: WebAudio, MIDI, OSC и Graphics | около 30 ч. | JavaScript; бази на мрежи и VJ | WebAudio, MIDI events, OSC, GLSL, синхронизация, latency | Генеративно AV приложение с локално управление |
+
+
+## Доказателства за P1 интеграцията
+
+- [Creative Coding: WebAudio, MIDI, OSC и realtime graphics](https://shkola.dyrakarmy.eu/#/kurs/creative-coding-audio-midi): 6 модула, 22 учебни единици, 32 ч 0 мин, 3 теста и проект.
+- [Data Engineering: надеждни офлайн тръбопроводи](https://shkola.dyrakarmy.eu/#/kurs/data-engineering-pipelines): 6 модула, 22 учебни единици, 42 ч 10 мин, 3 теста и проект.
+- [Дискретна математика за програмисти](https://shkola.dyrakarmy.eu/#/kurs/diskretna-matematika-programisti): 6 модула, 22 учебни единици, 31 ч 0 мин, 3 теста и проект.
+- [Docker, CI/CD и cloud-native основи](https://shkola.dyrakarmy.eu/#/kurs/docker-cicd-cloud-native): 6 модула, 22 учебни единици, 37 ч 30 мин, 3 теста и проект.
+- [Machine Learning Engineering: от данни до надежден модел](https://shkola.dyrakarmy.eu/#/kurs/machine-learning-engineering): 6 модула, 22 учебни единици, 51 ч 50 мин, 3 теста и проект.
+- [Operating Systems: процеси, памет и системни интерфейси](https://shkola.dyrakarmy.eu/#/kurs/operating-systems-praktika): 6 модула, 22 учебни единици, 45 ч 40 мин, 3 теста и проект.
+- [RAG, AI агенти и Evaluation Engineering](https://shkola.dyrakarmy.eu/#/kurs/rag-agent-evaluation): 6 модула, 22 учебни единици, 38 ч 10 мин, 3 теста и проект.
+
+[Лабораторни задачи](../labs/p1/README.md) · [Машинно проверим отчет](p1-learning-evidence.json)
 
 ## P2: Специализации по пътеки
 
