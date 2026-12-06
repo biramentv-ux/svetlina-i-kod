@@ -30,5 +30,11 @@ jobs:
         run: |
           python3 -m unittest discover -s labs/p0 -p 'test_*.py' -v
           node --test labs/p0/progress.test.mjs
+      - name: Validate P1 catalog and lesson corpus
+        run: node scripts/check-p1-curriculum.mjs
+      - name: Execute P1 reference labs
+        run: |
+          python3 -m unittest discover -s labs/p1 -p 'test_*.py' -v
+          node --test labs/p1/*.test.mjs
       - name: Build standalone offline school
         run: pnpm build

@@ -1,5 +1,5 @@
 import { tr, LANGUAGES, changeLanguage, readLanguage, type Language } from "./i18n";
-import { plannedAcademicCourses, plannedSpecializations } from "./academic-roadmap";
+import { availableAcademicCourses, plannedSpecializations } from "./academic-roadmap";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { content, type Content } from "./content";
 import { full } from "./content/full";
@@ -30,13 +30,13 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "A",
     title: "Визия на живо",
     text: "От първия микс до сцената: сигнал, софтуер, съдържание и работа в екип.",
-    slugs: ["nachinaesht-vj", "resolume", "saveti-i-trikove", "synesthesia", "nestdrop", "notch-vfx", "2d-animaciya", "sheydari-glsl", "back-to-back", "zapisi-ot-strimove"],
+    slugs: ["nachinaesht-vj", "resolume", "saveti-i-trikove", "synesthesia", "nestdrop", "notch-vfx", "2d-animaciya", "sheydari-glsl", "back-to-back", "zapisi-ot-strimove", "creative-coding-audio-midi"],
   },
   {
     n: "B",
     title: "Изкуствен интелект",
     text: "От първия промпт през агентите и ИИ за визия до това как се обучават моделите.",
-    slugs: ["rabota-s-ii", "ii-agenti-i-avtomatizaciya", "ii-za-vizualni-artisti", "matematika-za-ii", "ii-ot-perceptrona-do-llm", "ii-modeli-destilaciya-kvantizaciya"],
+    slugs: ["rabota-s-ii", "ii-agenti-i-avtomatizaciya", "ii-za-vizualni-artisti", "matematika-za-ii", "ii-ot-perceptrona-do-llm", "ii-modeli-destilaciya-kvantizaciya", "machine-learning-engineering", "rag-agent-evaluation"],
   },
   {
     n: "C",
@@ -48,19 +48,19 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "D",
     title: "Код от нулата",
     text: "Python, C, Linux и как кодът става машина – основата под ИИ и reverse engineering.",
-    slugs: ["programirane-ot-nulata", "linux-komanden-red", "algoritmi-strukturi-danni", "git-testing-workflow", "kompyutarni-mrezhi"],
+    slugs: ["programirane-ot-nulata", "linux-komanden-red", "algoritmi-strukturi-danni", "git-testing-workflow", "kompyutarni-mrezhi", "diskretna-matematika-programisti", "operating-systems-praktika"],
   },
   {
     n: "E",
     title: "Системно програмиране",
     text: "C в дълбочина, модерен C++, Rust и асемблер за x86-64 и ARM64 – кодът най-близо до машината.",
-    slugs: ["c-sistemno", "cpp-moderen", "rust-ot-nulata", "asembler-x86-arm"],
+    slugs: ["c-sistemno", "cpp-moderen", "rust-ot-nulata", "asembler-x86-arm", "operating-systems-praktika"],
   },
   {
     n: "F",
     title: "Уеб и игри",
     text: "HTML, CSS, JavaScript, Node.js и игри на Canvas – с кратки видеа със субтитри към част от уроците.",
-    slugs: ["html-css-uebsait", "javascript-za-ueb", "node-api-bazi", "igri-js-canvas", "sql-dizayn-bazi-danni", "web-application-security", "react-typescript-production"],
+    slugs: ["html-css-uebsait", "javascript-za-ueb", "node-api-bazi", "igri-js-canvas", "sql-dizayn-bazi-danni", "web-application-security", "react-typescript-production", "docker-cicd-cloud-native", "data-engineering-pipelines"],
   },
 ];
 
@@ -713,16 +713,16 @@ function Landing({ theme }: { theme: Theme }) {
       <Catalog />
 
       <section id="academy-roadmap" className="dyx-section mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6" aria-labelledby="academy-roadmap-title">
-        <p className="eyebrow text-second">P1 / P2 · ROADMAP</p>
-        <h2 id="academy-roadmap-title" className="display mt-3 max-w-3xl text-3xl sm:text-4xl">{tr("Следващи академични курсове")}</h2>
-        <p className="mt-4 max-w-3xl text-mute">{tr("Тези курсове са планирани. Не са достъпни за обучение, докато не бъдат подготвени и проверени.")}</p>
+        <p className="eyebrow text-second">P1 · COURSES / P2 · ROADMAP</p>
+        <h2 id="academy-roadmap-title" className="display mt-3 max-w-3xl text-3xl sm:text-4xl">{tr("P1: Академични основи")}</h2>
+        <p className="mt-4 max-w-3xl text-mute">{tr("Седемте P1 курса имат уроци и проекти. Това са първи редакции на български, които предстои да преминат независима рецензия.")}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {plannedAcademicCourses.map((course) => (
-            <article key={course.title} className="card reveal flex flex-col gap-3 p-5">
-              <p className="eyebrow text-accent">P1 · {tr("Планиран")}</p>
+          {availableAcademicCourses.map((course) => (
+            <a key={course.slug} href={"#/kurs/" + course.slug} className="card reveal group flex flex-col gap-3 p-5 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <p className="eyebrow text-accent">P1 · {tr("Достъпен курс")}</p>
               <h3 className="font-semibold text-lg leading-tight">{course.title}</h3>
               <p className="mt-auto text-xs text-mute">{course.hours}</p>
-            </article>
+            </a>
           ))}
         </div>
         <details className="mt-6 rounded-xl border border-line p-5">

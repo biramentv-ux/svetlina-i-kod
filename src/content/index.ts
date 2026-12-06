@@ -4,6 +4,13 @@ import { computerNetworksContent } from "./computerNetworks";
 import { reactProductionContent } from "./reactProduction";
 import { sqlDatabasesContent } from "./sqlDatabases";
 import { webSecurityContent } from "./webSecurity";
+import { creativeCodingContent } from "./creativeCoding";
+import { dataEngineeringContent } from "./dataEngineering";
+import { discreteMathContent } from "./discreteMath";
+import { cloudNativeContent } from "./cloudNative";
+import { mlEngineeringContent } from "./mlEngineering";
+import { operatingSystemsContent } from "./operatingSystems";
+import { ragEvaluationContent } from "./ragEvaluation";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -69,5 +76,12 @@ export const content: Record<string, Content[][]> = {
   "react-typescript-production": reactProductionContent,
   "sql-dizayn-bazi-danni": sqlDatabasesContent,
   "web-application-security": webSecurityContent,
+  "creative-coding-audio-midi": creativeCodingContent,
+  "data-engineering-pipelines": dataEngineeringContent,
+  "diskretna-matematika-programisti": discreteMathContent,
+  "docker-cicd-cloud-native": cloudNativeContent,
+  "machine-learning-engineering": mlEngineeringContent,
+  "operating-systems-praktika": operatingSystemsContent,
+  "rag-agent-evaluation": ragEvaluationContent,
 };
 export type { Content } from "./types";

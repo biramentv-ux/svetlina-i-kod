@@ -1,46 +1,53 @@
-/** Planned, not available in the active course catalog. */
-export const plannedAcademicCourses = [
+/** Active P1 first-edition courses; separate from P2 plans. */
+export const availableAcademicCourses = [
   {
     "phase": "P1",
+    "slug": "creative-coding-audio-midi",
+    "title": "Creative Coding: WebAudio, MIDI, OSC и realtime graphics",
+    "hours": "32 ч 0 мин",
+    "status": "first-edition"
+  },
+  {
+    "phase": "P1",
+    "slug": "data-engineering-pipelines",
+    "title": "Data Engineering: надеждни офлайн тръбопроводи",
+    "hours": "42 ч 10 мин",
+    "status": "first-edition"
+  },
+  {
+    "phase": "P1",
+    "slug": "diskretna-matematika-programisti",
     "title": "Дискретна математика за програмисти",
-    "hours": "25–35 ч.",
-    "prereq": "Алгоритми и структури от данни"
+    "hours": "31 ч 0 мин",
+    "status": "first-edition"
   },
   {
     "phase": "P1",
-    "title": "Operating Systems",
-    "hours": "35–50 ч.",
-    "prereq": "C или Rust; компютърни мрежи"
-  },
-  {
-    "phase": "P1",
+    "slug": "docker-cicd-cloud-native",
     "title": "Docker, CI/CD и cloud-native основи",
-    "hours": "30–40 ч.",
-    "prereq": "Git и testing; компютърни мрежи"
+    "hours": "37 ч 30 мин",
+    "status": "first-edition"
   },
   {
     "phase": "P1",
-    "title": "Machine Learning Engineering",
-    "hours": "40–55 ч.",
-    "prereq": "Програмиране от нулата; математика за ИИ; SQL"
+    "slug": "machine-learning-engineering",
+    "title": "Machine Learning Engineering: от данни до надежден модел",
+    "hours": "51 ч 50 мин",
+    "status": "first-edition"
   },
   {
     "phase": "P1",
-    "title": "RAG, агенти и Evaluation Engineering",
-    "hours": "30–40 ч.",
-    "prereq": "ИИ агенти; Git/testing; SQL"
+    "slug": "operating-systems-praktika",
+    "title": "Operating Systems: процеси, памет и системни интерфейси",
+    "hours": "45 ч 40 мин",
+    "status": "first-edition"
   },
   {
     "phase": "P1",
-    "title": "Data Engineering",
-    "hours": "30–45 ч.",
-    "prereq": "SQL и дизайн на бази; Git/testing"
-  },
-  {
-    "phase": "P1",
-    "title": "Creative Coding: WebAudio, MIDI, OSC и Graphics",
-    "hours": "около 30 ч.",
-    "prereq": "JavaScript; бази на мрежи и VJ"
+    "slug": "rag-agent-evaluation",
+    "title": "RAG, AI агенти и Evaluation Engineering",
+    "hours": "38 ч 10 мин",
+    "status": "first-edition"
   }
 ] as const;
 export const plannedSpecializations = [

@@ -1169,6 +1169,21 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "Explore the academic roadmap",
     "ru": "Посмотреть академический план",
     "es": "Ver la hoja de ruta académica"
+  },
+  "P1: Академични основи": {
+    "en": "P1: Academic foundations",
+    "ru": "P1: Академические основы",
+    "es": "P1: Fundamentos académicos"
+  },
+  "Седемте P1 курса имат уроци и проекти. Това са първи редакции на български, които предстои да преминат независима рецензия.": {
+    "en": "The seven P1 courses now offer lessons and projects. They are first Bulgarian editions awaiting independent review.",
+    "ru": "Семь курсов P1 уже содержат уроки и проекты. Это первые болгарские редакции, ожидающие независимой проверки.",
+    "es": "Los siete cursos P1 ya incluyen lecciones y proyectos. Son primeras ediciones en búlgaro pendientes de revisión independiente."
+  },
+  "Достъпен курс": {
+    "en": "Available course",
+    "ru": "Доступный курс",
+    "es": "Curso disponible"
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}

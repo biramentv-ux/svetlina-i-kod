@@ -4,6 +4,13 @@ import { computerNetworks } from "./courses/computerNetworks";
 import { reactProduction } from "./courses/reactProduction";
 import { sqlDatabases } from "./courses/sqlDatabases";
 import { webSecurity } from "./courses/webSecurity";
+import { creativeCoding } from "./courses/creativeCoding";
+import { dataEngineering } from "./courses/dataEngineering";
+import { discreteMath } from "./courses/discreteMath";
+import { cloudNative } from "./courses/cloudNative";
+import { mlEngineering } from "./courses/mlEngineering";
+import { operatingSystems } from "./courses/operatingSystems";
+import { ragEvaluation } from "./courses/ragEvaluation";
 // Тип на урока: v = видео, l = практическо упражнение, p = проект, q = тест
 export type LessonType = "v" | "l" | "p" | "q";
 export type Lesson = [title: string, minutes: number, type?: LessonType];
@@ -1779,6 +1786,13 @@ export const courses: Course[] = [
   reactProduction,
   sqlDatabases,
   webSecurity,
+  creativeCoding,
+  dataEngineering,
+  discreteMath,
+  cloudNative,
+  mlEngineering,
+  operatingSystems,
+  ragEvaluation,
 ];
 
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.l.length, 0);
