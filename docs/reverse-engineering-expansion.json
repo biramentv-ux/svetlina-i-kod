@@ -1,0 +1,85 @@
+{
+  "slug": "reverse-engineering",
+  "existing_modules": 7,
+  "existing_lessons": 35,
+  "new_modules": 12,
+  "new_units": 73,
+  "new_quizzes": 12,
+  "new_questions": 36,
+  "new_projects": 1,
+  "new_minutes": 4020,
+  "modules": [
+    {
+      "index": 7,
+      "name": "Лабораторна методология и цифрови доказателства",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 8,
+      "name": "Процесорни модели, памет и ABI под микроскоп",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 9,
+      "name": "Ghidra: задълбочен анализ и възстановяване на структура",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 10,
+      "name": "ELF, PE, Mach-O, WebAssembly и debug информация",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 11,
+      "name": "Компилаторни трансформации и анализ на оптимизиран код",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 12,
+      "name": "Динамичен анализ и системна наблюдаемост",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 13,
+      "name": "C++, Rust и Go бинарни отпечатъци",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 14,
+      "name": "Управлявани среди, Android и WebAssembly приложения",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 15,
+      "name": "Фърмуер, embedded архитектури и безопасна диагностика",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 16,
+      "name": "Възстановяване на файлови формати и локални протоколи",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 17,
+      "name": "Defensive анализ, безопасно fuzzing и регресии",
+      "units": 6,
+      "minutes": 285
+    },
+    {
+      "index": 18,
+      "name": "Binary diff, ИИ подпомаган анализ и професионален отчет",
+      "units": 7,
+      "minutes": 885
+    }
+  ]
+}

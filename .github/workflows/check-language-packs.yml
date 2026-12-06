@@ -36,5 +36,9 @@ jobs:
         run: |
           python3 -m unittest discover -s labs/p1 -p 'test_*.py' -v
           node --test labs/p1/*.test.mjs
+      - name: Validate expanded reverse engineering course
+        run: node scripts/check-reverse-expansion.mjs
+      - name: Execute safe binary parsing laboratories
+        run: python3 -m unittest discover -s labs/reverse-engineering -p 'test_*.py' -v
       - name: Build standalone offline school
         run: pnpm build

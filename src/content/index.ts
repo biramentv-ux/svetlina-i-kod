@@ -27,6 +27,7 @@ import { c12 } from "./c12";
 import { c13 } from "./c13";
 import { c14 } from "./c14";
 import { c15 } from "./c15";
+import { reverseEngineeringExpansionContent } from "./reverseEngineeringExpansion";
 import { c16 } from "./c16";
 import { c17 } from "./c17";
 import { c18 } from "./c18";
@@ -56,7 +57,7 @@ export const content: Record<string, Content[][]> = {
   "rabota-s-ii": c12,
   "ii-agenti-i-avtomatizaciya": c13,
   "ii-za-vizualni-artisti": c14,
-  "reverse-engineering": c15,
+  "reverse-engineering": [...c15, ...reverseEngineeringExpansionContent],
   "programirane-ot-nulata": c16,
   "sheydari-glsl": c17,
   "linux-komanden-red": c18,
