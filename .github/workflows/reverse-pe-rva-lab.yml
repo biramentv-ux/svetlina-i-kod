@@ -24,5 +24,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run eight regression tests
+      - name: Run eleven regression tests
         run: python -m unittest discover -s labs/reverse-engineering -p 'test_pe_rva_lab.py' -v
