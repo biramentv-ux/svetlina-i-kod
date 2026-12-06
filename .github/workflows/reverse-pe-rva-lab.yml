@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'labs/reverse-engineering/test_pe_rva_lab.py'
+      - 'labs/reverse-engineering/PE-RVA-WORKED-LAB.md'
       - 'docs/**/pe-rva*'
       - '.github/workflows/reverse-pe-rva-lab.yml'
   workflow_dispatch:
