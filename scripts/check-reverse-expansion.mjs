@@ -97,5 +97,7 @@ assert.equal(questions,36);
 assert.equal(projects,1);
 assert.equal(time,4020);
 assert.equal(readdirSync("lessons/"+slug).filter(x=>/^m\d+-l\d+\.md$/.test(x)).length,108);
-assert.ok(readText("README.md").includes("842 пълни Markdown урока"));
+const publishedLessons = readText("README.md").match(/\*\*(\d+) пълни Markdown урока\*\*/);
+assert.ok(publishedLessons && Number(publishedLessons[1]) >= 842,
+  "README lesson total must preserve at least the 842 pre-expansion lessons");
 console.log("Reverse Engineering PASS: 19 modules, 108 total units, 73 added units, 36 questions, 1 new project, "+(1430+time)+" total minutes");

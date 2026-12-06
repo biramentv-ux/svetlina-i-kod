@@ -62,6 +62,12 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     text: "HTML, CSS, JavaScript, Node.js и игри на Canvas – с кратки видеа със субтитри към част от уроците.",
     slugs: ["html-css-uebsait", "javascript-za-ueb", "node-api-bazi", "igri-js-canvas", "sql-dizayn-bazi-danni", "web-application-security", "react-typescript-production", "docker-cicd-cloud-native", "data-engineering-pipelines"],
   },
+  {
+    n: "G",
+    title: "Етично хакерство и киберсигурност",
+    text: "От разрешена лаборатория, Linux и мрежи до Wireshark, Nmap, Burp, ZAP, SOC, DFIR, cloud security и собствен финален одит.",
+    slugs: ["etichno-hakerstvo-kibersigurnost", "web-application-security", "kompyutarni-mrezhi", "reverse-engineering"],
+  },
 ];
 
 const faqs = [

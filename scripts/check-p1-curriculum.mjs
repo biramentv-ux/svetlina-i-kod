@@ -82,5 +82,7 @@ for(const item of items) {
 }
 assert.equal(units,154); assert.equal(quizzes,21); assert.equal(questions,63);
 assert.equal(projects,7);assert.equal(minutes,16700);
-assert.ok(readFileSync("README.md","utf8").includes("41 реални курса"));
+const displayedCourses = readFileSync("README.md","utf8").match(/\*\*(\d+) реални курса\*\*/);
+assert.ok(displayedCourses && Number(displayedCourses[1]) >= 41,
+  "README must document at least 41 published courses including the P1 baseline");
 console.log("P1 PASS: 7 courses, 42 modules, 154 units, 63 questions, 7 projects, 16700 min");
