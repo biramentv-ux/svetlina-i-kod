@@ -18,21 +18,29 @@ def rva_to_file_offset(rva: int, sections: list[tuple[int, int, int, int]], file
     """
     if type(rva) is not int or type(file_size) is not int or rva < 0 or file_size < 0:
         raise MappingError("invalid RVA or file size")
-    candidates = []
-    for va, virtual_size, raw_pointer, raw_size in sections:
-        if any(type(x) is not int or x < 0 for x in (va, virtual_size, raw_pointer, raw_size)):
+    # Conservative teaching policy: overlapping virtual ranges are ambiguous,
+    # even if one section contributes only zero-filled virtual bytes.
+    validated = []
+    for descriptor in sections:
+        if len(descriptor) != 4:
             raise MappingError("invalid section descriptor")
-        if va <= rva < va + max(virtual_size, raw_size):
-            delta = rva - va
-            if delta >= raw_size:
-                raise MappingError("RVA refers to zero-filled virtual data, not file bytes")
-            offset = raw_pointer + delta
-            if offset >= file_size or raw_pointer + raw_size > file_size:
-                raise MappingError("section raw bytes exceed file bounds")
-            candidates.append(offset)
-    if len(candidates) != 1:
+        va, virtual_size, raw_pointer, raw_size = descriptor
+        if any(type(x) is not int or x < 0 for x in descriptor):
+            raise MappingError("invalid section descriptor")
+        validated.append((va, virtual_size, raw_pointer, raw_size))
+
+    matches = [item for item in validated
+               if item[0] <= rva < item[0] + max(item[1], item[3])]
+    if len(matches) != 1:
         raise MappingError("unmapped or ambiguous RVA")
-    return candidates[0]
+    va, virtual_size, raw_pointer, raw_size = matches[0]
+    delta = rva - va
+    if delta >= raw_size:
+        raise MappingError("RVA refers to zero-filled virtual data, not file bytes")
+    offset = raw_pointer + delta
+    if offset >= file_size or raw_pointer + raw_size > file_size:
+        raise MappingError("section raw bytes exceed file bounds")
+    return offset
 
 
 class RVAMappingTests(unittest.TestCase):
@@ -63,6 +71,21 @@ class RVAMappingTests(unittest.TestCase):
     def test_overlapping_sections_ambiguous(self):
         with self.assertRaises(MappingError):
             rva_to_file_offset(0x1120, self.sections + [(0x1100, 0x100, 0x600, 0x100)], 0x800)
+
+    def test_overlap_with_virtual_tail_rejected_in_both_orders(self):
+        first = (0x1000, 0x300, 0x400, 0x100)
+        second = (0x1100, 0x100, 0x600, 0x100)
+        for sections in ([first, second], [second, first]):
+            with self.subTest(sections=sections), self.assertRaisesRegex(MappingError, "ambiguous"):
+                rva_to_file_offset(0x1120, sections, 0x800)
+
+    def test_nonoverlapping_second_section_is_mapped(self):
+        sections = self.sections + [(0x2000, 0x100, 0x600, 0x100)]
+        self.assertEqual(rva_to_file_offset(0x2020, sections, 0x800), 0x620)
+
+    def test_invalid_unselected_descriptor_is_rejected(self):
+        with self.assertRaises(MappingError):
+            rva_to_file_offset(0x1120, self.sections + [(0x3000, 0x100, -1, 0x100)], 0x800)
 
     def test_reject_negative_and_boolean(self):
         for bad in (-1, True, 1.5):
