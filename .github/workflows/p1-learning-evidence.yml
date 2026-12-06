@@ -1,0 +1,51 @@
+name: P1 executable learning evidence
+
+on:
+  pull_request:
+    paths:
+      - "labs/p1/**"
+      - "lessons/**"
+      - "src/courses/**"
+      - "src/content/**"
+      - "src/academic-roadmap.ts"
+      - "src/courses.ts"
+      - "src/App.tsx"
+      - "docs/p1-learning-evidence.json"
+      - "scripts/check-p1-curriculum.mjs"
+      - ".github/workflows/p1-learning-evidence.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  p1-curriculum-and-labs:
+    name: P1 structure and executable labs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Record evidence identity
+        run: |
+          echo "Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Python: $(python --version)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Node: $(node --version)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate seven P1 courses and lesson contracts
+        run: node scripts/check-p1-curriculum.mjs
+      - name: Execute Python laboratory oracles
+        run: python -m unittest discover -s labs/p1 -p "test_*.py" -v
+      - name: Execute JavaScript laboratory oracles
+        run: node --test labs/p1/*.test.mjs
