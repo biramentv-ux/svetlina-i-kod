@@ -11,6 +11,7 @@ import { cloudNativeContent } from "./cloudNative";
 import { mlEngineeringContent } from "./mlEngineering";
 import { operatingSystemsContent } from "./operatingSystems";
 import { ragEvaluationContent } from "./ragEvaluation";
+import { ethicalHackingContent } from "./ethicalHacking";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -84,5 +85,6 @@ export const content: Record<string, Content[][]> = {
   "machine-learning-engineering": mlEngineeringContent,
   "operating-systems-praktika": operatingSystemsContent,
   "rag-agent-evaluation": ragEvaluationContent,
+  "etichno-hakerstvo-kibersigurnost": ethicalHackingContent,
 };
 export type { Content } from "./types";

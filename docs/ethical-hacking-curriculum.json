@@ -1,0 +1,157 @@
+{
+  "slug": "etichno-hakerstvo-kibersigurnost",
+  "modules": 18,
+  "practice_lessons": 108,
+  "quizzes": 18,
+  "questions": 54,
+  "projects": 2,
+  "units": 128,
+  "minutes": 9000,
+  "status": "first-edition-not-independently-reviewed",
+  "outline": [
+    {
+      "index": 0,
+      "name": "Етика, право, мандат и професионална методология",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://wstg.owasp.org/",
+      "tool": "OWASP Web Security Testing Guide"
+    },
+    {
+      "index": 1,
+      "name": "Изолирана лаборатория: VM, WSL2, Docker и тестови приложения",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://docs.docker.com/",
+      "tool": "Docker, WSL2, VirtualBox и Python"
+    },
+    {
+      "index": 2,
+      "name": "Linux, Windows, терминал, Python и защитни скриптове",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://docs.python.org/3/",
+      "tool": "PowerShell, Bash, Python 3 и Git"
+    },
+    {
+      "index": 3,
+      "name": "TCP/IP, DNS, HTTP и TLS: как функционират мрежите",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://www.wireshark.org/docs/",
+      "tool": "Wireshark, tshark, curl и Python socket"
+    },
+    {
+      "index": 4,
+      "name": "Инвентаризация, собствена мрежа и Nmap без външни цели",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://nmap.org/docs.html",
+      "tool": "Nmap, Zenmap, netstat и Python sockets"
+    },
+    {
+      "index": 5,
+      "name": "Мрежова криминалистика: Wireshark, tshark, tcpdump и Zeek",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://www.wireshark.org/docs/",
+      "tool": "Wireshark, tshark, tcpdump и Zeek"
+    },
+    {
+      "index": 6,
+      "name": "HTTP proxy и уеб анализ: Burp Suite, OWASP ZAP и mitmproxy",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://www.zaproxy.org/docs/",
+      "tool": "Burp Suite Community, OWASP ZAP, mitmproxy"
+    },
+    {
+      "index": 7,
+      "name": "OWASP Top 10:2025 и защитно тестване на собствени уеб приложения",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://top10.owasp.org/2025/",
+      "tool": "OWASP Top 10:2025, WSTG и Python unittest"
+    },
+    {
+      "index": 8,
+      "name": "API Security: REST, GraphQL, роли и защита на данните",
+      "units": 8,
+      "minutes": 750,
+      "resource": "https://owasp.org/API-Security/",
+      "tool": "OpenAPI, Bruno, Postman, curl и Python"
+    },
+    {
+      "index": 9,
+      "name": "Identity: authentication, session, MFA, OAuth и secret management",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://owasp.org/www-project-application-security-verification-standard/",
+      "tool": "OWASP ASVS, Python и стандартни auth библиотеки"
+    },
+    {
+      "index": 10,
+      "name": "Криптография, TLS, PKI и защита на чувствителните данни",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://www.openssl.org/docs/",
+      "tool": "OpenSSL, Python cryptography и Certificate Transparency"
+    },
+    {
+      "index": 11,
+      "name": "Secure coding, SAST, SBOM, dependency security и CI/CD",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://semgrep.dev/docs/",
+      "tool": "Semgrep, CodeQL, Gitleaks, Trivy, Syft и GitHub Actions"
+    },
+    {
+      "index": 12,
+      "name": "Cloud, Docker, Kubernetes, IAM и Infrastructure as Code",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://kubernetes.io/docs/",
+      "tool": "Docker, Kubernetes, Checkov, kube-bench и Trivy"
+    },
+    {
+      "index": 13,
+      "name": "Защита на Linux и Windows endpoints: hardening, updates и audit",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://github.com/CISOfy/lynis",
+      "tool": "Lynis, osquery, Windows Event Viewer, Sysmon и OpenSCAP"
+    },
+    {
+      "index": 14,
+      "name": "SOC: логове, SIEM, Sigma, YARA, Zeek и detection engineering",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://sigmahq.io/",
+      "tool": "Sigma, Wazuh, Elastic, Zeek, Suricata и YARA"
+    },
+    {
+      "index": 15,
+      "name": "Digital Forensics и Incident Response: възстановяване на факти",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://www.sans.org/digital-forensics-incident-response/",
+      "tool": "Autopsy, Volatility 3, CyberChef, Velociraptor и Python"
+    },
+    {
+      "index": 16,
+      "name": "Мобилна, безжична и IoT сигурност в разрешена симулация",
+      "units": 7,
+      "minutes": 450,
+      "resource": "https://mas.owasp.org/",
+      "tool": "Android Studio, MobSF, Wireshark и безопасни IoT emulators"
+    },
+    {
+      "index": 17,
+      "name": "Професионален етичен одит, управление на риска и финална защита",
+      "units": 8,
+      "minutes": 1050,
+      "resource": "https://wstg.owasp.org/",
+      "tool": "OWASP WSTG, NIST guidance, CVSS и GitHub Actions"
+    }
+  ]
+}

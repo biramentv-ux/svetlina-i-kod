@@ -12,6 +12,7 @@ import { mlEngineering } from "./courses/mlEngineering";
 import { operatingSystems } from "./courses/operatingSystems";
 import { ragEvaluation } from "./courses/ragEvaluation";
 import { reverseEngineeringExpansionModules } from "./courses/reverseEngineeringExpansion";
+import { ethicalHacking } from "./courses/ethicalHacking";
 // Тип на урока: v = видео, l = практическо упражнение, p = проект, q = тест
 export type LessonType = "v" | "l" | "p" | "q";
 export type Lesson = [title: string, minutes: number, type?: LessonType];
@@ -1795,6 +1796,7 @@ export const courses: Course[] = [
   mlEngineering,
   operatingSystems,
   ragEvaluation,
+  ethicalHacking,
 ];
 
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.l.length, 0);
