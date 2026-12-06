@@ -5,6 +5,7 @@
 ## Автоматични проверки
 
     python3 -m unittest discover -s labs/reverse-engineering -p 'test_*.py' -v
+    python3 scripts/check-reverse-review-coverage.py
 
 Python 3.11+ е достатъчен за parser лабораториите. Не са нужни администраторски права, антивирусни изключения, Ghidra или външни API.
 
