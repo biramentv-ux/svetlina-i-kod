@@ -13,7 +13,7 @@
 <br />
 
 [![Отвори академията](https://img.shields.io/badge/⚡_ОТВОРИ_АКАДЕМИЯТА-ffa640?style=for-the-badge&labelColor=151923&color=ffa640)](https://shkola.dyrakarmy.eu/)
-[![Разгледай курсовете](https://img.shields.io/badge/🎓_42_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
+[![Разгледай курсовете](https://img.shields.io/badge/🎓_43_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
 [![GitHub Wiki](https://img.shields.io/badge/📖_ДОКУМЕНТАЦИЯ-343e50?style=for-the-badge&labelColor=151923&color=52667b)](https://github.com/biramentv-ux/svetlina-i-kod/wiki)
 
 <br />
@@ -41,7 +41,7 @@
 
 <div align="center">
 
-| **41** | **06** | **04** | **00** |
+| **43** | **07** | **04** | **00** |
 |:---:|:---:|:---:|:---:|
 | Курса | Учебни направления | Езика на интерфейса | Задължителни регистрации |
 
@@ -89,6 +89,8 @@
 **Важно:** P1 са първи учебни редакции. Проверената компилация и тестовете не заместват независима педагогическа рецензия. [P1 лаборатории](labs/p1/README.md).
 
 **Ethical Hacking & Cybersecurity Masterclass:** нова отделна учебна пътека с **18 модула, 128 единици (108 практически урока, 18 теста с 54 въпроса, два проекта), 150 часа планирано обучение**, обширен каталог с официални инструменти и изолирани учебни лаборатории. Само върху собствени или изрично разрешени ресурси. [Учебен план](docs/ethical-hacking-masterclass.md) · [Инструменти](docs/ethical-hacking-toolbox.md) · [Референтни лаборатории](labs/ethical-hacking/README.md).
+
+**WebHackersWeapons Academy:** нов самостоятелен курс-модул с **4 модула, 20 учебни единици, 4 теста и финален защитен проект**, структуриран по [каталога на hahwul](https://github.com/hahwul/WebHackersWeapons). Само за собствени или разрешени цели; без автоматично инсталиране/изпълнение на инструменти. [Учебен план](docs/webhackersweapons-module.md) · [Отвори курса](https://shkola.dyrakarmy.eu/#/kurs/webhackersweapons-tools).
 
 **Reverse Engineering Masterclass:** съществуващият курс е разширен **без преместване на старите 35 учебни единици** с 12 нови модула и 73 нови единици, общо 19 модула и 108 единици (90 ч 50 мин с практика). Новите лаборатории са за собствени или разрешени бинарни файлове и минават проверка за валидни/повредени хедъри. [Учебна карта](docs/reverse-engineering-masterclass.md) · [Референтни тестове](labs/reverse-engineering/README.md).
 

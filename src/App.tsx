@@ -66,7 +66,7 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     n: "G",
     title: "Етично хакерство и киберсигурност",
     text: "От разрешена лаборатория, Linux и мрежи до Wireshark, Nmap, Burp, ZAP, SOC, DFIR, cloud security и собствен финален одит.",
-    slugs: ["etichno-hakerstvo-kibersigurnost", "web-application-security", "kompyutarni-mrezhi", "reverse-engineering"],
+    slugs: ["etichno-hakerstvo-kibersigurnost", "webhackersweapons-tools", "web-application-security", "kompyutarni-mrezhi", "reverse-engineering"],
   },
 ];
 
