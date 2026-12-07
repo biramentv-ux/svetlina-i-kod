@@ -12,6 +12,7 @@ import { mlEngineeringContent } from "./mlEngineering";
 import { operatingSystemsContent } from "./operatingSystems";
 import { ragEvaluationContent } from "./ragEvaluation";
 import { ethicalHackingContent } from "./ethicalHacking";
+import { webHackersWeaponsContent } from "./webHackersWeapons";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -86,5 +87,6 @@ export const content: Record<string, Content[][]> = {
   "operating-systems-praktika": operatingSystemsContent,
   "rag-agent-evaluation": ragEvaluationContent,
   "etichno-hakerstvo-kibersigurnost": ethicalHackingContent,
+  "webhackersweapons-tools": webHackersWeaponsContent,
 };
 export type { Content } from "./types";

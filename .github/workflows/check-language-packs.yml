@@ -44,6 +44,8 @@ jobs:
         run: python3 -m unittest discover -s labs/reverse-engineering -p 'test_*.py' -v
       - name: Validate ethical hacking curriculum and references
         run: node scripts/check-ethical-hacking.mjs
+      - name: Validate WebHackersWeapons module
+        run: node scripts/check-webhackersweapons.mjs
       - name: Execute isolated defensive cybersecurity laboratories
         run: python3 -m unittest discover -s labs/ethical-hacking -p 'test_*.py' -v
       - name: Build standalone offline school
