@@ -1,0 +1,29 @@
+name: Reverse PE RVA lab
+
+on:
+  pull_request:
+    paths:
+      - 'labs/reverse-engineering/test_pe_rva_lab.py'
+      - 'labs/reverse-engineering/PE-RVA-WORKED-LAB.md'
+      - 'docs/**/pe-rva*'
+      - '.github/workflows/reverse-pe-rva-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pe-rva-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run eleven regression tests
+        run: python -m unittest discover -s labs/reverse-engineering -p 'test_pe_rva_lab.py' -v
