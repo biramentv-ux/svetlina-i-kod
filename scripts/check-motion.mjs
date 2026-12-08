@@ -31,6 +31,7 @@ assert.match(app, /document\.hidden/, "Canvas must stop on background tabs");
 assert.match(app, /IntersectionObserver\(/, "Canvas must stop when off screen");
 assert.match(app, /t - lastPaint < 33/, "Canvas frame throttle missing");
 assert.match(app, /Math\.min\(window\.devicePixelRatio \|\| 1, 2\)/, "High-density canvas budget missing");
-assert.match(app, /"Шест посоки\. Избери откъде да тръгнеш\."/, "Number of learning paths is wrong");
+assert.match(app, /"Осем посоки\. Избери откъде да тръгнеш\."/, "Number of learning paths is wrong");
+for (const id of "ABCDEFGH") assert.ok(app.includes('n: "' + id + '"'), "Missing learning path: " + id);
 
 console.log("Motion QA: " + required.length + " feature hooks, reduced-motion, manual toggle, print and canvas budgets verified.");
