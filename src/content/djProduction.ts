@@ -822,7 +822,7 @@ export const djProductionContent: Content[][] = [
       ],
       "z": [
         [
-          "Какво е Live Loops?",
+          "Какво представлява Live Loops в Logic Pro и за какво се използва?",
           [
             "Grid за импровизация с клетки и сцени",
             "Само mastering limiter",
@@ -1010,7 +1010,7 @@ export const djProductionContent: Content[][] = [
       ],
       "z": [
         [
-          "Какво прави ADSR?",
+          "Какво управлява ADSR обвивката в звуковия синтез?",
           [
             "Преименува DJ crates",
             "Създава MP3 metadata",
