@@ -685,7 +685,7 @@ function Landing({ theme }: { theme: Theme }) {
       <section id="pateki" className="dyx-section dyx-pathways scroll-mt-16 border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="eyebrow reveal text-second">{tr("Пътеки")}</h2>
-          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Шест посоки. Избери откъде да тръгнеш.")}</p>
+          <p className="reveal display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">{tr("Осем посоки. Избери откъде да тръгнеш.")}</p>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {tracks.map((t, ti) => {
               const cs = t.slugs.map((s) => courses.find((c) => c.slug === s)).filter((c): c is Course => !!c);
@@ -915,7 +915,7 @@ function CoursePage({ c }: { c: Course }) {
             <a href={lessonHref(c.slug, resume[0], resume[1])} className="btn px-6 py-3.5 text-sm">
               {d === 0 ? tr("Започни курса") : d === n ? tr("Прегледай отново") : tr("Продължи")} {I.arrow}
             </a>
-            {c.slug === "dj-production-academy" && <a href={lessonHref(c.slug, 1, 0)} className="btn-ghost px-4 py-2 text-sm">🎛️ Отвори интерактивната аудио лаборатория</a>}
+            {c.slug === "dj-production-academy" && <a href={lessonHref(c.slug, 1, 0)} className="btn-ghost px-4 py-2 text-sm">🎛️ {tr("Отвори интерактивната аудио лаборатория")}</a>}
             <div className="w-full max-w-xs">
               <div className="mb-1.5 flex justify-between text-xs text-mute">
                 <span>{tr("Твоят напредък")}</span>
