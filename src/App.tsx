@@ -11,6 +11,7 @@ import { courses, lessonCount, totalMinutes, fmtHours, type Course, type LessonT
 import { MyPage, Certificate, LessonTools, Notes, useReader, ReviewPage } from "./My";
 import { logActivity, FONT_SIZES } from "./store";
 import { AgentLessonLab } from "./AgentLessonLab";
+import { DJProductionLab } from "./DJProductionLab";
 
 /* ====== РЕДАКТИРАЙ ТУК ====== */
 const CONFIG = {
@@ -67,6 +68,12 @@ const tracks: { n: string; title: string; text: string; slugs: string[] }[] = [
     title: "Етично хакерство и киберсигурност",
     text: "От разрешена лаборатория, Linux и мрежи до Wireshark, Nmap, Burp, ZAP, SOC, DFIR, cloud security и собствен финален одит.",
     slugs: ["etichno-hakerstvo-kibersigurnost", "webhackersweapons-tools", "web-application-security", "kompyutarni-mrezhi", "reverse-engineering"],
+  },
+  {
+    n: "H",
+    title: "DJ продуциране и звук",
+    text: "От бийт, мелодия и sound design до Ableton, Serato, FL Studio, микс, master, DJ сет и релийз, с реална браузърна аудио лаборатория.",
+    slugs: ["dj-production-academy", "creative-coding-audio-midi", "nachinaesht-vj"],
   },
 ];
 
@@ -908,6 +915,7 @@ function CoursePage({ c }: { c: Course }) {
             <a href={lessonHref(c.slug, resume[0], resume[1])} className="btn px-6 py-3.5 text-sm">
               {d === 0 ? tr("Започни курса") : d === n ? tr("Прегледай отново") : tr("Продължи")} {I.arrow}
             </a>
+            {c.slug === "dj-production-academy" && <a href={lessonHref(c.slug, 1, 0)} className="btn-ghost px-4 py-2 text-sm">🎛️ Отвори интерактивната аудио лаборатория</a>}
             <div className="w-full max-w-xs">
               <div className="mb-1.5 flex justify-between text-xs text-mute">
                 <span>{tr("Твоят напредък")}</span>
@@ -1486,6 +1494,7 @@ function LessonPage({ c, mi, li, sec }: { c: Course; mi: number; li: number; sec
           </p>
           <LessonTools k={k} />
           {k === "ii-agenti-i-avtomatizaciya:0:3" && <AgentLessonLab key={k} />}
+          {c.slug === "dj-production-academy" && (li === 0 || ([1, 2, 6, 12, 13, 15, 16].includes(mi) && [1, 2, 3, 4, 5].includes(li))) && <DJProductionLab key={k} />}
 
           {videos[k] && <VideoBlock url={videos[k]} />}
           {lessonVideos[k] && <ScreenVideo key={k} v={lessonVideos[k]} href={lessonHref(c.slug, mi, li)} />}

@@ -72,7 +72,7 @@ export function validateProject(raw: unknown): DJProject {
       parsed[deck][drum] = [...row];
     }
   }
-  if (!Number.isFinite(data.bpm) || !Number.isFinite(data.swing) || !Number.isFinite(data.crossfader)) throw new Error("Невалидни параметри.");
+  if (![data.bpm, data.swing, data.crossfader].every(v => typeof v === "number" && Number.isFinite(v))) throw new Error("Невалидни параметри.");
   if ((data.bpm as number) < 50 || (data.bpm as number) > 200 ||
       (data.swing as number) < 0 || (data.swing as number) > 60 ||
       (data.crossfader as number) < 0 || (data.crossfader as number) > 1) throw new Error("Параметър извън обхвата.");

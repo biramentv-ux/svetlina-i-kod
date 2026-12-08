@@ -46,6 +46,12 @@ jobs:
         run: node scripts/check-ethical-hacking.mjs
       - name: Validate WebHackersWeapons module
         run: node scripts/check-webhackersweapons.mjs
+      - name: Validate DJ production curriculum and full lesson corpus
+        run: node scripts/check-dj-production.mjs
+      - name: Test Web Audio format and music theory helpers
+        run: node --test labs/dj-production/*.test.mjs
+      - name: Type-check academy React/TypeScript source
+        run: pnpm exec tsc --noEmit -p tsconfig.app.json
       - name: Execute isolated defensive cybersecurity laboratories
         run: python3 -m unittest discover -s labs/ethical-hacking -p 'test_*.py' -v
       - name: Build standalone offline school
