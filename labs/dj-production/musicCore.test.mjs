@@ -1,10 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import ts from "typescript";
-const source = readFileSync("src/dj/musicCore.ts", "utf8");
-const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
-const core = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+import * as core from "../../src/dj/musicCore.ts";
 test("safe default project and immutable patterns", () => {
  const p=core.defaultProject();
  assert.equal(p.bpm,124); assert.equal(p.scenes.length,8);
