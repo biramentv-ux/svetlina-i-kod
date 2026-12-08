@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 const read = p => readFileSync(p, "utf8");
-const typed = p => JSON.parse(read(p).split(" = ")[1].trim().replace(/;$/, ""));
+const typed = p => { const text = read(p); return JSON.parse(text.slice(text.indexOf(" = ") + 3).trim().replace(/;$/, "")); };
 const manifest = JSON.parse(read("docs/dj-production-manifest.json"));
 const course = typed("src/courses/djProduction.ts");
 const c = typed("src/content/djProduction.ts");

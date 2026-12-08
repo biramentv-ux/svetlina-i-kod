@@ -102,8 +102,8 @@ export function DJProductionLab() {
   const nextRef = useRef(0);
   const stepRef = useRef(0);
   const activeRef = useRef(false);
-  const latestRef = useRef({ project, mode });
-  useEffect(() => { latestRef.current = { project, mode }; }, [project, mode]);
+  const latestRef = useRef({ project, mode, deck });
+  useEffect(() => { latestRef.current = { project, mode, deck }; }, [project, mode, deck]);
   useEffect(() => {
     try { localStorage.setItem(STORE, JSON.stringify(exportProject(project))); } catch { /* private browsing */ }
   }, [project]);
@@ -151,7 +151,7 @@ export function DJProductionLab() {
         while (nextRef.current < ctx.currentTime + 0.13 && queued++ < 10) {
           const s = stepRef.current % 16;
           const time = nextRef.current + swingOffset(s, p.bpm, p.swing);
-          const fader = tab === "dj-mix" ? crossfadeGains(p.crossfader) : [1, 0];
+          const fader = tab === "dj-mix" ? crossfadeGains(p.crossfader) : latestRef.current.deck === "A" ? [1, 0] : [0, 1];
           for (const [i, d] of (["A", "B"] as Deck[]).entries()) {
             const amount = fader[i];
             if (amount < 0.001) continue;
@@ -351,7 +351,7 @@ export function DJProductionLab() {
             })}
           </div>
           <div className="flex flex-wrap gap-2">
-            {["I", "IV", "V", "vi"].map((roman, i) => {
+            {(scale === "minor" ? ["i", "iv", "v", "VI"] : ["I", "IV", "V", "vi"]).map((roman, i) => {
               const index = [0, 3, 4, 5][i];
               const steps = INTERVALS[scale];
               const chord = [0, 2, 4].map(delta => 60 + root + steps[(index + delta) % 7] + (index + delta >= 7 ? 12 : 0));
