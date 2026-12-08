@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.dj.tsbuildinfo"
+  },
+  "include": [
+    "src/DJProductionLab.tsx",
+    "src/dj/musicCore.ts"
+  ]
+}
