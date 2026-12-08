@@ -1,0 +1,167 @@
+{
+  "slug": "dj-production-academy",
+  "version": "1.0",
+  "edition": "first-edition",
+  "modules": 18,
+  "lessons": 108,
+  "quizzes": 18,
+  "questions": 54,
+  "projects": 3,
+  "units": 129,
+  "minutes": 9000,
+  "planned_hours": 150,
+  "interactive_tabs": [
+    "drums",
+    "harmony",
+    "tempo",
+    "dj-mix",
+    "arranger",
+    "gain"
+  ],
+  "outline": [
+    {
+      "module": 1,
+      "name": "Студио, слух, безопасност и избор на DAW",
+      "software": "Ableton, Serato Studio, FL Studio, Logic Pro, Bitwig, REAPER",
+      "reference": "https://www.ableton.com/en/live/learn-live/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 2,
+      "name": "Ритъм, groove и барабанно програмиране",
+      "software": "Browser Drum Lab, FL Studio, Ableton Drum Rack, Serato Studio",
+      "reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 3,
+      "name": "Музикална теория за продуценти и DJ",
+      "software": "Browser Harmony Lab, Ableton Scale, FL Studio Piano Roll",
+      "reference": "https://www.ableton.com/en/live-manual/12/midi-editing/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 4,
+      "name": "Ableton Live: професионален старт",
+      "software": "Ableton Live 12",
+      "reference": "https://www.ableton.com/en/live-manual/12/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 5,
+      "name": "Ableton Live: напреднала продукция и performance",
+      "software": "Ableton Live 12",
+      "reference": "https://www.ableton.com/en/live-manual/12/automation-and-editing-envelopes/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 6,
+      "name": "Serato Studio: бийтмейкинг от идея до трак",
+      "software": "Serato Studio, Serato Sample",
+      "reference": "https://serato.com/studio",
+      "units": 8,
+      "minutes": 650
+    },
+    {
+      "module": 7,
+      "name": "Serato DJ Pro: сетове, edits и live remix",
+      "software": "Serato DJ Pro, Serato DJ Lite, Serato Sample",
+      "reference": "https://serato.com/dj/pro",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 8,
+      "name": "FL Studio: от Channel Rack до Playlist",
+      "software": "FL Studio",
+      "reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 9,
+      "name": "Logic Pro и GarageBand: MIDI, loops и звукова сцена",
+      "software": "Logic Pro, GarageBand",
+      "reference": "https://support.apple.com/guide/logicpro/welcome/mac",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 10,
+      "name": "Bitwig, REAPER, Cubase и Studio One: преносими умения",
+      "software": "Bitwig Studio, REAPER, Cubase, Studio One",
+      "reference": "https://www.bitwig.com/userguide/latest/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 11,
+      "name": "Синтез, sound design и бас системи",
+      "software": "Ableton Operator/Wavetable, Serum, Vital, Bitwig, Browser WebAudio",
+      "reference": "https://www.ableton.com/en/live-manual/12/live-instrument-reference/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 12,
+      "name": "Sampling, вокали, stems и музикални права",
+      "software": "Serato Sample, Ableton Simpler, FL Slicex, Logic Quick Sampler",
+      "reference": "https://serato.com/sample",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 13,
+      "name": "Songwriting, жанр и драматургия на трака",
+      "software": "Browser Arranger Lab, Ableton, Serato Studio, FL Studio",
+      "reference": "https://www.ableton.com/en/live-manual/12/arrangement-view/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 14,
+      "name": "Mixing: баланс, EQ, dynamics и пространство",
+      "software": "Ableton Mixer, FL Studio Mixer, REAPER, Browser Gain Lab",
+      "reference": "https://www.ableton.com/en/live-manual/12/mixing/",
+      "units": 8,
+      "minutes": 650
+    },
+    {
+      "module": 15,
+      "name": "Мастъринг, loudness и готови формати",
+      "software": "Ozone, FabFilter, stock limiters, Youlean, REAPER",
+      "reference": "https://www.izotope.com/en/learn/audio-mastering/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 16,
+      "name": "Traktor, Rekordbox, Mixxx и контролери",
+      "software": "Traktor Pro 4, Rekordbox, Mixxx, DJUCED",
+      "reference": "https://www.native-instruments.com/products/traktor-pro/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 17,
+      "name": "Hybrid DJ / Live сет, MIDI и изпълнение",
+      "software": "Ableton Live, Serato DJ Pro, Traktor, controllers, Ableton Link",
+      "reference": "https://www.ableton.com/en/link/",
+      "units": 7,
+      "minutes": 470
+    },
+    {
+      "module": 18,
+      "name": "Кариера, колаборация, права и финален релийз",
+      "software": "DAW по избор, Bandcamp, SoundCloud, дистрибутор, електронна документация",
+      "reference": "https://www.wipo.int/copyright/en/",
+      "units": 8,
+      "minutes": 650
+    }
+  ]
+}

@@ -13,7 +13,7 @@
 <br />
 
 [![Отвори академията](https://img.shields.io/badge/⚡_ОТВОРИ_АКАДЕМИЯТА-ffa640?style=for-the-badge&labelColor=151923&color=ffa640)](https://shkola.dyrakarmy.eu/)
-[![Разгледай курсовете](https://img.shields.io/badge/🎓_43_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
+[![Разгледай курсовете](https://img.shields.io/badge/🎓_44_КУРСА-5fd6c8?style=for-the-badge&labelColor=151923)](https://shkola.dyrakarmy.eu/#kursove)
 [![GitHub Wiki](https://img.shields.io/badge/📖_ДОКУМЕНТАЦИЯ-343e50?style=for-the-badge&labelColor=151923&color=52667b)](https://github.com/biramentv-ux/svetlina-i-kod/wiki)
 
 <br />
@@ -41,7 +41,7 @@
 
 <div align="center">
 
-| **43** | **07** | **04** | **00** |
+| **44** | **08** | **04** | **00** |
 |:---:|:---:|:---:|:---:|
 | Курса | Учебни направления | Езика на интерфейса | Задължителни регистрации |
 
@@ -50,7 +50,7 @@
 > [!IMPORTANT]
 > **Учи без интернет.** Основното учебно съдържание може да бъде сглобено в **един самостоятелен HTML файл**. Някои видеоуроци и външни ресурси остават онлайн.
 
-## 🧭 Шест направления. Безкрайно много възможности.
+## 🧭 Осем направления. Безкрайно много възможности.
 
 | Направление | Какво ще откриеш |
 |---|---|
@@ -60,6 +60,8 @@
 | 💻 **Програмиране от нулата** | Първи алгоритми, основни концепции и Linux терминал |
 | ⚙️ **Системно програмиране** | C, модерен C++, Rust, асемблер x86-64 и ARM64 |
 | 🎮 **Уеб и игри** | HTML, CSS, JavaScript, Node.js, API, бази данни и Canvas игри |
+| 🛡️ **Киберсигурност** | Етично хакерство, защитни лаборатории, уеб сигурност, мрежи, SOC и цифрова криминалистика |
+| 🎧 **DJ продукция и аудио** | Бийтмейкинг, DAW, DJ инструменти, mixing/mastering и интерактивни аудио лаборатории |
 
 **[→ Разгледай целия каталог](https://shkola.dyrakarmy.eu/#kursove)**
 
@@ -89,6 +91,8 @@
 **Важно:** P1 са първи учебни редакции. Проверената компилация и тестовете не заместват независима педагогическа рецензия. [P1 лаборатории](labs/p1/README.md).
 
 **Ethical Hacking & Cybersecurity Masterclass:** нова отделна учебна пътека с **18 модула, 128 единици (108 практически урока, 18 теста с 54 въпроса, два проекта), 150 часа планирано обучение**, обширен каталог с официални инструменти и изолирани учебни лаборатории. Само върху собствени или изрично разрешени ресурси. [Учебен план](docs/ethical-hacking-masterclass.md) · [Инструменти](docs/ethical-hacking-toolbox.md) · [Референтни лаборатории](labs/ethical-hacking/README.md).
+
+**DJ & Music Production Masterclass:** ново професионално учебно направление с **18 модула, 129 учебни единици, 108 практически урока, 18 теста (54 въпроса), 3 проекта и 150 часа планирано обучение**. Ableton Live, Serato Studio, Serato DJ Pro, Serato Sample, FL Studio, Logic Pro, Bitwig, REAPER, Traktor и Rekordbox; интерактивен **Web Audio Workbench** с 6 режима, MIDI/WAV/JSON export и локално запазване. [Пълен учебен план](docs/dj-production-masterclass.md) · [Отвори курса](https://shkola.dyrakarmy.eu/#/kurs/dj-production-academy) · [Браузърна аудио лаборатория](https://shkola.dyrakarmy.eu/#/kurs/dj-production-academy/1-0).
 
 **WebHackersWeapons Academy:** нов самостоятелен курс-модул с **4 модула, 20 учебни единици, 4 теста и финален защитен проект**, структуриран по [каталога на hahwul](https://github.com/hahwul/WebHackersWeapons). Само за собствени или разрешени цели; без автоматично инсталиране/изпълнение на инструменти. [Учебен план](docs/webhackersweapons-module.md) · [Отвори курса](https://shkola.dyrakarmy.eu/#/kurs/webhackersweapons-tools).
 

@@ -13,6 +13,7 @@ import { operatingSystemsContent } from "./operatingSystems";
 import { ragEvaluationContent } from "./ragEvaluation";
 import { ethicalHackingContent } from "./ethicalHacking";
 import { webHackersWeaponsContent } from "./webHackersWeapons";
+import { djProductionContent } from "./djProduction";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -88,5 +89,6 @@ export const content: Record<string, Content[][]> = {
   "rag-agent-evaluation": ragEvaluationContent,
   "etichno-hakerstvo-kibersigurnost": ethicalHackingContent,
   "webhackersweapons-tools": webHackersWeaponsContent,
+  "dj-production-academy": djProductionContent,
 };
 export type { Content } from "./types";
