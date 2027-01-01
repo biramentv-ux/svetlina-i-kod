@@ -36,6 +36,12 @@ jobs:
         run: |
           python3 -m unittest discover -s labs/p1 -p 'test_*.py' -v
           node --test labs/p1/*.test.mjs
+      - name: Validate P2 catalog and lesson corpus
+        run: node scripts/check-p2-curriculum.mjs
+      - name: Execute P2 reference labs
+        run: |
+          python3 -m unittest discover -s labs/p2 -p 'test_*.py' -v
+          node --test labs/p2/*.test.mjs
       - name: Validate expanded reverse engineering course
         run: node scripts/check-reverse-expansion.mjs
       - name: Audit reverse engineering learning coverage

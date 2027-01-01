@@ -6,25 +6,25 @@ export const LANGUAGES: ReadonlyArray<{code:Language;label:string}> = [
 ];
 const dictionary: Record<string, Partial<Record<Language,string>>> = {
   "DJ продуциране и звук": {
-      "en": "DJ production and sound",
-      "ru": "DJ-продакшн и звук",
-      "es": "Producción DJ y sonido"
-    },
-    "От бийт, мелодия и sound design до Ableton, Serato, FL Studio, микс, master, DJ сет и релийз, с реална браузърна аудио лаборатория.": {
-      "en": "From beats, melodies and sound design to Ableton, Serato, FL Studio, mixing, mastering, DJ sets and releases, with an interactive browser audio lab.",
-      "ru": "От битов, мелодий и саунд-дизайна до Ableton, Serato, FL Studio, сведения, мастеринга, DJ-сетов и релизов с интерактивной браузерной аудиолабораторией.",
-      "es": "De beats, melodías y diseño sonoro a Ableton, Serato, FL Studio, mezcla, masterización, sesiones DJ y lanzamientos, con un laboratorio de audio interactivo en el navegador."
-    },
-    "Осем посоки. Избери откъде да тръгнеш.": {
-      "en": "Eight paths. Choose where to begin.",
-      "ru": "Восемь направлений. Выбери, с чего начать.",
-      "es": "Ocho caminos. Elige por dónde empezar."
-    },
-    "Отвори интерактивната аудио лаборатория": {
-      "en": "Open the interactive audio lab",
-      "ru": "Открыть интерактивную аудиолабораторию",
-      "es": "Abrir el laboratorio de audio interactivo"
-    },
+    "en": "DJ production and sound",
+    "ru": "DJ-продакшн и звук",
+    "es": "Producción DJ y sonido"
+  },
+  "От бийт, мелодия и sound design до Ableton, Serato, FL Studio, микс, master, DJ сет и релийз, с реална браузърна аудио лаборатория.": {
+    "en": "From beats, melodies and sound design to Ableton, Serato, FL Studio, mixing, mastering, DJ sets and releases, with an interactive browser audio lab.",
+    "ru": "От битов, мелодий и саунд-дизайна до Ableton, Serato, FL Studio, сведения, мастеринга, DJ-сетов и релизов с интерактивной браузерной аудиолабораторией.",
+    "es": "De beats, melodías y diseño sonoro a Ableton, Serato, FL Studio, mezcla, masterización, sesiones DJ y lanzamientos, con un laboratorio de audio interactivo en el navegador."
+  },
+  "Осем посоки. Избери откъде да тръгнеш.": {
+    "en": "Eight paths. Choose where to begin.",
+    "ru": "Восемь направлений. Выбери, с чего начать.",
+    "es": "Ocho caminos. Elige por dónde empezar."
+  },
+  "Отвори интерактивната аудио лаборатория": {
+    "en": "Open the interactive audio lab",
+    "ru": "Открыть интерактивную аудиолабораторию",
+    "es": "Abrir el laboratorio de audio interactivo"
+  },
   "Език": {
     "en": "Language",
     "ru": "Язык",
@@ -1204,6 +1204,16 @@ const dictionary: Record<string, Partial<Record<Language,string>>> = {
     "en": "Available course",
     "ru": "Доступный курс",
     "es": "Curso disponible"
+  },
+  "P2: първи специализации": {
+    "en": "P2: first specializations",
+    "ru": "P2: первые специализации",
+    "es": "P2: primeras especializaciones"
+  },
+  "Трите P2 специализации имат уроци и проекти. Това са първи редакции на български, които предстои да преминат независима рецензия.": {
+    "en": "The three P2 specializations now offer lessons and projects. They are first Bulgarian editions awaiting independent review.",
+    "ru": "Три специализации P2 уже содержат уроки и проекты. Это первые болгарские редакции, ожидающие независимой проверки.",
+    "es": "Las tres especializaciones P2 ya incluyen lecciones y proyectos. Son primeras ediciones en búlgaro pendientes de revisión independiente."
   }
 };
 function valid(s:unknown): s is Language {return s==="bg"||s==="en"||s==="ru"||s==="es";}

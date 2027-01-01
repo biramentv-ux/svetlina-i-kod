@@ -1,6 +1,6 @@
 # DYRAXIUM: P1 курсове и P2 специализации
 
-**P1 е достъпен като първа учебна редакция на български с интерактивни тестове, задания и финални проекти.** Независимата педагогическа и експертна рецензия и пълните преводи предстоят. **P2 остава само план.**
+**P1 е достъпен като първа учебна редакция на български с интерактивни тестове, задания и финални проекти.** Три P2 специализации също са достъпни като първи редакции. Независимата педагогическа и експертна рецензия и пълните преводи предстоят. **Останалите P2 специализации остават план.**
 
 ## P1: седем достъпни първи редакции
 
@@ -27,22 +27,35 @@
 
 [Лабораторни задачи](../labs/p1/README.md) · [Машинно проверим отчет](p1-learning-evidence.json)
 
-## P2: Специализации по пътеки
+## P2: три достъпни първи редакции
+
+| Курс | Часове | Пререквизити | Ключови теми | Финален проект |
+|---|---:|---|---|---|
+| Мобилни приложения: офлайн клиент с React Native и Flutter | 37 ч | React + TypeScript или програмиране от нулата; Git/testing | Lifecycle, навигация, локален store, outbox, sync, permissions | Офлайн мобилен клиент с тестове |
+| Distributed Systems: репликация, консистентност и toy KV | 44 ч | Мрежи, SQL, OS | Откази, репликация, версии, кворуми, партиции, идемпотентност | Replicated key-value toy service |
+| Computer Vision: локален класификатор и измерими метрики | 48 ч | ML Engineering; математика за ИИ | Пиксели, признаци, класификация, IoU, shortcut, robustness | Локален image classifier с метрики |
+
+## Доказателства за P2 интеграцията
+
+- [Мобилни приложения: офлайн клиент с React Native и Flutter](https://shkola.dyrakarmy.eu/#/kurs/mobilni-prilozheniya-offline): 6 модула, 22 учебни единици, 37 ч 0 мин, 3 теста и проект.
+- [Distributed Systems: репликация, консистентност и toy KV](https://shkola.dyrakarmy.eu/#/kurs/distributed-systems-praktika): 6 модула, 22 учебни единици, 44 ч 0 мин, 3 теста и проект.
+- [Computer Vision: локален класификатор и измерими метрики](https://shkola.dyrakarmy.eu/#/kurs/computer-vision-praktika): 6 модула, 22 учебни единици, 48 ч 0 мин, 3 теста и проект.
+
+[Лабораторни задачи](../labs/p2/README.md) · [Машинно проверим отчет](p2-learning-evidence.json)
+
+## P2: оставащи специализации по пътеки
 
 | Специализация | Изисквани P0/P1 основи | Примерен проект |
 |---|---|---|
-| Мобилни приложения (React Native / Flutter) | React + TypeScript или основи на програмирането | Офлайн мобилен клиент с тестове |
 | Desktop приложения с Tauri | Rust + Web frontend | Подписан preview build и IPC boundaries |
 | Embedded системи с ESP32 / Pico | C/Rust, операционни системи | Безопасен сензорен контролер |
 | WebGPU и realtime graphics | GLSL, математика, JavaScript | Интерактивен графичен renderer |
 | GPU compute и ускорители | Алгоритми, линейна алгебра | Benchmark за GPU kernels |
 | Compilers, interpreters и AST | Алгоритми, дискретна математика | Мини interpreter с tests |
-| Distributed systems | Мрежи, SQL, OS | Replicated key-value toy service |
 | Observability и OpenTelemetry | Docker, мрежи | Trace и метрики за локален app |
 | Platform Engineering | CI/CD, OS, сигурност | Възпроизводима developer платформа |
 | Privacy Engineering | Web Security, бази данни | Data minimization и privacy audit |
 | Digital Signal Processing | Математика, програмиране | Филтър и FFT анализатор |
-| Computer Vision | ML Engineering | Локален image classifier с метрики |
 | Audio DSP | DSP, C++/Rust | Realtime limiter или EQ с latency измерване |
 | Generative Graphics | Creative Coding, GLSL | Realtime shader generator |
 | Game Engines и физика | C++/Rust, алгоритми | 2D/3D physics prototype |
@@ -59,4 +72,4 @@
 
 ## Приоритет за следващото изпълнение
 
-P1.1 Дискретна математика → P1.2 Operating Systems → P1.3 Docker/CI/CD → P1.4 ML Engineering → P1.5 RAG evaluation → P1.6 Data Engineering → P1.7 Creative Coding. P2 се активира след проверка на подходящите зависимости, а не само по календар.
+P1.1 Дискретна математика → P1.2 Operating Systems → P1.3 Docker/CI/CD → P1.4 ML Engineering → P1.5 RAG evaluation → P1.6 Data Engineering → P1.7 Creative Coding. Първите три P2 специализации са публикувани като първи редакции след наличните зависимости. Останалите P2 се активират след проверка на подходящите зависимости, а не само по календар.
