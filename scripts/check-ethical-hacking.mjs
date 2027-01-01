@@ -35,7 +35,7 @@ assert.ok(index.includes('"'+slug+'": ethicalHackingContent'));
 assert.ok(app.includes('n: "G"') && app.includes('slugs: ["etichno-hakerstvo-kibersigurnost"'));
 assert.ok(ci.includes("check-ethical-hacking.mjs"));
 assert.ok(ci.includes("labs/ethical-hacking"));
-assert.ok(read("README.md").includes("970 пълни Markdown урока"));
+assert.ok(read("README.md").includes("1185 пълни Markdown урока"));
 const files=readdirSync("lessons/"+slug).filter(n=>/^m\d+-l\d+\.md$/.test(n));
 assert.equal(files.length,128);
 let num=0,lessons=0,quizzes=0,projects=0,questions=0,minutes=0;

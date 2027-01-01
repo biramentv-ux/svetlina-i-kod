@@ -50,11 +50,31 @@ export const availableAcademicCourses = [
     "status": "first-edition"
   }
 ] as const;
-export const plannedSpecializations = [
+/** Active P2 first-edition specializations; remaining P2 items stay planned. */
+export const availableP2Courses = [
   {
     "phase": "P2",
-    "title": "Мобилни приложения (React Native / Flutter)"
+    "slug": "mobilni-prilozheniya-offline",
+    "title": "Мобилни приложения: офлайн клиент с React Native и Flutter",
+    "hours": "37 ч 0 мин",
+    "status": "first-edition"
   },
+  {
+    "phase": "P2",
+    "slug": "distributed-systems-praktika",
+    "title": "Distributed Systems: репликация, консистентност и toy KV",
+    "hours": "44 ч 0 мин",
+    "status": "first-edition"
+  },
+  {
+    "phase": "P2",
+    "slug": "computer-vision-praktika",
+    "title": "Computer Vision: локален класификатор и измерими метрики",
+    "hours": "48 ч 0 мин",
+    "status": "first-edition"
+  }
+] as const;
+export const plannedSpecializations = [
   {
     "phase": "P2",
     "title": "Desktop приложения с Tauri"
@@ -77,10 +97,6 @@ export const plannedSpecializations = [
   },
   {
     "phase": "P2",
-    "title": "Distributed systems"
-  },
-  {
-    "phase": "P2",
     "title": "Observability и OpenTelemetry"
   },
   {
@@ -94,10 +110,6 @@ export const plannedSpecializations = [
   {
     "phase": "P2",
     "title": "Digital Signal Processing"
-  },
-  {
-    "phase": "P2",
-    "title": "Computer Vision"
   },
   {
     "phase": "P2",

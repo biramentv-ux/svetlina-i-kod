@@ -14,6 +14,9 @@ import { ragEvaluationContent } from "./ragEvaluation";
 import { ethicalHackingContent } from "./ethicalHacking";
 import { webHackersWeaponsContent } from "./webHackersWeapons";
 import { djProductionContent } from "./djProduction";
+import { mobileAppsContent } from "./mobileApps";
+import { distributedSystemsContent } from "./distributedSystems";
+import { computerVisionContent } from "./computerVision";
 import type { Content } from "./types";
 import { c1 } from "./c1";
 import { c2 } from "./c2";
@@ -90,5 +93,8 @@ export const content: Record<string, Content[][]> = {
   "etichno-hakerstvo-kibersigurnost": ethicalHackingContent,
   "webhackersweapons-tools": webHackersWeaponsContent,
   "dj-production-academy": djProductionContent,
+  "mobilni-prilozheniya-offline": mobileAppsContent,
+  "distributed-systems-praktika": distributedSystemsContent,
+  "computer-vision-praktika": computerVisionContent,
 };
 export type { Content } from "./types";

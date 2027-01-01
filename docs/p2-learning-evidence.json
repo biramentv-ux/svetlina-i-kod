@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "computer-vision-praktika",
+    "variable": "computerVision",
+    "title": "Computer Vision: локален класификатор и измерими метрики",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2880,
+    "category": "ИИ и анализ",
+    "prereq": [
+      "Machine Learning Engineering: от данни до надежден модел",
+      "Математика за ИИ"
+    ]
+  },
+  {
+    "slug": "distributed-systems-praktika",
+    "variable": "distributedSystems",
+    "title": "Distributed Systems: репликация, консистентност и toy KV",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2640,
+    "category": "Програмиране",
+    "prereq": [
+      "Компютърни мрежи от нулата",
+      "SQL и дизайн на бази данни",
+      "Operating Systems: процеси, памет и системни интерфейси"
+    ]
+  },
+  {
+    "slug": "mobilni-prilozheniya-offline",
+    "variable": "mobileApps",
+    "title": "Мобилни приложения: офлайн клиент с React Native и Flutter",
+    "modules": 6,
+    "units": 22,
+    "quizzes": 3,
+    "questions": 9,
+    "project": 1,
+    "minutes": 2220,
+    "category": "Уеб и игри",
+    "prereq": [
+      "React + TypeScript: production frontend или Програмиране от нулата",
+      "Git, testing и професионален workflow"
+    ]
+  }
+]

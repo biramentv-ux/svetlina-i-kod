@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-draft-not-independent-review",
+  "purpose": "Semantic answer oracle for 27 P2 quiz items; source-independent rationales and explicit correct option strings",
+  "courses": [
+    {
+      "slug": "computer-vision-praktika",
+      "source": "src/content/computerVision.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Защо mean/std за нормализация се смятат само върху train?",
+          "correctAnswer": "За да не изтече информация от validation/test изображенията",
+          "explanation": "Статистики върху validation или test изтичат информация и правят оценката нереалистична."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво прави Sobel-x ядрото в този курс?",
+          "correctAnswer": "Оценява хоризонтална промяна на интензитета, полезна за вертикални ръбове",
+          "explanation": "Sobel-x оценява хоризонтална промяна на интензитета и подчертава вертикални ръбове."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Кога connected components лъжат за броя обекти?",
+          "correctAnswer": "Когато шумът остане като отделни малки компоненти",
+          "explanation": "Останалият шум се брои като отделни малки компоненти и завишава броя обекти."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Защо group split е важен при кадри от една сесия?",
+          "correctAnswer": "Near-duplicate изображения иначе изтичат между train и test",
+          "explanation": "Near-duplicate кадри от една сесия иначе попадат и в train, и в test и завишават метриките."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Кога prediction с IoU 0.7 не е detection hit?",
+          "correctAnswer": "Когато класът не съвпада с ground truth при class-aware matching",
+          "explanation": "При class-aware matching грешният клас не е hit дори при висок IoU."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Какво крие висока accuracy при imbalance?",
+          "correctAnswer": "Модел, който игнорира редкия клас и пак изглежда успешен",
+          "explanation": "Моделът може да игнорира редкия клас и пак да има висока accuracy."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Какво е shortcut в vision dataset?",
+          "correctAnswer": "Моделът ползва фон или рамка вместо самия обект",
+          "explanation": "Shortcut е когато моделът ползва фон, рамка или воден знак вместо самия обект."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Какво трябва да е еднакво при train и inference?",
+          "correctAnswer": "Resize, feature ред, нормализация и label map",
+          "explanation": "Resize, feature ред, нормализация и label map трябва да съвпадат, иначе предсказанието е върху друг договор."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Защо отчетът трябва да включва seed и split правило?",
+          "correctAnswer": "За да може друг човек да възпроизведе метриките и да провери leakage",
+          "explanation": "Seed и split правило позволяват възпроизвеждане на метриките и проверка за leakage."
+        }
+      ]
+    },
+    {
+      "slug": "distributed-systems-praktika",
+      "source": "src/content/distributedSystems.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Какво доказва timeout към друг възел?",
+          "correctAnswer": "Само че отговорът не е дошъл в срока, не непременно crash",
+          "explanation": "Timeout показва само липса на отговор в срока; възелът може да е жив, а съобщението забавено."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Какво е safety свойство за toy KV?",
+          "correctAnswer": "Няма две различни committed стойности за една и съща версия на ключ",
+          "explanation": "Safety забранява две различни committed стойности за една и съща версия на ключ."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Какво позволява eventual consistency?",
+          "correctAnswer": "Временно stale read докато репликата навакса",
+          "explanation": "Eventual consistency допуска временно stale read, докато репликата навакса, без да разрешава два committed values за една версия."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Кога write с W=2 и N=3 трябва да откаже?",
+          "correctAnswer": "Когато само една реплика потвърди durable append",
+          "explanation": "При само една потвърдила реплика write quorum не е достигнат и клиентът не трябва да получи success."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Защо tombstone е нужен при репликирано изтриване?",
+          "correctAnswer": "За да не възкръсне ключ от закъсняла стара реплика",
+          "explanation": "Без tombstone закъсняла стара реплика може да възкреси вече изтрит ключ."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Какво прави възел при заявка с по-стар term?",
+          "correctAnswer": "Отказва, защото term е fence срещу стар leader",
+          "explanation": "По-старият term се отказва, за да не може стар leader да commit-ва след election."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Какво е правилно поведение на CP toy KV при minority partition?",
+          "correctAnswer": "Отказва write, вместо да ack-не локално без кворум",
+          "explanation": "Малцинството отказва write, за да запази safety вместо да ack-не без кворум."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Защо retry изисква client_op_id?",
+          "correctAnswer": "Защото timeout не казва дали първият put е приложен",
+          "explanation": "Timeout не казва дали първият put е приложен, затова retry трябва да е идемпотентен."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Какво показва lag между leader_lsn и follower_lsn?",
+          "correctAnswer": "Колко log записа follower още не е приложил",
+          "explanation": "Lag брои log записите, които follower още не е приложил спрямо leader."
+        }
+      ]
+    },
+    {
+      "slug": "mobilni-prilozheniya-offline",
+      "source": "src/content/mobileApps.ts",
+      "items": [
+        {
+          "id": "m1l3q0",
+          "prompt": "Какво се случва с in-memory state при process kill?",
+          "correctAnswer": "Губи се, освен ако не е записан в persistent storage",
+          "explanation": "Process kill унищожава паметта на процеса, затова оцелява само записаното в persistent storage."
+        },
+        {
+          "id": "m1l3q1",
+          "prompt": "Защо deep link параметрите се валидират?",
+          "correctAnswer": "Те са непознат вход и могат да сочат липсващ или невалиден запис",
+          "explanation": "Параметрите идват отвън и могат да сочат липсващ или невалиден запис, затова са непознат вход."
+        },
+        {
+          "id": "m1l3q2",
+          "prompt": "Кое е правилно за draft на мобилна форма?",
+          "correctAnswer": "Записва се локално при промяна и се изчиства след успешен submit",
+          "explanation": "Draft се пази локално при промяна и се изчиства едва след успешен submit, за да не се губи работа."
+        },
+        {
+          "id": "m3l3q0",
+          "prompt": "Кога update е конфликт в офлайн клиент?",
+          "correctAnswer": "Когато base_rev не съвпада с текущата локална ревизия",
+          "explanation": "Конфликт има когато base_rev не съвпада с текущата ревизия, защото някой друг вече е променил записа."
+        },
+        {
+          "id": "m3l3q1",
+          "prompt": "Коя грешка не трябва да се retry-ва автоматично?",
+          "correctAnswer": "HTTP 400 заради невалидно тяло",
+          "explanation": "HTTP 400 означава невалидна заявка; повторното изпращане няма да я направи валидна."
+        },
+        {
+          "id": "m3l3q2",
+          "prompt": "Защо cursor се записва след успешно приложен pull?",
+          "correctAnswer": "За да не се прескочат записи при частичен отказ",
+          "explanation": "Ако cursor напредне преди прилагането, частичен отказ може да прескочи записи."
+        },
+        {
+          "id": "m5l3q0",
+          "prompt": "Какво CI без устройство може да докаже надеждно?",
+          "correctAnswer": "Domain правила, store, outbox и класификация на sync грешки",
+          "explanation": "CI може да провери domain правилата, store, outbox и класификацията на грешки без телефон."
+        },
+        {
+          "id": "m5l3q1",
+          "prompt": "Защо permissions се искат при нужда, не при старт?",
+          "correctAnswer": "За да се минимизира достъпът и отказът да не блокира основния поток",
+          "explanation": "Минимизацията пази отказа като валиден път и не блокира основния offline поток."
+        },
+        {
+          "id": "m5l3q2",
+          "prompt": "Какво не трябва да влиза в диагностичния лог?",
+          "correctAnswer": "Текст на бележка, token и точни лични идентификатори",
+          "explanation": "Текстът на бележка, token и лични идентификатори не са нужни за диагностика и не трябва да изтичат."
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 | P0.5 | Web Application Security | 30–40 | Първа редакция: 28 урока, 2220 мин |
 | P0.6 | React + TypeScript | 35–45 | Първа редакция: 28 урока, 2480 мин |
 
-P1 след приемане на P0: дискретна математика, OS, Docker/CI/CD/cloud-native, ML engineering, RAG/evaluation, data engineering, creative coding. P2 специализации след P0.
+P1 след приемане на P0: дискретна математика, OS, Docker/CI/CD/cloud-native, ML engineering, RAG/evaluation, data engineering, creative coding. Първи P2 специализации: мобилни приложения, distributed systems и computer vision. Останалите P2 специализации остават план.
 
 ## Критерии
 

@@ -15,6 +15,9 @@ import { reverseEngineeringExpansionModules } from "./courses/reverseEngineering
 import { ethicalHacking } from "./courses/ethicalHacking";
 import { webHackersWeapons } from "./courses/webHackersWeapons";
 import { djProduction } from "./courses/djProduction";
+import { mobileApps } from "./courses/mobileApps";
+import { distributedSystems } from "./courses/distributedSystems";
+import { computerVision } from "./courses/computerVision";
 // Тип на урока: v = видео, l = практическо упражнение, p = проект, q = тест
 export type LessonType = "v" | "l" | "p" | "q";
 export type Lesson = [title: string, minutes: number, type?: LessonType];
@@ -1801,6 +1804,9 @@ export const courses: Course[] = [
   ethicalHacking,
   webHackersWeapons,
   djProduction,
+  mobileApps,
+  distributedSystems,
+  computerVision,
 ];
 
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.l.length, 0);
